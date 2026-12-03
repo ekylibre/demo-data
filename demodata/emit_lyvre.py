@@ -5,7 +5,9 @@
   l'import FEC de Lyvre rapproche du plan agricole). N-2 garde ses à-nouveaux (import « history ») ; N-1
   les perd, Lyvre les génère à la clôture de N-2 ;
 - `n/*.json` : pièces de l'exercice N (année de référence), saisies par le chargeur de démo comme un
-  utilisateur : tiers, ventes, achats, immobilisations, aides, stocks d'ouverture, écritures diverses ;
+  utilisateur : tiers, ventes, achats, immobilisations, aides, stocks d'ouverture, écritures diverses, et
+  module Livraisons : catalogue des produits vendus (`products.json`) et bons de livraison des récoltes
+  (`deliveries.json`, un bon par jour de récolte, sans prix, facturés ensemble par la vente qu'ils citent) ;
 - `expected.json` : agrégats de contrôle des FEC (même forme que les fixtures agri) et comptes des pièces.
 
 Toutes les dates sont celles de l'année de référence ; le chargeur les décale et écarte les pièces futures.
@@ -147,16 +149,19 @@ def sales(agro: Agronomy, src: Sources, cfg: dict) -> list[dict]:
         for article in i.harvest:
             if i.campaign == REFERENCE_YEAR:
                 ends[article] = max(ends.get(article, date.min), i.periods[-1][1].date())
+    days = harvest_days(agro)
     for (campaign, code), qty in sorted(agro.harvest_totals().items()):
         a = agro.articles[code]
         if campaign != REFERENCE_YEAR or not a.sale_price or not a.sold:
             continue
         on = ends[code] + timedelta(days=grain["invoice_after_days"])
         sold = round(qty * a.sold, 1)
-        out.append(_piece("VENTE", f"{slug(a.name)}-{campaign}", on, a.buyer,
+        ref = f"{slug(a.name)}-{campaign}"
+        out.append(_piece("VENTE", ref, on, a.buyer,
                           [_line(f"{a.name} récolte {campaign}", sold, UNITS.get(a.unit, a.unit), a.sale_price,
                                  grain["vat_rate"], grain["account"], article=f"ART-{code}")],
-                          payment_days=grain["payment_days"], document="invoice"))
+                          payment_days=grain["payment_days"], document="invoice",
+                          deliveries=[uid(f"BL-{ref}-{d.isoformat()}") for d in sorted(days[code])]))
     return sorted(out, key=lambda p: (p["date"], p["ref"]))
 
 
@@ -229,10 +234,60 @@ def assets(agro: Agronomy, src: Sources, cfg: dict) -> list[dict]:
     return out
 
 
+def harvest_days(agro: Agronomy) -> dict[str, dict[date, float]]:
+    """Quantités récoltées de la campagne N par article et par jour (fin du chantier)."""
+    out: dict[str, dict[date, float]] = defaultdict(lambda: defaultdict(float))
+    for i in agro.interventions:
+        if i.campaign == REFERENCE_YEAR:
+            for article, qty in i.harvest.items():
+                out[article][i.periods[-1][1].date()] += qty
+    return out
+
+
+def products(agro: Agronomy, cfg: dict, sales_: list[dict]) -> list[dict]:
+    """Catalogue des produits vendus sur bon de livraison : prix, TVA et compte de la vente."""
+    grain = cfg["grain_sales"]
+    codes = sorted({l["article"] for s in sales_ if s.get("deliveries") for l in s["lines"]})
+    out = []
+    for ref in codes:
+        a = agro.articles[ref.removeprefix("ART-")]
+        out.append({"id": uid(f"PRODUIT-{ref}"), "article": ref, "name": a.name, "unit": UNITS.get(a.unit, a.unit),
+                    "unit_price": f"{money(a.sale_price)}", "vat_rate": grain["vat_rate"], "account": grain["account"]})
+    return out
+
+
+def deliveries(agro: Agronomy, sales_: list[dict]) -> list[dict]:
+    """Bons de livraison des récoltes vendues : un par jour de récolte, quantité au prorata de la part vendue
+    (le dernier bon porte l'arrondi, la somme des bons = quantité facturée), sans prix."""
+    days = harvest_days(agro)
+    out = []
+    for sale in sales_:
+        if not sale.get("deliveries"):
+            continue
+        (line,) = sale["lines"]
+        code = line["article"].removeprefix("ART-")
+        harvested = days[code]
+        total = sum(harvested.values())
+        sold = Decimal(str(line["quantity"]))
+        rest = sold
+        ordered = sorted(harvested)
+        for k, day in enumerate(ordered):
+            qty = rest if k == len(ordered) - 1 else Decimal(str(round(harvested[day] / total * float(sold), 1)))
+            rest -= qty
+            out.append({"id": uid(f"BL-{sale['ref']}-{day.isoformat()}"), "date": day.isoformat(),
+                        "entity": sale["entity"], "sale": sale["id"],
+                        "lines": [{"article": line["article"], "label": line["label"], "quantity": float(qty),
+                                   "unit": line["unit"]}]})
+        if rest != 0 or any(Decimal(str(n["lines"][0]["quantity"])) <= 0 for n in out if n["sale"] == sale["id"]):
+            raise ValueError(f"bons de {sale['ref']} : quantités incohérentes")
+    return sorted(out, key=lambda n: (n["date"], n["id"]))
+
+
 def aids(cfg: dict) -> list[dict]:
     a = cfg["aids"]
     return [{"id": uid(f"AIDE-{slug(item['label'])}-{REFERENCE_YEAR}"), "entity": a["entity"],
-             "program": a["campaign_label"], "campaign": REFERENCE_YEAR, "label": item["label"],
+             "program": a["campaign_label"], "scheme": item["scheme"], "campaign": REFERENCE_YEAR,
+             "label": item["label"],
              "amount": f"{money(item['amount'])}", "account": item["account"], "paid_on": item["paid_on"]}
             for item in a["items"]]
 
@@ -292,6 +347,19 @@ def entities(src: Sources, names: set[str]) -> list[dict]:
     return out
 
 
+def organization(src: Sources) -> dict:
+    """Identité de la structure (mentions des factures), celle de `ref/farm.yml` ; IBAN fictif (P-13)."""
+    from . import emit_ref
+
+    ref = yaml.safe_load(emit_ref.farm(src))
+    a = ref["address"]
+    return {"name": ref["name"], "legal_form": "Groupement agricole d'exploitation en commun (GAEC)",
+            "siren": ref["siren"], "vat_number": ref["vat_number"], "naf_code": ref["activity_code"].replace(".", ""),
+            "address_line1": a["line"], "postal_code": a["postal_code"], "city": a["city"], "country": "France",
+            "signatory_name": " ".join(f"{x['first_name']} {x['last_name']}" for x in ref["associates"][:1]),
+            "signatory_title": "Associé gérant", "iban": ref["bank"]["iban"]}
+
+
 def profile(src: Sources) -> dict:
     associates = [w for w in src.workers if w["kind"] in ("associate", "manager")]
     return {
@@ -303,6 +371,7 @@ def profile(src: Sources) -> dict:
                           "first_entry": f"{y}-01-01"} for y in FEC_YEARS],
         "current_year": {"start": f"{REFERENCE_YEAR}-01-01", "end": f"{REFERENCE_YEAR}-12-31"},
         "campaigns": list(CAMPAIGNS),
+        "organization": organization(src),
     }
 
 
@@ -320,6 +389,8 @@ def build(agro: Agronomy, src: Sources, reg: Registry) -> dict[str, str]:
 
     n = {"sales": sales(agro, src, cfg), "purchases": purchases(agro, src, cfg), "assets": assets(agro, src, cfg),
          "aids": aids(cfg), "stock": stock(agro, cfg), "entries": entries(src, cfg)}
+    n["products"] = products(agro, cfg, n["sales"])
+    n["deliveries"] = deliveries(agro, n["sales"])
     names = {p["entity"] for kind in ("sales", "purchases", "aids") for p in n[kind]} | {cfg["msa"]["entity"]}
     n["entities"] = entities(src, names)
     for kind, rows in n.items():

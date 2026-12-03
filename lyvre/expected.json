@@ -35,8 +35,10 @@
  "n": {
   "aids": 4,
   "assets": 16,
+  "deliveries": 5,
   "entities": 18,
   "entries": 28,
+  "products": 3,
   "purchases": 13,
   "sales": 15,
   "stock": 5

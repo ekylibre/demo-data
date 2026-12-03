@@ -146,6 +146,22 @@ def lyvre() -> None:
         check(sum(Decimal(l["debit"]) - Decimal(l["credit"]) for l in e["lines"]) == 0, f"lyvre/n/entries {e['id']} déséquilibrée")
     for a in n["assets"]:
         check(Decimal(a["prior_depreciation"]) <= Decimal(a["amount"]), f"lyvre/n/assets {a['code']} : amortissements > valeur")
+    # Livraisons : chaque bon cite une vente qui le cite, chez le même client ; les bons d'une vente portent sa
+    # quantité ; chaque article livré est au catalogue.
+    sales = {s["id"]: s for s in n["sales"]}
+    articles = {p["article"] for p in n["products"]}
+    for note in n["deliveries"]:
+        sale = sales.get(note["sale"])
+        check(sale is not None and note["id"] in sale.get("deliveries", []) and sale["entity"] == note["entity"],
+              f"lyvre/n/deliveries {note['id']} : vente absente ou d'un autre client")
+        check(note["date"].startswith(str(REFERENCE_YEAR)), f"lyvre/n/deliveries {note['id']} : date hors année de référence")
+        check(all(l["article"] in articles for l in note["lines"]), f"lyvre/n/deliveries {note['id']} : article hors catalogue")
+    for sale in sales.values():
+        if sale.get("deliveries"):
+            notes = [d for d in n["deliveries"] if d["sale"] == sale["id"]]
+            check(sorted(d["id"] for d in notes) == sorted(sale["deliveries"]), f"lyvre/n/sales {sale['ref']} : bons ≠ deliveries.json")
+            delivered = sum(Decimal(str(l["quantity"])) for d in notes for l in d["lines"])
+            check(delivered == Decimal(str(sale["lines"][0]["quantity"])), f"lyvre/n/sales {sale['ref']} : quantité livrée ≠ facturée")
 
 
 def confidentiality() -> None:

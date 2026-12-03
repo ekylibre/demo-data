@@ -26,6 +26,12 @@ ACCOUNTS = [
 ]
 
 
+def fr_vat_number(siren: str) -> str:
+    """N° de TVA intracommunautaire français, clé calculée depuis le SIREN : celui du manifeste d'alamano
+    (FR17…) a une clé fausse, que les logiciels refusent."""
+    return f"FR{(12 + 3 * (int(siren) % 97)) % 97:02d}{siren}"
+
+
 def farm(src: Sources) -> str:
     company = src.manifest["company"]
     statement = src.telepac(REFERENCE_YEAR)
@@ -37,7 +43,7 @@ def farm(src: Sources) -> str:
         "legal_form": "GAEC",
         "siret": str(company["siret"]),
         "siren": str(company["siret"])[:9],
-        "vat_number": company["vat_number"],
+        "vat_number": fr_vat_number(str(company["siret"])[:9]),
         "activity_code": company["activity_code"],
         "pacage": statement.pacage,
         "address": {"line": mail["line_4"].capitalize(), "postal_code": mail["line_6"].split()[0],

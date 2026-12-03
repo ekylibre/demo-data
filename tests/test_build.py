@@ -57,3 +57,9 @@ def test_lyvre_fec_balanced_and_pieces_in_reference_year():
     for kind in ("sales", "purchases"):
         for piece in json.loads(files[f"lyvre/n/{kind}.json"]):
             assert piece["date"].startswith(str(REFERENCE_YEAR))
+
+
+def test_vat_number_key_is_computed_from_siren():
+    from demodata.emit_ref import fr_vat_number
+    assert fr_vat_number("326273729") == "FR19326273729"
+    assert fr_vat_number("404833048") == "FR83404833048"   # exemple public (clé 83)

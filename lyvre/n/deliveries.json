@@ -1,0 +1,72 @@
+[
+ {
+  "id": "487209af-7d66-5377-88ef-d2a6e6b4ed15",
+  "date": "2026-07-11",
+  "entity": "CHARENTES ELLIANCE",
+  "sale": "78ecc93d-a4e0-5e98-ae1b-bfe30d3d8726",
+  "lines": [
+   {
+    "article": "ART-PROD-BLE",
+    "label": "Blé tendre récolte 2026",
+    "quantity": 1439.1,
+    "unit": "q"
+   }
+  ]
+ },
+ {
+  "id": "c945d6bd-573a-58f7-b286-20668fea6879",
+  "date": "2026-07-14",
+  "entity": "CHARENTES ELLIANCE",
+  "sale": "78ecc93d-a4e0-5e98-ae1b-bfe30d3d8726",
+  "lines": [
+   {
+    "article": "ART-PROD-BLE",
+    "label": "Blé tendre récolte 2026",
+    "quantity": 1161.3,
+    "unit": "q"
+   }
+  ]
+ },
+ {
+  "id": "631aaaec-e18f-521c-b233-abb746277ba7",
+  "date": "2026-07-15",
+  "entity": "CHARENTES ELLIANCE",
+  "sale": "78ecc93d-a4e0-5e98-ae1b-bfe30d3d8726",
+  "lines": [
+   {
+    "article": "ART-PROD-BLE",
+    "label": "Blé tendre récolte 2026",
+    "quantity": 535.8,
+    "unit": "q"
+   }
+  ]
+ },
+ {
+  "id": "0479ff23-d184-591a-8dec-9fe76167673a",
+  "date": "2026-09-17",
+  "entity": "CHARENTES ELLIANCE",
+  "sale": "12cb5ab4-51e3-5004-a95f-37aa92a41e8e",
+  "lines": [
+   {
+    "article": "ART-PROD-TOURNESOL",
+    "label": "Tournesol récolte 2026",
+    "quantity": 582.1,
+    "unit": "q"
+   }
+  ]
+ },
+ {
+  "id": "1d2231dc-d3c2-59e5-8fbb-df2f4c19341a",
+  "date": "2026-09-28",
+  "entity": "CHARENTES ELLIANCE",
+  "sale": "596edced-d626-5836-849c-40b742c950c4",
+  "lines": [
+   {
+    "article": "ART-PROD-SOJA",
+    "label": "Soja récolte 2026",
+    "quantity": 292.4,
+    "unit": "q"
+   }
+  ]
+ }
+]

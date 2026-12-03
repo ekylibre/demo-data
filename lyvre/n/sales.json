@@ -187,6 +187,11 @@
   "tax": "3622.31",
   "total": "69482.51",
   "document": "invoice",
+  "deliveries": [
+   "487209af-7d66-5377-88ef-d2a6e6b4ed15",
+   "c945d6bd-573a-58f7-b286-20668fea6879",
+   "631aaaec-e18f-521c-b233-abb746277ba7"
+  ],
   "payment": {
    "date": "2026-09-03",
    "amount": "69482.51"
@@ -260,6 +265,9 @@
   "tax": "1408.68",
   "total": "27021.08",
   "document": "invoice",
+  "deliveries": [
+   "0479ff23-d184-591a-8dec-9fe76167673a"
+  ],
   "payment": {
    "date": "2026-11-06",
    "amount": "27021.08"
@@ -285,6 +293,9 @@
   "tax": "675.44",
   "total": "12956.24",
   "document": "invoice",
+  "deliveries": [
+   "1d2231dc-d3c2-59e5-8fbb-df2f4c19341a"
+  ],
   "payment": {
    "date": "2026-11-17",
    "amount": "12956.24"

@@ -30,5 +30,19 @@
   2024,
   2025,
   2026
- ]
+ ],
+ "organization": {
+  "name": "GAEC JOULIN",
+  "legal_form": "Groupement agricole d'exploitation en commun (GAEC)",
+  "siren": "326273729",
+  "vat_number": "FR19326273729",
+  "naf_code": "0111Z",
+  "address_line1": "8 rue du bouil bleu",
+  "postal_code": "17250",
+  "city": "SAINT-PORCHAIRE",
+  "country": "France",
+  "signatory_name": "Christian JOULIN",
+  "signatory_title": "Associé gérant",
+  "iban": "FR7630001007941234567890185"
+ }
 }
