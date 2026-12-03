@@ -1,0 +1,24 @@
+crop: TRN
+name: Tournesol
+species: helianthus_annuus
+nature: field_crop
+phyto_crop: "59001"
+steps:
+  - {procedure: plowing, label: Labour, window: [02-20, 03-10], hours_per_ha: 1.2, tools: [TRAC_R110, PLOW_02], doers: [AJ]}
+  - {procedure: seedbed_preparing, label: Préparation du lit de semence, window: [03-15, 04-01], hours_per_ha: 0.5, tools: [TRAC_745, PLOW_05], doers: [CJ]}
+  - procedure: sowing
+    label: Semis tournesol
+    window: [04-01, 04-20]
+    hours_per_ha: 0.6
+    tools: [TRAC_533, SEM_02]
+    doers: [DJ]
+    inputs: [{article: SUNFLOWER_01, dose: 5, unit: kilogram_per_hectare}]
+  - {procedure: hoeing, label: Binage, window: [05-05, 05-20], hours_per_ha: 0.6, tools: [TRAC_745, PLOW_07], doers: [DJ]}
+  - {procedure: hoeing, label: Second binage, window: [05-25, 06-10], hours_per_ha: 0.6, tools: [TRAC_745, PLOW_07], doers: [DJ], share: 0.6}
+  - procedure: harvesting
+    label: Récolte tournesol
+    window: [09-10, 09-30]
+    hours_per_ha: 0.6
+    tools: [CLAAS_98_SL, REM_18]
+    doers: [DJ]
+    outputs: [{article: PROD-TOURNESOL, yield: 27, unit: quintal_per_hectare, spread: 0.15}]

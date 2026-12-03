@@ -1,0 +1,38 @@
+crop: MIS
+name: Maïs ensilage
+species: zea_mays
+nature: field_crop
+phyto_crop: "55501"
+steps:
+  - procedure: organic_fertilizing
+    label: Épandage de fumier
+    window: [03-01, 03-25]
+    hours_per_ha: 0.8
+    tools: [TRAC_745, SPREADER_TRAILER]
+    doers: [YJ]
+    inputs: [{article: FUMIER, dose: 25, unit: ton_per_hectare}]
+  - {procedure: plowing, label: Labour, window: [03-20, 04-10], hours_per_ha: 1.2, tools: [TRAC_R110, PLOW_02], doers: [AJ]}
+  - {procedure: seedbed_preparing, label: Reprise du labour, window: [04-10, 04-25], hours_per_ha: 0.5, tools: [TRAC_745, PLOW_05], doers: [AJ]}
+  - procedure: sowing
+    label: Semis maïs 95 000 grains/ha
+    window: [04-20, 05-08]
+    hours_per_ha: 0.6
+    tools: [TRAC_533, SEM_02]
+    doers: [DJ]
+    inputs: [{article: ZEA_SEED_SHANNON, dose: 25, unit: kilogram_per_hectare}, {article: NP_18_46, dose: 100, unit: kilogram_per_hectare}]
+  - procedure: spraying
+    label: Désherbage de post-levée
+    window: [05-20, 06-05]
+    hours_per_ha: 0.25
+    tools: [TRAC_745, PULVE_01]
+    doers: [DJ]
+    purposes: [herbicide]
+    inputs: [{article: CALLISTO, dose: 0.5, unit: liter_per_hectare}, {article: BROMOTRIL_225, dose: 0.5, unit: liter_per_hectare}]
+  - {procedure: hoeing, label: Binage, window: [06-05, 06-20], hours_per_ha: 0.6, tools: [TRAC_745, PLOW_07], doers: [AJ], share: 0.5}
+  - procedure: harvesting
+    label: Ensilage
+    window: [09-01, 09-25]
+    hours_per_ha: 0.5
+    tools: [CLAAS_JAGUAR_870, REM_18, REM_11]
+    doers: [DJ, AJ, YJ]
+    outputs: [{article: PROD-MAIS-ENSILAGE, yield: 14, unit: ton_per_hectare, spread: 0.15}]

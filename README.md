@@ -7,6 +7,70 @@ This First-Run is an open *mirror* dataset of french farm (Gaec JOULIN / 17250 S
 
 demo folder is for local development and staging purposes
 
+# Démo unifiée Lyvre · Fourmy · Aiffel
+
+Le même GAEC JOULIN (28 parcelles, 112 ha, polyculture-élevage laitier) alimente les démos
+[demo.lyvre.org](https://demo.lyvre.org), [demo.fourmy.org](https://demo.fourmy.org) et
+[demo.aiffel.org](https://demo.aiffel.org). Les fichiers de chaque outil sont **générés** depuis `demo/` (source
+Ekylibre, inchangée) et `sources/` (hypothèses écrites à la main) ; ils ne se modifient pas à la main.
+
+| Dossier | Contenu | Format |
+| --- | --- | --- |
+| `ref/` | identité de la ferme, identifiants (UUID v5 par code), cas de décalage des dates | `demo-ref/1` |
+| `fourmy/` | fixture de la ferme (parcellaire, productions, matériel, intrants, interventions de 3 campagnes, stocks) et positions GPS (`positions.csv`) ; `mini/` : 5 parcelles pour les tests | `fourmy-fixture/1` |
+| `lyvre/` | profil, FEC des exercices N-2 et N-1 (`fec/`), pièces de l'exercice N (`n/` : ventes, achats, immobilisations, aides, stocks, écritures), agrégats de contrôle (`expected.json`) | `lyvre-demo/1` |
+| `aiffel/` | ferme, agent Duke, connexions (noms des variables d'environnement, jamais de secret), alias de mémoire | `aiffel-demo/1` |
+| `demo-data.yml` | manifeste : version, campagnes, formats, SHA-256 de chaque fichier, comptes attendus | |
+
+## Dates
+
+Les données sont écrites pour l'**année de référence 2026** (campagnes 2024, 2025, 2026). Au chargement, chaque
+outil décale toutes les dates de `delta = année civile du jour (Europe/Paris) − 2026` ans (un 29 février devient
+28 février) ; Lyvre et Aiffel écartent ce qui tombe après aujourd'hui, Fourmy le garde en interventions prévues.
+Les cas de test communs sont dans `ref/date-shift-cases.json`.
+
+## Régénérer
+
+Prérequis : [uv](https://docs.astral.sh/uv/) (Python ≥ 3.12).
+
+```sh
+uv sync
+uv run bin/build.py          # régénère ref/, lyvre/, fourmy/, aiffel/ et demo-data.yml
+uv run bin/build.py --check  # échoue si un fichier généré diffère
+uv run bin/validate.py       # contrôles sans base (sommes, références, FEC équilibrés, confidentialité)
+uv run pytest -q
+```
+
+La génération est déterministe (aucune date du jour, aléa à graine fixe). Contrôles avec les vrais outils :
+
+- Fourmy : `DATABASE_URL=postgres://… uv run bin/check_fourmy.py` charge la fixture dans une base Fourmy migrée
+  (mêmes règles que `loadFixture`) et compare les comptes ;
+- Lyvre : `scripts/agri_fixtures/load.py` de Lyvre charge `lyvre/` (profil et FEC) dans une instance au plan agricole.
+
+## Modifier la démo
+
+| Pour changer… | Éditer |
+| --- | --- |
+| l'assolement de chaque campagne | `sources/parcellaire.yml` |
+| un itinéraire technique (dates, doses, matériel, rendements) | `sources/itineraires/<culture>.yml` (voir `_LISEZMOI.md`) |
+| les intrants, prix et produits récoltés | `sources/articles.yml` |
+| les hypothèses comptables de l'exercice N (aides, fermage, MSA, cheptel, investissement) | `sources/complements.yml` |
+
+Puis `uv run bin/build.py`, committer les fichiers générés avec la source. La CI (`.github/workflows/build.yml`)
+relance les tests, vérifie que la régénération ne change rien et lance `bin/validate.py`, avec le secret
+`DEMO_FORBIDDEN_NAMES` (noms qui ne doivent jamais apparaître dans les fichiers publiés).
+
+## Publier une version
+
+Version calendaire `AAAA.MM.N` dans `VERSION`, reprise par le manifeste. Une étiquette Git du même nom publie
+l'archive que les outils chargent (« Charger la démo » ou ligne de commande) ; la démo en ligne suit la dernière.
+
+## Confidentialité
+
+Identité réelle de l'exploitation conservée (décision D-1). IBAN, mots de passe et clés sont
+neutralisés : IBAN d'exemple de la Banque de France, comptes de démonstration `@ekylibre.org`. Aucune donnée d'une
+autre exploitation : les itinéraires viennent d'agrégats anonymes (`bin/analyse_itineraires.py` n'imprime que des
+médianes et des effectifs).
 
 # Bugs
 

@@ -1,0 +1,54 @@
+crop: BTH
+name: Blé tendre d'hiver
+species: triticum_aestivum
+nature: field_crop
+phyto_crop: "51002"
+steps:
+  - {procedure: superficial_plowing, label: Déchaumage, year: -1, window: [08-20, 09-10], hours_per_ha: 0.5, tools: [TRAC_745, PLOW_04], doers: [AJ]}
+  - {procedure: plowing, label: Labour, year: -1, window: [10-01, 10-15], hours_per_ha: 1.2, tools: [TRAC_R110, PLOW_02], doers: [AJ], share: 0.5}
+  - {procedure: seedbed_preparing, label: Préparation du lit de semence, year: -1, window: [10-10, 10-25], hours_per_ha: 0.5, tools: [TRAC_745, PLOW_05], doers: [DJ]}
+  - procedure: sowing
+    label: Semis blé Rubisko
+    year: -1
+    window: [10-15, 11-05]
+    hours_per_ha: 0.7
+    tools: [TRAC_533, SEM_01]
+    doers: [DJ]
+    inputs: [{article: WHEAT_SEED_RUBISKO, dose: 145, unit: kilogram_per_hectare}]
+  - procedure: fertilizing
+    label: Apport d'azote (tallage)
+    window: [02-10, 03-01]
+    hours_per_ha: 0.2
+    tools: [TRAC_745, EPAN_01]
+    doers: [AJ]
+    inputs: [{article: AMMO_33, dose: 120, unit: kilogram_per_hectare}]
+  - procedure: spraying
+    label: Désherbage de printemps
+    window: [03-05, 03-25]
+    hours_per_ha: 0.25
+    tools: [TRAC_745, PULVE_01]
+    doers: [DJ]
+    purposes: [herbicide]
+    inputs: [{article: MEXTRA, dose: 1.3, unit: liter_per_hectare}, {article: ATLANTIS_WG, dose: 0.4, unit: kilogram_per_hectare}]
+  - procedure: fertilizing
+    label: Apport d'azote (montaison)
+    window: [04-01, 04-15]
+    hours_per_ha: 0.2
+    tools: [TRAC_745, EPAN_01]
+    doers: [AJ]
+    inputs: [{article: AMMO_33, dose: 150, unit: kilogram_per_hectare}]
+  - procedure: spraying
+    label: Fongicide
+    window: [04-20, 05-10]
+    hours_per_ha: 0.25
+    tools: [TRAC_745, PULVE_01]
+    doers: [DJ]
+    purposes: [fungicide]
+    inputs: [{article: AVIATOR_XPRO, dose: 0.8, unit: liter_per_hectare}]
+  - procedure: harvesting
+    label: Moisson
+    window: [07-05, 07-20]
+    hours_per_ha: 0.6
+    tools: [CLAAS_98_SL, REM_18]
+    doers: [DJ, AJ]
+    outputs: [{article: PROD-BLE, yield: 72, unit: quintal_per_hectare, spread: 0.12}]

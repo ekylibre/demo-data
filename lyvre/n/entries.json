@@ -1,0 +1,506 @@
+[
+ {
+  "id": "18c9f921-dc49-5ea6-aac3-6676218c44b0",
+  "journal": "BQ",
+  "date": "2026-01-15",
+  "label": "MSA 17 cotisations des associés exploitants",
+  "lines": [
+   {
+    "account": "646",
+    "debit": "4850.00",
+    "credit": "0.00"
+   },
+   {
+    "account": "512",
+    "debit": "0.00",
+    "credit": "4850.00"
+   }
+  ]
+ },
+ {
+  "id": "803ecee8-b9ca-5058-86e0-c632653a4c36",
+  "journal": "BQ",
+  "date": "2026-01-31",
+  "label": "Virement salaire antoine joulin 01/2026",
+  "lines": [
+   {
+    "account": "421",
+    "debit": "1291.12",
+    "credit": "0.00"
+   },
+   {
+    "account": "512",
+    "debit": "0.00",
+    "credit": "1291.12"
+   }
+  ]
+ },
+ {
+  "id": "cf1aa26b-baab-5049-9f0f-6e923d412989",
+  "journal": "OD",
+  "date": "2026-01-31",
+  "label": "Salaire Antoine JOULIN 01/2026",
+  "lines": [
+   {
+    "account": "64111",
+    "debit": "1291.12",
+    "credit": "0.00"
+   },
+   {
+    "account": "421",
+    "debit": "0.00",
+    "credit": "1291.12"
+   }
+  ]
+ },
+ {
+  "id": "0191bfb7-be96-59f7-96fc-1971a53a360e",
+  "journal": "BQ",
+  "date": "2026-02-27",
+  "label": "Virement salaire antoine joulin 02/2026",
+  "lines": [
+   {
+    "account": "421",
+    "debit": "1291.12",
+    "credit": "0.00"
+   },
+   {
+    "account": "512",
+    "debit": "0.00",
+    "credit": "1291.12"
+   }
+  ]
+ },
+ {
+  "id": "0a99525c-cc84-5e12-82ae-82ee6fd69104",
+  "journal": "OD",
+  "date": "2026-02-27",
+  "label": "Salaire Antoine JOULIN 02/2026",
+  "lines": [
+   {
+    "account": "64111",
+    "debit": "1291.12",
+    "credit": "0.00"
+   },
+   {
+    "account": "421",
+    "debit": "0.00",
+    "credit": "1291.12"
+   }
+  ]
+ },
+ {
+  "id": "a7fd3036-1a73-575d-8a57-579d7aa5912a",
+  "journal": "BQ",
+  "date": "2026-03-31",
+  "label": "Virement salaire antoine joulin 03/2026",
+  "lines": [
+   {
+    "account": "421",
+    "debit": "1291.12",
+    "credit": "0.00"
+   },
+   {
+    "account": "512",
+    "debit": "0.00",
+    "credit": "1291.12"
+   }
+  ]
+ },
+ {
+  "id": "34798f52-5ee4-5873-b6a0-67a83f84e50d",
+  "journal": "OD",
+  "date": "2026-03-31",
+  "label": "Salaire Antoine JOULIN 03/2026",
+  "lines": [
+   {
+    "account": "64111",
+    "debit": "1291.12",
+    "credit": "0.00"
+   },
+   {
+    "account": "421",
+    "debit": "0.00",
+    "credit": "1291.12"
+   }
+  ]
+ },
+ {
+  "id": "7f383a84-bf86-55e1-abac-0479e6695e7d",
+  "journal": "BQ",
+  "date": "2026-04-15",
+  "label": "MSA 17 cotisations des associés exploitants",
+  "lines": [
+   {
+    "account": "646",
+    "debit": "4850.00",
+    "credit": "0.00"
+   },
+   {
+    "account": "512",
+    "debit": "0.00",
+    "credit": "4850.00"
+   }
+  ]
+ },
+ {
+  "id": "b4ccddfa-b309-5351-9759-18178fdbea97",
+  "journal": "BQ",
+  "date": "2026-04-30",
+  "label": "Virement salaire antoine joulin 04/2026",
+  "lines": [
+   {
+    "account": "421",
+    "debit": "1291.12",
+    "credit": "0.00"
+   },
+   {
+    "account": "512",
+    "debit": "0.00",
+    "credit": "1291.12"
+   }
+  ]
+ },
+ {
+  "id": "79780152-abb7-540b-915c-17144ede35e5",
+  "journal": "OD",
+  "date": "2026-04-30",
+  "label": "Salaire Antoine JOULIN 04/2026",
+  "lines": [
+   {
+    "account": "64111",
+    "debit": "1291.12",
+    "credit": "0.00"
+   },
+   {
+    "account": "421",
+    "debit": "0.00",
+    "credit": "1291.12"
+   }
+  ]
+ },
+ {
+  "id": "7d53af93-5513-52fb-847b-a956bd1ca863",
+  "journal": "BQ",
+  "date": "2026-05-31",
+  "label": "Virement salaire antoine joulin 05/2026",
+  "lines": [
+   {
+    "account": "421",
+    "debit": "1291.12",
+    "credit": "0.00"
+   },
+   {
+    "account": "512",
+    "debit": "0.00",
+    "credit": "1291.12"
+   }
+  ]
+ },
+ {
+  "id": "5fa03334-8595-597f-b590-756b1713a277",
+  "journal": "OD",
+  "date": "2026-05-31",
+  "label": "Salaire Antoine JOULIN 05/2026",
+  "lines": [
+   {
+    "account": "64111",
+    "debit": "1291.12",
+    "credit": "0.00"
+   },
+   {
+    "account": "421",
+    "debit": "0.00",
+    "credit": "1291.12"
+   }
+  ]
+ },
+ {
+  "id": "209ead63-0b9a-55ff-8e5a-5dbb1877db02",
+  "journal": "BQ",
+  "date": "2026-06-30",
+  "label": "Virement salaire antoine joulin 06/2026",
+  "lines": [
+   {
+    "account": "421",
+    "debit": "1291.12",
+    "credit": "0.00"
+   },
+   {
+    "account": "512",
+    "debit": "0.00",
+    "credit": "1291.12"
+   }
+  ]
+ },
+ {
+  "id": "5e2dc1db-e125-5dc8-aa92-654d5a9cfb5b",
+  "journal": "OD",
+  "date": "2026-06-30",
+  "label": "Salaire Antoine JOULIN 06/2026",
+  "lines": [
+   {
+    "account": "64111",
+    "debit": "1291.12",
+    "credit": "0.00"
+   },
+   {
+    "account": "421",
+    "debit": "0.00",
+    "credit": "1291.12"
+   }
+  ]
+ },
+ {
+  "id": "a8bdbc61-f079-578b-a89e-40f56c54df5e",
+  "journal": "BQ",
+  "date": "2026-07-15",
+  "label": "MSA 17 cotisations des associés exploitants",
+  "lines": [
+   {
+    "account": "646",
+    "debit": "4850.00",
+    "credit": "0.00"
+   },
+   {
+    "account": "512",
+    "debit": "0.00",
+    "credit": "4850.00"
+   }
+  ]
+ },
+ {
+  "id": "06ac3948-ba38-568e-a2c3-6ec31537b21e",
+  "journal": "BQ",
+  "date": "2026-07-31",
+  "label": "Virement salaire antoine joulin 07/2026",
+  "lines": [
+   {
+    "account": "421",
+    "debit": "1291.12",
+    "credit": "0.00"
+   },
+   {
+    "account": "512",
+    "debit": "0.00",
+    "credit": "1291.12"
+   }
+  ]
+ },
+ {
+  "id": "2b96c4c4-9df6-570d-9cae-46d1ef47ae3f",
+  "journal": "OD",
+  "date": "2026-07-31",
+  "label": "Salaire Antoine JOULIN 07/2026",
+  "lines": [
+   {
+    "account": "64111",
+    "debit": "1291.12",
+    "credit": "0.00"
+   },
+   {
+    "account": "421",
+    "debit": "0.00",
+    "credit": "1291.12"
+   }
+  ]
+ },
+ {
+  "id": "c3f3dbdf-f87b-56fc-ae87-fdee3d4a0fb9",
+  "journal": "BQ",
+  "date": "2026-08-31",
+  "label": "Virement salaire antoine joulin 08/2026",
+  "lines": [
+   {
+    "account": "421",
+    "debit": "1291.12",
+    "credit": "0.00"
+   },
+   {
+    "account": "512",
+    "debit": "0.00",
+    "credit": "1291.12"
+   }
+  ]
+ },
+ {
+  "id": "f9dd19a3-1253-528e-a272-ce2dcf9945c4",
+  "journal": "OD",
+  "date": "2026-08-31",
+  "label": "Salaire Antoine JOULIN 08/2026",
+  "lines": [
+   {
+    "account": "64111",
+    "debit": "1291.12",
+    "credit": "0.00"
+   },
+   {
+    "account": "421",
+    "debit": "0.00",
+    "credit": "1291.12"
+   }
+  ]
+ },
+ {
+  "id": "f7a6797a-7355-590a-9056-0335e95e0f55",
+  "journal": "BQ",
+  "date": "2026-09-30",
+  "label": "Virement salaire antoine joulin 09/2026",
+  "lines": [
+   {
+    "account": "421",
+    "debit": "1291.12",
+    "credit": "0.00"
+   },
+   {
+    "account": "512",
+    "debit": "0.00",
+    "credit": "1291.12"
+   }
+  ]
+ },
+ {
+  "id": "19893e0b-289f-524e-a5c8-17e28f09c858",
+  "journal": "OD",
+  "date": "2026-09-30",
+  "label": "Salaire Antoine JOULIN 09/2026",
+  "lines": [
+   {
+    "account": "64111",
+    "debit": "1291.12",
+    "credit": "0.00"
+   },
+   {
+    "account": "421",
+    "debit": "0.00",
+    "credit": "1291.12"
+   }
+  ]
+ },
+ {
+  "id": "d10711c1-353d-5422-a5a6-1c030d23b4f1",
+  "journal": "BQ",
+  "date": "2026-10-15",
+  "label": "MSA 17 cotisations des associés exploitants",
+  "lines": [
+   {
+    "account": "646",
+    "debit": "4850.00",
+    "credit": "0.00"
+   },
+   {
+    "account": "512",
+    "debit": "0.00",
+    "credit": "4850.00"
+   }
+  ]
+ },
+ {
+  "id": "8e91f095-333c-54af-94ef-bff9c869b0fa",
+  "journal": "BQ",
+  "date": "2026-10-31",
+  "label": "Virement salaire antoine joulin 10/2026",
+  "lines": [
+   {
+    "account": "421",
+    "debit": "1291.12",
+    "credit": "0.00"
+   },
+   {
+    "account": "512",
+    "debit": "0.00",
+    "credit": "1291.12"
+   }
+  ]
+ },
+ {
+  "id": "fbf2727d-4a48-51b6-a57c-cdf780ec9fe7",
+  "journal": "OD",
+  "date": "2026-10-31",
+  "label": "Salaire Antoine JOULIN 10/2026",
+  "lines": [
+   {
+    "account": "64111",
+    "debit": "1291.12",
+    "credit": "0.00"
+   },
+   {
+    "account": "421",
+    "debit": "0.00",
+    "credit": "1291.12"
+   }
+  ]
+ },
+ {
+  "id": "486c6d65-5170-5c18-bb09-cad1f498b894",
+  "journal": "BQ",
+  "date": "2026-11-30",
+  "label": "Virement salaire antoine joulin 11/2026",
+  "lines": [
+   {
+    "account": "421",
+    "debit": "1291.12",
+    "credit": "0.00"
+   },
+   {
+    "account": "512",
+    "debit": "0.00",
+    "credit": "1291.12"
+   }
+  ]
+ },
+ {
+  "id": "1f06784e-cc57-55bf-8a59-bf7d944f7732",
+  "journal": "OD",
+  "date": "2026-11-30",
+  "label": "Salaire Antoine JOULIN 11/2026",
+  "lines": [
+   {
+    "account": "64111",
+    "debit": "1291.12",
+    "credit": "0.00"
+   },
+   {
+    "account": "421",
+    "debit": "0.00",
+    "credit": "1291.12"
+   }
+  ]
+ },
+ {
+  "id": "ddce3bec-bde6-5fbe-a2e7-2e4a540267db",
+  "journal": "BQ",
+  "date": "2026-12-31",
+  "label": "Virement salaire antoine joulin 12/2026",
+  "lines": [
+   {
+    "account": "421",
+    "debit": "1291.12",
+    "credit": "0.00"
+   },
+   {
+    "account": "512",
+    "debit": "0.00",
+    "credit": "1291.12"
+   }
+  ]
+ },
+ {
+  "id": "d693c81f-f129-5c33-8023-4eae2e711636",
+  "journal": "OD",
+  "date": "2026-12-31",
+  "label": "Salaire Antoine JOULIN 12/2026",
+  "lines": [
+   {
+    "account": "64111",
+    "debit": "1291.12",
+    "credit": "0.00"
+   },
+   {
+    "account": "421",
+    "debit": "0.00",
+    "credit": "1291.12"
+   }
+  ]
+ }
+]

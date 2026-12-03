@@ -1,0 +1,381 @@
+[
+ {
+  "id": "6579d9c8-3e46-578b-a3ec-0576a0428c64",
+  "ref": "BLEU-2026INT",
+  "date": "2026-01-15",
+  "entity": "BLEU",
+  "lines": [
+   {
+    "label": "Abonnement internet",
+    "quantity": 1.0,
+    "unit": null,
+    "unit_price": "30.00",
+    "vat_rate": "20",
+    "account": "626"
+   }
+  ],
+  "untaxed": "30.00",
+  "tax": "6.00",
+  "total": "36.00",
+  "invoice_number": "2026INT",
+  "payment": {
+   "date": "2026-02-14",
+   "amount": "36.00"
+  }
+ },
+ {
+  "id": "cd43bd8c-f808-5fbc-b795-6e66e3b911bc",
+  "ref": "EDF-2026EDF",
+  "date": "2026-01-15",
+  "entity": "EDF",
+  "lines": [
+   {
+    "label": "Electricite",
+    "quantity": 1.0,
+    "unit": null,
+    "unit_price": "200.00",
+    "vat_rate": "20",
+    "account": "60613"
+   }
+  ],
+  "untaxed": "200.00",
+  "tax": "40.00",
+  "total": "240.00",
+  "invoice_number": "2026EDF",
+  "payment": {
+   "date": "2026-02-14",
+   "amount": "240.00"
+  }
+ },
+ {
+  "id": "c6f06dd4-ea48-56fb-aa64-fab7e725803a",
+  "ref": "CREDIT-QUI-BRICOLE-2026FB",
+  "date": "2026-01-25",
+  "entity": "CREDIT QUI BRICOLE",
+  "lines": [
+   {
+    "label": "Frais bancaires",
+    "quantity": 1.0,
+    "unit": null,
+    "unit_price": "50.00",
+    "vat_rate": "20",
+    "account": "6278"
+   }
+  ],
+  "untaxed": "50.00",
+  "tax": "10.00",
+  "total": "60.00",
+  "invoice_number": "2026FB",
+  "payment": {
+   "date": "2026-02-24",
+   "amount": "60.00"
+  }
+ },
+ {
+  "id": "10a776fd-99c3-5008-a8e4-068f926ccf1e",
+  "ref": "CHARENTES-ELLIANCE-INTRANTS-202602",
+  "date": "2026-02-07",
+  "entity": "CHARENTES ELLIANCE",
+  "lines": [
+   {
+    "label": "Ammonitrate 33,5",
+    "quantity": 6082.2,
+    "unit": "kg",
+    "unit_price": "0.42",
+    "vat_rate": "10",
+    "account": "60111",
+    "article": "ART-AMMO_33"
+   },
+   {
+    "label": "Atlantis WG",
+    "quantity": 20.3,
+    "unit": "kg",
+    "unit_price": "92.00",
+    "vat_rate": "10",
+    "account": "60113",
+    "article": "ART-ATLANTIS_WG"
+   },
+   {
+    "label": "Mextra",
+    "quantity": 65.9,
+    "unit": "L",
+    "unit_price": "38.50",
+    "vat_rate": "10",
+    "account": "60113",
+    "article": "ART-MEXTRA"
+   }
+  ],
+  "untaxed": "6959.27",
+  "tax": "695.93",
+  "total": "7655.20",
+  "invoice_number": "APPRO-202602",
+  "payment": {
+   "date": "2026-03-24",
+   "amount": "7655.20"
+  }
+ },
+ {
+  "id": "e20f7e81-16f4-596e-b363-34ca4a86a049",
+  "ref": "DELTI-SUD-2026DT",
+  "date": "2026-02-15",
+  "entity": "DELTI SUD",
+  "lines": [
+   {
+    "label": "Frais reparation",
+    "quantity": 1.0,
+    "unit": null,
+    "unit_price": "1580.00",
+    "vat_rate": "20",
+    "account": "6155"
+   }
+  ],
+  "untaxed": "1580.00",
+  "tax": "316.00",
+  "total": "1896.00",
+  "invoice_number": "2026DT",
+  "payment": {
+   "date": "2026-03-17",
+   "amount": "1896.00"
+  }
+ },
+ {
+  "id": "c278533e-45aa-5756-840f-13f8e634ab9a",
+  "ref": "DELTI-SUD-2026-0312-BIN",
+  "date": "2026-03-12",
+  "entity": "DELTI SUD",
+  "lines": [
+   {
+    "label": "Bineuse 6 rangs à guidage caméra",
+    "quantity": 1.0,
+    "unit": null,
+    "unit_price": "14500.00",
+    "vat_rate": "20",
+    "account": "2154"
+   }
+  ],
+  "untaxed": "14500.00",
+  "tax": "2900.00",
+  "total": "17400.00",
+  "invoice_number": "2026-0312-BIN",
+  "payment": {
+   "date": "2026-04-11",
+   "amount": "17400.00"
+  }
+ },
+ {
+  "id": "8b31e972-9d71-551f-9d10-8b629f5e1ace",
+  "ref": "GROUPETTO-2026ASS",
+  "date": "2026-03-15",
+  "entity": "GROUPETTO",
+  "lines": [
+   {
+    "label": "Ass rc",
+    "quantity": 1.0,
+    "unit": null,
+    "unit_price": "2500.00",
+    "vat_rate": "20",
+    "account": "6161"
+   }
+  ],
+  "untaxed": "2500.00",
+  "tax": "500.00",
+  "total": "3000.00",
+  "invoice_number": "2026ASS",
+  "payment": {
+   "date": "2026-04-14",
+   "amount": "3000.00"
+  }
+ },
+ {
+  "id": "8b31e972-9d71-551f-9d10-8b629f5e1ace",
+  "ref": "GROUPETTO-2026ASS",
+  "date": "2026-03-15",
+  "entity": "GROUPETTO",
+  "lines": [
+   {
+    "label": "Ass mat",
+    "quantity": 1.0,
+    "unit": null,
+    "unit_price": "5400.00",
+    "vat_rate": "20",
+    "account": "6161"
+   }
+  ],
+  "untaxed": "5400.00",
+  "tax": "1080.00",
+  "total": "6480.00",
+  "invoice_number": "2026ASS",
+  "payment": {
+   "date": "2026-04-14",
+   "amount": "6480.00"
+  }
+ },
+ {
+  "id": "8b31e972-9d71-551f-9d10-8b629f5e1ace",
+  "ref": "GROUPETTO-2026ASS",
+  "date": "2026-03-15",
+  "entity": "GROUPETTO",
+  "lines": [
+   {
+    "label": "Ass bat",
+    "quantity": 1.0,
+    "unit": null,
+    "unit_price": "1500.00",
+    "vat_rate": "20",
+    "account": "6161"
+   }
+  ],
+  "untaxed": "1500.00",
+  "tax": "300.00",
+  "total": "1800.00",
+  "invoice_number": "2026ASS",
+  "payment": {
+   "date": "2026-04-14",
+   "amount": "1800.00"
+  }
+ },
+ {
+  "id": "e6b5a100-d0d3-54e7-8e33-9d72630d9dc5",
+  "ref": "CHARENTES-ELLIANCE-INTRANTS-202603",
+  "date": "2026-03-23",
+  "entity": "CHARENTES ELLIANCE",
+  "lines": [
+   {
+    "label": "Ammonitrate 33,5",
+    "quantity": 7602.8,
+    "unit": "kg",
+    "unit_price": "0.42",
+    "vat_rate": "10",
+    "account": "60111",
+    "article": "ART-AMMO_33"
+   },
+   {
+    "label": "Semence de tournesol",
+    "quantity": 109.1,
+    "unit": "kg",
+    "unit_price": "21.00",
+    "vat_rate": "10",
+    "account": "60112",
+    "article": "ART-SUNFLOWER_01"
+   }
+  ],
+  "untaxed": "5484.28",
+  "tax": "548.43",
+  "total": "6032.71",
+  "invoice_number": "APPRO-202603",
+  "payment": {
+   "date": "2026-05-07",
+   "amount": "6032.71"
+  }
+ },
+ {
+  "id": "e669a3c2-4c7a-56d5-b350-fe3b545d5134",
+  "ref": "CHARENTES-ELLIANCE-INTRANTS-202604",
+  "date": "2026-04-12",
+  "entity": "CHARENTES ELLIANCE",
+  "lines": [
+   {
+    "label": "Aviator Xpro",
+    "quantity": 40.5,
+    "unit": "L",
+    "unit_price": "61.00",
+    "vat_rate": "10",
+    "account": "60113",
+    "article": "ART-AVIATOR_XPRO"
+   },
+   {
+    "label": "Phosphate d'ammoniaque 18-46",
+    "quantity": 2117.6,
+    "unit": "kg",
+    "unit_price": "0.71",
+    "vat_rate": "10",
+    "account": "60111",
+    "article": "ART-NP_18_46"
+   },
+   {
+    "label": "Semence de soja",
+    "quantity": 710.0,
+    "unit": "kg",
+    "unit_price": "1.35",
+    "vat_rate": "10",
+    "account": "60112",
+    "article": "ART-SOY_SEED"
+   },
+   {
+    "label": "Semence de maïs Shannon (dose 50 000 grains)",
+    "quantity": 529.4,
+    "unit": "kg",
+    "unit_price": "9.80",
+    "vat_rate": "10",
+    "account": "60112",
+    "article": "ART-ZEA_SEED_SHANNON"
+   }
+  ],
+  "untaxed": "10120.62",
+  "tax": "1012.06",
+  "total": "11132.68",
+  "invoice_number": "APPRO-202604",
+  "payment": {
+   "date": "2026-05-27",
+   "amount": "11132.68"
+  }
+ },
+ {
+  "id": "be4fce70-3f42-5cdf-85c0-a613c3610966",
+  "ref": "CHARENTES-ELLIANCE-INTRANTS-202605",
+  "date": "2026-05-17",
+  "entity": "CHARENTES ELLIANCE",
+  "lines": [
+   {
+    "label": "Bromotril 225",
+    "quantity": 10.6,
+    "unit": "L",
+    "unit_price": "55.00",
+    "vat_rate": "10",
+    "account": "60113",
+    "article": "ART-BROMOTRIL_225"
+   },
+   {
+    "label": "Callisto",
+    "quantity": 10.6,
+    "unit": "L",
+    "unit_price": "45.80",
+    "vat_rate": "10",
+    "account": "60113",
+    "article": "ART-CALLISTO"
+   }
+  ],
+  "untaxed": "1068.48",
+  "tax": "106.85",
+  "total": "1175.33",
+  "invoice_number": "APPRO-202605",
+  "payment": {
+   "date": "2026-07-01",
+   "amount": "1175.33"
+  }
+ },
+ {
+  "id": "7ba15ef2-d10d-56c3-b06d-fa6eb1404897",
+  "ref": "SCI-CHENES-VERTS-FERMAGE-2026",
+  "date": "2026-11-11",
+  "entity": "SCI Chênes verts",
+  "lines": [
+   {
+    "label": "Fermage 2026",
+    "quantity": 1.0,
+    "unit": null,
+    "unit_price": "9850.00",
+    "vat_rate": "0",
+    "account": "6131"
+   }
+  ],
+  "untaxed": "9850.00",
+  "tax": "0.00",
+  "total": "9850.00",
+  "invoice_number": "FERMAGE-2026",
+  "payment": {
+   "date": "2026-11-11",
+   "amount": "9850.00"
+  }
+ }
+]

@@ -1,0 +1,52 @@
+version: 2026.12.0-rc1
+reference_year: 2026
+campaigns:
+- 2024
+- 2025
+- 2026
+farm:
+  code: GAEC-JOULIN
+  name: GAEC JOULIN
+license: CC-BY-SA-4.0
+date_shift: delta = année civile du jour (Europe/Paris) - reference_year ; ref/date-shift-cases.json
+contents:
+  ref:
+    path: ref/
+    format: demo-ref/1
+    sha256:
+      date-shift-cases.json: 377ca475924afc971f928807fbbc0d9732888095db8531f08e756ee93099b3d6
+      farm.yml: 7cf99fbbb24147ec636fc42dcf95861567393ff3c9ba43217ab7f5aa9ae59c77
+      ids.csv: 2a702637a6d8fb376780b0e7472f9bcbc4ee527133384ac68002533090d45efa
+  lyvre:
+    path: lyvre/
+    format: lyvre-demo/1
+    sha256:
+      expected.json: e1cd49b3f4f9b332c5e4be0e0839e8a95aefb843ab36f31639924c4e9cb3a38b
+      fec/FEC20241231.txt: dcefab7a48d158a3b7d60fd3db04ee1d806c557a82007e139feee5e5f362b226
+      fec/FEC20251231.txt: 89019b6f21999a27ef8d4d147b129e62e55b6899d17c2a82a7eafdb24c1bd2ea
+      n/aids.json: a1ede6e94f4867c0d588e96e11059915157691f063316cf6e969e4c69ffa0f21
+      n/assets.json: 6ce0c45a31e9402f964c11ba9d1337fc090515696d1ebd31bfd0015380667b28
+      n/entities.json: 2974b7f282dd1f95513dc6af7afbf30a799d5834a3e9a7be38ee2d808c3dcf3c
+      n/entries.json: 8acda8324df3e762217b411a1a1b2661d3a59e11680e2dc14757e1a5fadea9b5
+      n/purchases.json: 19c6fc29192c18b2235ed18adffffb79a16e08e4e4a58d1b851869fa732fdd3a
+      n/sales.json: 250ceafe25745fcfdd5b78eb0fed7940450fc6d52b2701a26df79fa104f17558
+      n/stock.json: b78cad0faeccf4cb73b1b13251b33f2cde840e9f5fba8369e04010391e714a41
+      profile.json: 9469a10ff996d5f3fbd886e825d016283d7cef98c20fe2664d8a263a71fb4ec4
+  fourmy:
+    path: fourmy/
+    format: fourmy-fixture/1
+    sha256:
+      gaec-joulin.json: 7bd5f9c159724dab354539cbeed5836022f4ed130f56481902e886db3d227d52
+      mini/gaec-joulin.json: 3689c1009141ad289529b02070e642a6cf8612de349ca23016ce5be4071f2bfe
+      mini/positions.csv: fdec3ad08539e05084f718b944e050198cc8d06e481197a0d12eacf8dc83d208
+      positions.csv: 28b7bd5d705ffa46822bf4d99b72ea677a280e4b78a3fce07dfee916a000f5b7
+  aiffel:
+    path: aiffel/
+    format: aiffel-demo/1
+    sha256:
+      farm.yml: 5867135596c994d09a0a2ae06b4c5835e6be07b6db4666ae49f6b0e4954a8e7e
+expected:
+  parcels: 28
+  hectares: 112.1
+  interventions: 167
+  positions: 63028

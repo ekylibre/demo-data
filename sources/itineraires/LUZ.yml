@@ -1,0 +1,42 @@
+crop: LUZ
+name: Luzerne
+species: medicago_sativa
+nature: grassland
+phyto_crop: "54501"
+steps:
+  - {procedure: superficial_plowing, label: Préparation du sol, year: -1, window: [08-01, 08-20], hours_per_ha: 0.5, tools: [TRAC_745, PLOW_03], doers: [AJ], when: first_year}
+  - procedure: sowing
+    label: Semis luzerne
+    year: -1
+    window: [08-20, 09-10]
+    hours_per_ha: 0.6
+    tools: [TRAC_533, SEM_01]
+    doers: [DJ]
+    when: first_year
+    inputs: [{article: LUCERNE_SEED, dose: 25, unit: kilogram_per_hectare}]
+  - procedure: plant_mowing
+    label: Fauche
+    window: [05-05, 05-25]
+    hours_per_ha: 0.5
+    tools: [TRAC_R110, FAUCHEUSE]
+    doers: [AJ]
+  - procedure: harvesting
+    label: Pressage première coupe
+    window: [05-25, 06-05]
+    hours_per_ha: 0.5
+    tools: [TRAC_R110, PRESSE-BALLE-RONDE]
+    doers: [AJ]
+    outputs: [{article: PROD-FOIN-LUZERNE, yield: 4, unit: ton_per_hectare, spread: 0.15}]
+  - procedure: plant_mowing
+    label: Fauche
+    window: [07-01, 07-15]
+    hours_per_ha: 0.5
+    tools: [TRAC_R110, FAUCHEUSE]
+    doers: [AJ]
+  - procedure: harvesting
+    label: Pressage deuxième coupe
+    window: [07-15, 07-25]
+    hours_per_ha: 0.5
+    tools: [TRAC_R110, PRESSE-BALLE-RONDE]
+    doers: [AJ]
+    outputs: [{article: PROD-FOIN-LUZERNE, yield: 3, unit: ton_per_hectare, spread: 0.2}]

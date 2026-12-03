@@ -1,0 +1,25 @@
+[project]
+name = "demodata"
+version = "0.1.0"
+description = "Générateur du jeu de démo unifié GAEC JOULIN (Lyvre, Fourmy, Aiffel)"
+requires-python = ">=3.12"
+license = "CC-BY-SA-4.0"
+dependencies = [
+  "pyshp>=2.3",
+  "pyproj>=3.6",
+  "shapely>=2.0",
+  "PyYAML>=6.0",
+]
+
+[dependency-groups]
+dev = [
+    "psycopg[binary]>=3.2",
+    "pytest>=8",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

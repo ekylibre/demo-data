@@ -1,0 +1,29 @@
+crop: MLC
+name: Méteil (triticale et pois)
+species: x_triticosecale
+nature: field_crop
+phyto_crop: "51004"
+steps:
+  - {procedure: plowing, label: Labour, year: -1, window: [10-01, 10-20], hours_per_ha: 1.2, tools: [TRAC_R110, PLOW_02], doers: [AJ]}
+  - procedure: sowing
+    label: Semis méteil
+    year: -1
+    window: [10-20, 11-10]
+    hours_per_ha: 0.7
+    tools: [TRAC_533, SEM_01]
+    doers: [DJ]
+    inputs: [{article: METEIL_SEED, dose: 170, unit: kilogram_per_hectare}]
+  - procedure: organic_fertilizing
+    label: Épandage de fumier
+    window: [02-15, 03-10]
+    hours_per_ha: 0.8
+    tools: [TRAC_745, SPREADER_TRAILER]
+    doers: [YJ]
+    inputs: [{article: FUMIER, dose: 15, unit: ton_per_hectare}]
+  - procedure: harvesting
+    label: Moisson méteil
+    window: [07-01, 07-15]
+    hours_per_ha: 0.6
+    tools: [CLAAS_98_SL, REM_18]
+    doers: [DJ]
+    outputs: [{article: PROD-METEIL, yield: 45, unit: quintal_per_hectare, spread: 0.15}]

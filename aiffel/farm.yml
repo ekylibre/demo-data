@@ -1,0 +1,222 @@
+format: aiffel-demo/1
+farm:
+  code: GAEC-JOULIN
+  name: GAEC JOULIN
+  uuid: 29832a23-fa8f-587b-b515-88f7ec54e898
+  agent:
+    name: Duke
+    icon: hibou
+connections:
+- connector: fourmy
+  base_url_env: DEMO_FOURMY_URL
+  farm: 29832a23-fa8f-587b-b515-88f7ec54e898
+  secret_env: FOURMY_DEMO_API_KEY
+- connector: lyvre
+  base_url_env: DEMO_LYVRE_URL
+  tenant: gaec-joulin
+  secret_env: LYVRE_DEMO_SERVICE_KEY
+memory:
+- kind: alias
+  text: Petit champ
+  ref: PARC-ZC01
+  uuid: e1f9aa3c-63f6-5db2-b198-f3f95d089f5a
+  note: parcelle ZC01, 2.56 ha
+- kind: alias
+  text: Grand champ
+  ref: PARC-ZC02
+  uuid: f6bbe763-1336-5dbb-8532-1e1382074d5c
+  note: parcelle ZC02, 5.01 ha
+- kind: alias
+  text: Bousseau
+  ref: PARC-ZC03
+  uuid: c81b64fd-50fd-57ef-a750-19c2f78b231e
+  note: parcelle ZC03, 1.28 ha
+- kind: alias
+  text: Raguenaud
+  ref: PARC-ZC04
+  uuid: 2b31fa51-c1da-5ff9-ae08-c6838029b31e
+  note: parcelle ZC04, 0.65 ha
+- kind: alias
+  text: Le terrier
+  ref: PARC-ZC05
+  uuid: b67ca540-46aa-5898-b8c4-f4cfd2325a59
+  note: parcelle ZC05, 1.21 ha
+- kind: alias
+  text: Enclouse des châtaigniers
+  ref: PARC-ZC06
+  uuid: 1ebb540f-cbd0-5151-9cd4-0378709e52f3
+  note: parcelle ZC06, 9.73 ha
+- kind: alias
+  text: Bois granger
+  ref: PARC-ZC07
+  uuid: b9f5c806-df07-5751-bb02-492e07fd015f
+  note: parcelle ZC07, 4.25 ha
+- kind: alias
+  text: Orme 5 têtes 2
+  ref: PARC-ZC08
+  uuid: 942651cc-4f4e-5b2c-8f34-f1a2ed919e74
+  note: parcelle ZC08, 4.06 ha
+- kind: alias
+  text: Orme 5 têtes 1
+  ref: PARC-ZC09
+  uuid: b70225f8-70f6-5272-900b-314a42825292
+  note: parcelle ZC09, 3.35 ha
+- kind: alias
+  text: Chaumasse
+  ref: PARC-ZC10
+  uuid: 501d2dc8-5c49-5d85-a789-7eb69661a85a
+  note: parcelle ZC10, 3.39 ha
+- kind: alias
+  text: Les grandes pièces
+  ref: PARC-ZC12
+  uuid: 0ef5190d-08cc-5ae1-9b75-e3e1c0f6b8eb
+  note: parcelle ZC12, 4.95 ha
+- kind: alias
+  text: La renanbrie
+  ref: PARC-ZC13
+  uuid: 0eb3e4d8-9aa8-50cd-bd43-faec85a58fa3
+  note: parcelle ZC13, 7.30 ha
+- kind: alias
+  text: Poteau EDF
+  ref: PARC-ZC14
+  uuid: 9d0b86a3-05fd-5b44-90a3-a7fb7b2bc500
+  note: parcelle ZC14, 4.79 ha
+- kind: alias
+  text: Le silo
+  ref: PARC-ZC15
+  uuid: bcdc5274-1a27-5c2d-9dfb-1f12b11ba35e
+  note: parcelle ZC15, 2.39 ha
+- kind: alias
+  text: Les aiguilles
+  ref: PARC-ZC16
+  uuid: 8955b908-9954-5f32-b830-1bc7c0cfe80b
+  note: parcelle ZC16, 2.00 ha
+- kind: alias
+  text: Champ guillon grand
+  ref: PARC-ZC17
+  uuid: 22a0f005-e85c-5f3c-ab98-819cd6b69285
+  note: parcelle ZC17, 1.95 ha
+- kind: alias
+  text: Champ guillon petit
+  ref: PARC-ZC18
+  uuid: 769a2a50-a673-5942-8ec8-d3542454348c
+  note: parcelle ZC18, 0.21 ha
+- kind: alias
+  text: Bernessard
+  ref: PARC-ZC19
+  uuid: 53390172-572b-55a1-9729-619e739a1f80
+  note: parcelle ZC19, 9.63 ha
+- kind: alias
+  text: À côté de la vigne
+  ref: PARC-ZC20
+  uuid: c098b3ad-2493-5f5d-850b-d111cb374aa4
+  note: parcelle ZC20, 0.58 ha
+- kind: alias
+  text: Les châtaigniers
+  ref: PARC-ZC21
+  uuid: 2cc5575d-779f-5cea-b22f-03ad7cf89149
+  note: parcelle ZC21, 5.55 ha
+- kind: alias
+  text: Les avoinies
+  ref: PARC-ZC22
+  uuid: 79d832c3-b510-5dcd-b32f-a6a17eed35be
+  note: parcelle ZC22, 2.04 ha
+- kind: alias
+  text: La bouchanière
+  ref: PARC-ZC23
+  uuid: 33a5966b-1dd7-5cd5-99b4-9d3db5af85a9
+  note: parcelle ZC23, 5.74 ha
+- kind: alias
+  text: Menard fille
+  ref: PARC-ZC24
+  uuid: 0debfeee-5004-5cef-8c01-d7123ee2e602
+  note: parcelle ZC24, 1.06 ha
+- kind: alias
+  text: Les pommiers
+  ref: PARC-ZC25
+  uuid: 7feb5708-74ca-5164-80a9-7ee49ebcad01
+  note: parcelle ZC25, 1.39 ha
+- kind: alias
+  text: Le philippot
+  ref: PARC-ZC26
+  uuid: e38ce392-9cd7-5e19-b396-4191c5e51002
+  note: parcelle ZC26, 3.01 ha
+- kind: alias
+  text: Laurière
+  ref: PARC-ZC27
+  uuid: 78338f87-de2c-5697-9169-5210abcffe9e
+  note: parcelle ZC27, 3.80 ha
+- kind: alias
+  text: Carrefour
+  ref: PARC-ZC28
+  uuid: fe499320-5a06-5f4e-b741-f255029e40b9
+  note: parcelle ZC28, 8.13 ha
+- kind: alias
+  text: Desrentes
+  ref: PARC-ZC32
+  uuid: 3c1337de-d8cc-5a52-9526-b99c68a726ac
+  note: parcelle ZC32, 12.09 ha
+- kind: alias
+  text: Tracteur CASE-IH 533
+  ref: MAT-TRAC_533
+  uuid: aa755fee-1a76-535c-af33-31f6d2560307
+  note: matériel automoteur
+- kind: alias
+  text: Tracteur CASE-IH 745
+  ref: MAT-TRAC_745
+  uuid: dcb710c6-cfc2-5a89-963b-d2a07713b4da
+  note: matériel automoteur
+- kind: alias
+  text: Tracteur CASE-IH 745 Desilleuse fourche
+  ref: MAT-TRAC_745D
+  uuid: 061b86ba-7c1e-5840-83b0-a51c8fa83db5
+  note: matériel automoteur
+- kind: alias
+  text: Tracteur CASE-IH 4240
+  ref: MAT-TRAC_4240
+  uuid: 7b00bc16-ebbe-5c36-ad38-a51fb5ec99e2
+  note: matériel automoteur
+- kind: alias
+  text: Tracteur RENAULT 110.54
+  ref: MAT-TRAC_R110
+  uuid: 5d6bd4c6-d813-5c3b-b4de-460236873fd7
+  note: matériel automoteur
+- kind: alias
+  text: CLAAS JAGUAR 870
+  ref: MAT-CLAAS_JAGUAR_870
+  uuid: 44502d38-3b3b-59fe-b771-245a7e7e2ff2
+  note: matériel automoteur
+- kind: alias
+  text: CLAAS 98 SL
+  ref: MAT-CLAAS_98_SL
+  uuid: 57fdcc39-7f77-576d-afe4-56540bac10e8
+  note: matériel automoteur
+- kind: alias
+  text: Christian JOULIN
+  ref: PERS-CJ
+  uuid: 648715cf-1b6c-53d9-a18c-a583573bb596
+  note: associate
+- kind: alias
+  text: Antoine JOULIN
+  ref: PERS-AJ
+  uuid: 4e49fabd-2f96-56d6-b9ec-24f0a6b1bbc3
+  note: permanent_worker
+- kind: alias
+  text: David JOULIN
+  ref: PERS-DJ
+  uuid: 1e6ba3c6-3ac6-5325-9bc6-8366ee2c10dd
+  note: manager
+- kind: alias
+  text: Yvan JOULIN
+  ref: PERS-YJ
+  uuid: 9469ffd9-baa7-5220-b58a-bfbd63b16345
+  note: permanent_worker
+- kind: alias
+  text: Jean-Yves BRASLONG
+  ref: PERS-JY
+  uuid: 708c9a82-a252-55fa-be21-e60564d759e2
+  note: inseminator
+welcome: 'Bonjour, je suis Duke, l''assistant du GAEC JOULIN à Saint-Porchaire (Charente-Maritime) : élevage laitier et 112
+  ha de cultures (blé, maïs ensilage, soja, tournesol, luzerne). Je lis le parcellaire et les interventions dans Fourmy, la
+  comptabilité dans Lyvre. Campagne en cours : 2026. Cette démo est partagée : vos questions sont visibles des autres visiteurs,
+  conservées 12 mois pour améliorer l''assistant, et les données sont remises à zéro chaque nuit.'

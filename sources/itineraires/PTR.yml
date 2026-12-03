@@ -1,0 +1,29 @@
+crop: PTR
+name: Prairie temporaire
+species: lolium_perenne
+nature: grassland
+phyto_crop: "57001"
+steps:
+  - procedure: organic_fertilizing
+    label: Épandage de fumier
+    window: [02-15, 03-10]
+    hours_per_ha: 0.8
+    tools: [TRAC_745, SPREADER_TRAILER]
+    doers: [YJ]
+    inputs: [{article: FUMIER, dose: 15, unit: ton_per_hectare}]
+  - {procedure: plant_mowing, label: Fauche pour ensilage d'herbe, window: [04-25, 05-10], hours_per_ha: 0.5, tools: [TRAC_R110, FAUCHEUSE], doers: [AJ]}
+  - procedure: harvesting
+    label: Ensilage d'herbe
+    window: [05-10, 05-20]
+    hours_per_ha: 0.4
+    tools: [CLAAS_JAGUAR_870, REM_18]
+    doers: [DJ, AJ]
+    outputs: [{article: PROD-FOIN-PRAIRIE, yield: 4, unit: ton_per_hectare, spread: 0.15}]
+  - {procedure: plant_mowing, label: Fauche pour foin, window: [06-10, 06-25], hours_per_ha: 0.5, tools: [TRAC_R110, FAUCHEUSE], doers: [AJ]}
+  - procedure: harvesting
+    label: Pressage du foin
+    window: [06-25, 07-05]
+    hours_per_ha: 0.5
+    tools: [TRAC_R110, PRESSE-BALLE-RONDE]
+    doers: [AJ]
+    outputs: [{article: PROD-FOIN-PRAIRIE, yield: 3, unit: ton_per_hectare, spread: 0.2}]

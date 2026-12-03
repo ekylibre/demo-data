@@ -1,0 +1,34 @@
+{
+ "label": "GAEC JOULIN",
+ "legal_form_code": "GAEC",
+ "income_tax": "IR",
+ "ba_regime": "simplified",
+ "vat_regime": "rsa_installments",
+ "chart": "agri",
+ "slug": "gaec-joulin",
+ "description": "Polyculture-élevage laitier en Charente-Maritime (démo unifiée Lyvre, Fourmy, Aiffel)",
+ "associates": 2,
+ "fiscal_years": [
+  {
+   "file": "fec/FEC20241231.txt",
+   "start": "2024-01-01",
+   "end": "2024-12-31",
+   "first_entry": "2024-01-01"
+  },
+  {
+   "file": "fec/FEC20251231.txt",
+   "start": "2025-01-01",
+   "end": "2025-12-31",
+   "first_entry": "2025-01-01"
+  }
+ ],
+ "current_year": {
+  "start": "2026-01-01",
+  "end": "2026-12-31"
+ },
+ "campaigns": [
+  2024,
+  2025,
+  2026
+ ]
+}
