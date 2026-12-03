@@ -6,7 +6,7 @@
   "entity": "TERRILACTI",
   "lines": [
    {
-    "label": "Lait de vache 01/2026",
+    "label": "Lait de vache, janvier",
     "quantity": 7280.0,
     "unit": "L",
     "unit_price": "0.55",
@@ -30,7 +30,7 @@
   "entity": "TERRILACTI",
   "lines": [
    {
-    "label": "Lait de vache 02/2026",
+    "label": "Lait de vache, février",
     "quantity": 7280.0,
     "unit": "L",
     "unit_price": "0.55",
@@ -54,7 +54,7 @@
   "entity": "TERRILACTI",
   "lines": [
    {
-    "label": "Lait de vache 03/2026",
+    "label": "Lait de vache, mars",
     "quantity": 7280.0,
     "unit": "L",
     "unit_price": "0.55",
@@ -78,7 +78,7 @@
   "entity": "TERRILACTI",
   "lines": [
    {
-    "label": "Lait de vache 04/2026",
+    "label": "Lait de vache, avril",
     "quantity": 7280.0,
     "unit": "L",
     "unit_price": "0.55",
@@ -102,7 +102,7 @@
   "entity": "TERRILACTI",
   "lines": [
    {
-    "label": "Lait de vache 05/2026",
+    "label": "Lait de vache, mai",
     "quantity": 7280.0,
     "unit": "L",
     "unit_price": "0.55",
@@ -126,7 +126,7 @@
   "entity": "TERRILACTI",
   "lines": [
    {
-    "label": "Lait de vache 06/2026",
+    "label": "Lait de vache, juin",
     "quantity": 7280.0,
     "unit": "L",
     "unit_price": "0.55",
@@ -150,7 +150,7 @@
   "entity": "TERRILACTI",
   "lines": [
    {
-    "label": "Lait de vache 07/2026",
+    "label": "Lait de vache, juillet",
     "quantity": 7280.0,
     "unit": "L",
     "unit_price": "0.55",
@@ -174,7 +174,7 @@
   "entity": "CHARENTES ELLIANCE",
   "lines": [
    {
-    "label": "Blé tendre récolte 2026",
+    "label": "Blé tendre, récolte",
     "quantity": 3136.2,
     "unit": "q",
     "unit_price": "21.00",
@@ -204,7 +204,7 @@
   "entity": "TERRILACTI",
   "lines": [
    {
-    "label": "Lait de vache 08/2026",
+    "label": "Lait de vache, août",
     "quantity": 7280.0,
     "unit": "L",
     "unit_price": "0.55",
@@ -228,7 +228,7 @@
   "entity": "TERRILACTI",
   "lines": [
    {
-    "label": "Lait de vache 09/2026",
+    "label": "Lait de vache, septembre",
     "quantity": 7280.0,
     "unit": "L",
     "unit_price": "0.55",
@@ -252,7 +252,7 @@
   "entity": "CHARENTES ELLIANCE",
   "lines": [
    {
-    "label": "Tournesol récolte 2026",
+    "label": "Tournesol, récolte",
     "quantity": 582.1,
     "unit": "q",
     "unit_price": "44.00",
@@ -280,7 +280,7 @@
   "entity": "CHARENTES ELLIANCE",
   "lines": [
    {
-    "label": "Soja récolte 2026",
+    "label": "Soja, récolte",
     "quantity": 292.4,
     "unit": "q",
     "unit_price": "42.00",
@@ -308,7 +308,7 @@
   "entity": "TERRILACTI",
   "lines": [
    {
-    "label": "Lait de vache 10/2026",
+    "label": "Lait de vache, octobre",
     "quantity": 7280.0,
     "unit": "L",
     "unit_price": "0.55",
@@ -332,7 +332,7 @@
   "entity": "TERRILACTI",
   "lines": [
    {
-    "label": "Lait de vache 11/2026",
+    "label": "Lait de vache, novembre",
     "quantity": 7280.0,
     "unit": "L",
     "unit_price": "0.55",
@@ -356,7 +356,7 @@
   "entity": "TERRILACTI",
   "lines": [
    {
-    "label": "Lait de vache 12/2026",
+    "label": "Lait de vache, décembre",
     "quantity": 7280.0,
     "unit": "L",
     "unit_price": "0.55",

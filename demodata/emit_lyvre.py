@@ -29,6 +29,17 @@ from .agronomy import Agronomy
 from .ids import Registry, slug, uid
 from .sources import IsteaLine, Sources, dec, fr_date, iso_date
 
+# Libellés et numéros visibles sans année : les dates sont décalées au chargement (année du jour − 2026),
+# pas le texte ; « Lait de vache 01/2026 » sur une facture de 2027 serait faux. bin/validate.py le vérifie.
+MONTHS = ("janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre",
+          "novembre", "décembre")
+_YEAR = re.compile(r"(?<!\d)20\d{2}(?!\d)")
+
+
+def no_year(text: str) -> str:
+    """« 2026INT » → « INT », « 2026-0312-BIN » → « 0312-BIN », « FERMAGE-2026 » → « FERMAGE »."""
+    return re.sub(r"-{2,}", "-", _YEAR.sub("", text)).strip("- ")
+
 FORMAT = "lyvre-demo/1"
 FEC_YEARS = (REFERENCE_YEAR - 2, REFERENCE_YEAR - 1)
 FEC_COLUMNS = ["JournalCode", "JournalLib", "EcritureNum", "EcritureDate", "CompteNum", "CompteLib", "CompAuxNum",
@@ -140,7 +151,7 @@ def sales(agro: Agronomy, src: Sources, cfg: dict) -> list[dict]:
     out = []
     for r in _complete_monthly(rows, REFERENCE_YEAR):
         out.append(_piece("VENTE", f"LAIT-{r['ref']}", r["date"], milk["entity"],
-                          [_line(f"Lait de vache {r['date'].month:02d}/{r['date'].year}", r["quantity"], "L",
+                          [_line(f"Lait de vache, {MONTHS[r['date'].month - 1]}", r["quantity"], "L",
                                  r["price"], r["vat"], milk["account"])],
                           payment_days=milk["payment_days"], document="invoice"))
     grain = cfg["grain_sales"]
@@ -158,7 +169,7 @@ def sales(agro: Agronomy, src: Sources, cfg: dict) -> list[dict]:
         sold = round(qty * a.sold, 1)
         ref = f"{slug(a.name)}-{campaign}"
         out.append(_piece("VENTE", ref, on, a.buyer,
-                          [_line(f"{a.name} récolte {campaign}", sold, UNITS.get(a.unit, a.unit), a.sale_price,
+                          [_line(f"{a.name}, récolte", sold, UNITS.get(a.unit, a.unit), a.sale_price,
                                  grain["vat_rate"], grain["account"], article=f"ART-{code}")],
                           payment_days=grain["payment_days"], document="invoice",
                           deliveries=[uid(f"BL-{ref}-{d.isoformat()}") for d in sorted(days[code])]))
@@ -176,7 +187,7 @@ def purchases(agro: Agronomy, src: Sources, cfg: dict) -> list[dict]:
         out.append(_piece("ACHAT", f"{slug(r['Fournisseur'])}-{r['N°Facture']}", on, r["Fournisseur"],
                           [_line(variant.replace("_", " ").capitalize(), dec(r["quantité"]), None,
                                  dec(r["Prix unitaire HT"]), r["Taux TVA"].replace(",", "."), accounts[variant])],
-                          payment_days=30, invoice_number=r["N°Facture"]))
+                          payment_days=30, invoice_number=no_year(r["N°Facture"])))
     # Intrants : mêmes livraisons que les mouvements de stock « purchase » de Fourmy (10 jours avant le
     # premier usage du mois), une facture par fournisseur et par mois de livraison.
     cfg_in = cfg["input_purchases"]
@@ -201,12 +212,12 @@ def purchases(agro: Agronomy, src: Sources, cfg: dict) -> list[dict]:
         lines = [_line(a.name, qty, UNITS.get(a.unit, a.unit), a.price, cfg_in["vat_rate"],
                        cfg_in["accounts"][a.kind], article=f"ART-{a.code}") for _, a, qty in items]
         out.append(_piece("ACHAT", f"{slug(supplier)}-INTRANTS-{y}{m:02d}", on, supplier, lines,
-                          payment_days=cfg_in["payment_days"], invoice_number=f"APPRO-{y}{m:02d}"))
+                          payment_days=cfg_in["payment_days"], invoice_number=f"APPRO-{m:02d}"))
     for r in cfg["rents"] + cfg["investment"]:
         on = iso_date(r["date"])
         out.append(_piece("ACHAT", f"{slug(r['entity'])}-{r['invoice']}", on, r["entity"],
                           [_line(r["label"], 1, None, r["untaxed"], r["vat_rate"], r["account"])],
-                          payment_days=r.get("payment_days", 30), invoice_number=r["invoice"]))
+                          payment_days=r.get("payment_days", 30), invoice_number=no_year(r["invoice"])))
     return sorted(out, key=lambda p: (p["date"], p["ref"]))
 
 
@@ -301,7 +312,7 @@ def stock(agro: Agronomy, cfg: dict) -> list[dict]:
     for (campaign, code), qty in sorted(agro.harvest_totals().items()):
         a = agro.articles[code]
         if campaign == REFERENCE_YEAR - 1 and a.sale_price and a.sold and a.sold < 1:
-            out.append({"id": uid(f"STOCK-{code}-{REFERENCE_YEAR}"), "date": at, "label": f"{a.name} récolte {campaign}",
+            out.append({"id": uid(f"STOCK-{code}-{REFERENCE_YEAR}"), "date": at, "label": f"{a.name}, récolte précédente",
                         "quantity": round(qty * (1 - a.sold), 1), "unit": UNITS.get(a.unit, a.unit),
                         "unit_value": f"{money(a.sale_price)}", "account": "3551", "article": f"ART-{code}"})
     return out
@@ -316,7 +327,7 @@ def entries(src: Sources, cfg: dict) -> list[dict]:
             rows.append({"date": on, "ref": r["Reference"], "who": r["Employé"], "net": money(dec(r["Montant"]))})
     out = []
     for r in _complete_monthly(rows, REFERENCE_YEAR):
-        label = f"Salaire {r['who']} {r['date'].month:02d}/{r['date'].year}"
+        label = f"Salaire {r['who']}, {MONTHS[r['date'].month - 1]}"
         net = f"{r['net']}"
         out.append({"id": uid(f"OD-SALAIRE-{r['date'].isoformat()}"), "journal": "OD", "date": r["date"].isoformat(),
                     "label": label, "lines": [{"account": "64111", "debit": net, "credit": "0.00"},

@@ -17,7 +17,7 @@
   "untaxed": "30.00",
   "tax": "6.00",
   "total": "36.00",
-  "invoice_number": "2026INT",
+  "invoice_number": "INT",
   "payment": {
    "date": "2026-02-14",
    "amount": "36.00"
@@ -41,7 +41,7 @@
   "untaxed": "200.00",
   "tax": "40.00",
   "total": "240.00",
-  "invoice_number": "2026EDF",
+  "invoice_number": "EDF",
   "payment": {
    "date": "2026-02-14",
    "amount": "240.00"
@@ -65,7 +65,7 @@
   "untaxed": "50.00",
   "tax": "10.00",
   "total": "60.00",
-  "invoice_number": "2026FB",
+  "invoice_number": "FB",
   "payment": {
    "date": "2026-02-24",
    "amount": "60.00"
@@ -108,7 +108,7 @@
   "untaxed": "6959.27",
   "tax": "695.93",
   "total": "7655.20",
-  "invoice_number": "APPRO-202602",
+  "invoice_number": "APPRO-02",
   "payment": {
    "date": "2026-03-24",
    "amount": "7655.20"
@@ -132,7 +132,7 @@
   "untaxed": "1580.00",
   "tax": "316.00",
   "total": "1896.00",
-  "invoice_number": "2026DT",
+  "invoice_number": "DT",
   "payment": {
    "date": "2026-03-17",
    "amount": "1896.00"
@@ -156,7 +156,7 @@
   "untaxed": "14500.00",
   "tax": "2900.00",
   "total": "17400.00",
-  "invoice_number": "2026-0312-BIN",
+  "invoice_number": "0312-BIN",
   "payment": {
    "date": "2026-04-11",
    "amount": "17400.00"
@@ -180,7 +180,7 @@
   "untaxed": "2500.00",
   "tax": "500.00",
   "total": "3000.00",
-  "invoice_number": "2026ASS",
+  "invoice_number": "ASS",
   "payment": {
    "date": "2026-04-14",
    "amount": "3000.00"
@@ -204,7 +204,7 @@
   "untaxed": "5400.00",
   "tax": "1080.00",
   "total": "6480.00",
-  "invoice_number": "2026ASS",
+  "invoice_number": "ASS",
   "payment": {
    "date": "2026-04-14",
    "amount": "6480.00"
@@ -228,7 +228,7 @@
   "untaxed": "1500.00",
   "tax": "300.00",
   "total": "1800.00",
-  "invoice_number": "2026ASS",
+  "invoice_number": "ASS",
   "payment": {
    "date": "2026-04-14",
    "amount": "1800.00"
@@ -262,7 +262,7 @@
   "untaxed": "5484.28",
   "tax": "548.43",
   "total": "6032.71",
-  "invoice_number": "APPRO-202603",
+  "invoice_number": "APPRO-03",
   "payment": {
    "date": "2026-05-07",
    "amount": "6032.71"
@@ -314,7 +314,7 @@
   "untaxed": "10120.62",
   "tax": "1012.06",
   "total": "11132.68",
-  "invoice_number": "APPRO-202604",
+  "invoice_number": "APPRO-04",
   "payment": {
    "date": "2026-05-27",
    "amount": "11132.68"
@@ -348,7 +348,7 @@
   "untaxed": "1068.48",
   "tax": "106.85",
   "total": "1175.33",
-  "invoice_number": "APPRO-202605",
+  "invoice_number": "APPRO-05",
   "payment": {
    "date": "2026-07-01",
    "amount": "1175.33"
@@ -361,7 +361,7 @@
   "entity": "SCI Chênes verts",
   "lines": [
    {
-    "label": "Fermage 2026",
+    "label": "Fermage annuel",
     "quantity": 1.0,
     "unit": null,
     "unit_price": "9850.00",
@@ -372,7 +372,7 @@
   "untaxed": "9850.00",
   "tax": "0.00",
   "total": "9850.00",
-  "invoice_number": "FERMAGE-2026",
+  "invoice_number": "FERMAGE",
   "payment": {
    "date": "2026-11-11",
    "amount": "9850.00"

@@ -7,7 +7,7 @@
   "lines": [
    {
     "article": "ART-PROD-BLE",
-    "label": "Blé tendre récolte 2026",
+    "label": "Blé tendre, récolte",
     "quantity": 1439.1,
     "unit": "q"
    }
@@ -21,7 +21,7 @@
   "lines": [
    {
     "article": "ART-PROD-BLE",
-    "label": "Blé tendre récolte 2026",
+    "label": "Blé tendre, récolte",
     "quantity": 1161.3,
     "unit": "q"
    }
@@ -35,7 +35,7 @@
   "lines": [
    {
     "article": "ART-PROD-BLE",
-    "label": "Blé tendre récolte 2026",
+    "label": "Blé tendre, récolte",
     "quantity": 535.8,
     "unit": "q"
    }
@@ -49,7 +49,7 @@
   "lines": [
    {
     "article": "ART-PROD-TOURNESOL",
-    "label": "Tournesol récolte 2026",
+    "label": "Tournesol, récolte",
     "quantity": 582.1,
     "unit": "q"
    }
@@ -63,7 +63,7 @@
   "lines": [
    {
     "article": "ART-PROD-SOJA",
-    "label": "Soja récolte 2026",
+    "label": "Soja, récolte",
     "quantity": 292.4,
     "unit": "q"
    }

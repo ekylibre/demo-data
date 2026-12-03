@@ -162,6 +162,21 @@ def lyvre() -> None:
             check(sorted(d["id"] for d in notes) == sorted(sale["deliveries"]), f"lyvre/n/sales {sale['ref']} : bons ≠ deliveries.json")
             delivered = sum(Decimal(str(l["quantity"])) for d in notes for l in d["lines"])
             check(delivered == Decimal(str(sale["lines"][0]["quantity"])), f"lyvre/n/sales {sale['ref']} : quantité livrée ≠ facturée")
+    # Aucun texte visible avec une année : les chargeurs décalent les dates, pas les libellés ni les numéros.
+    year = re.compile(r"(?<!\d)20\d{2}(?!\d)")
+    visible = ("label", "name", "program", "invoice_number", "description", "notes")
+
+    def walk(node, where):
+        if isinstance(node, dict):
+            for key, value in node.items():
+                if key in visible and isinstance(value, str):
+                    check(not year.search(value), f"{where} : année dans « {value} » (non décalée au chargement)")
+                walk(value, where)
+        elif isinstance(node, list):
+            for value in node:
+                walk(value, where)
+    for name, data in n.items():
+        walk(data, f"lyvre/n/{name}.json")
 
 
 def confidentiality() -> None:

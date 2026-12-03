@@ -198,12 +198,9 @@ def run(today: date, env: dict[str, str]) -> list[Check]:
         return ("ok" if len(items) == expected["n"]["aids"] else "échec"), f"{len(items)} dossiers PAC de {n}"
     check("US-1", "Lyvre : aides PAC de N", aids_n)
 
-    def analytics():
-        got = lyvre.tool("get_margins", campaign=str(n))
-        if got.get("productions"):
-            return "ok", ", ".join(p.get("label") or p.get("name", "?") for p in got["productions"])
-        return "écart", "aucune production en analytique dans la démo Lyvre (le jeu n'en charge pas)"
-    check("US-2", "Lyvre : mêmes activités qu'en analytique", analytics)
+    # US-2 « mêmes activités qu'en analytique Lyvre » : retiré pour l'instant (décision du 03/12/2026, le jeu ne
+    # charge pas d'analytique dans Lyvre).
+
 
     # --- US-2 : Fourmy ------------------------------------------------------------------------------------
     rotation: dict[str, list[str]] = {}

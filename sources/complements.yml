@@ -45,7 +45,7 @@ investment:
 
 rents:
   # Fermages de l'année, sans TVA, payés à la Saint-Martin.
-  - {date: "2026-11-11", entity: SCI Chênes verts, invoice: "FERMAGE-2026", label: "Fermage 2026", untaxed: 9850.00,
+  - {date: "2026-11-11", entity: SCI Chênes verts, invoice: "FERMAGE-2026", label: "Fermage annuel", untaxed: 9850.00,
      account: "6131", vat_rate: "0", payment_days: 0}
 
 msa:
