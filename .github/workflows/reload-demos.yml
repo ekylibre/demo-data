@@ -1,0 +1,97 @@
+# Rechargement des démos GAEC JOULIN (lot W5.1, conception §9.1) : demo.lyvre.org et demo.fourmy.org
+# en parallèle, puis demo.aiffel.org ; logique dans bin/reload_demos.py (résumé dans la page de l'exécution).
+# - chaque nuit à 02:30 UTC, dernière release : Fourmy et Aiffel rechargés (dates décalées au jour),
+#   Lyvre seulement contrôlé (il se recharge seul à 02:00, DEMO_RESET_AT) ;
+# - à chaque release publiée : les trois, à l'étiquette de la release ;
+# - à la main : étiquette et démos au choix.
+# Secrets : LYVRE_DEMO_ADMIN_TOKEN, FOURMY_DEMO_ADMIN_TOKEN, AIFFEL_DEMO_ADMIN_TOKEN (ceux des outils,
+# Infisical) ; TELEGRAM_ALERT_BOT_TOKEN et TELEGRAM_ALERT_CHAT_ID pour l'alerte d'échec (facultatifs).
+# Variables facultatives : LYVRE_DEMO_URL, FOURMY_DEMO_URL, AIFFEL_DEMO_URL (essais sur d'autres adresses).
+name: reload-demos
+
+on:
+  schedule:
+    - cron: "30 2 * * *"
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "Étiquette de demo-data (vide : dernière release)"
+        required: false
+        default: ""
+      only:
+        description: "Démos visées"
+        required: false
+        default: "lyvre,fourmy,aiffel"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: reload-demos
+  cancel-in-progress: false
+
+jobs:
+  reload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: bin/reload_demos.py
+          sparse-checkout-cone-mode: false
+
+      - name: Étiquette et mode
+        id: ref
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+          INPUT_REF: ${{ inputs.ref }}
+        run: |
+          case "$EVENT" in
+            release) ref="$RELEASE_TAG"; mode=release ;;
+            workflow_dispatch) ref="$INPUT_REF"; mode=manual ;;
+            *) ref=""; mode=night ;;
+          esac
+          if [ -z "$ref" ]; then
+            ref="$(gh release view --repo "$GITHUB_REPOSITORY" --json tagName --jq .tagName 2>/dev/null || true)"
+          fi
+          if [ -z "$ref" ]; then
+            echo "::notice::Aucune release de demo-data : rien à recharger."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "ref=$ref" >> "$GITHUB_OUTPUT"
+          echo "mode=$mode" >> "$GITHUB_OUTPUT"
+
+      - name: Rechargement
+        if: steps.ref.outputs.skip != 'true'
+        env:
+          LYVRE_DEMO_ADMIN_TOKEN: ${{ secrets.LYVRE_DEMO_ADMIN_TOKEN }}
+          FOURMY_DEMO_ADMIN_TOKEN: ${{ secrets.FOURMY_DEMO_ADMIN_TOKEN }}
+          AIFFEL_DEMO_ADMIN_TOKEN: ${{ secrets.AIFFEL_DEMO_ADMIN_TOKEN }}
+          LYVRE_DEMO_URL: ${{ vars.LYVRE_DEMO_URL }}
+          FOURMY_DEMO_URL: ${{ vars.FOURMY_DEMO_URL }}
+          AIFFEL_DEMO_URL: ${{ vars.AIFFEL_DEMO_URL }}
+          REF: ${{ steps.ref.outputs.ref }}
+          MODE: ${{ steps.ref.outputs.mode }}
+          ONLY: ${{ inputs.only || 'lyvre,fourmy,aiffel' }}
+        run: python3 bin/reload_demos.py --ref "$REF" --mode "$MODE" --only "$ONLY"
+
+      - name: Alerte Telegram
+        if: failure()
+        env:
+          BOT_TOKEN: ${{ secrets.TELEGRAM_ALERT_BOT_TOKEN }}
+          CHAT_ID: ${{ secrets.TELEGRAM_ALERT_CHAT_ID }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          REF: ${{ steps.ref.outputs.ref }}
+        run: |
+          if [ -z "$BOT_TOKEN" ] || [ -z "$CHAT_ID" ]; then
+            echo "::warning::Alerte Telegram non configurée."
+            exit 0
+          fi
+          curl -fsS -o /dev/null "https://api.telegram.org/bot${BOT_TOKEN}/sendMessage" \
+            --data-urlencode "chat_id=${CHAT_ID}" \
+            --data-urlencode "text=⚠️ Rechargement des démos GAEC JOULIN en échec (${REF:-étiquette inconnue}) : ${RUN_URL}"

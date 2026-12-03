@@ -37,3 +37,11 @@ jobs:
         env:
           DEMO_FORBIDDEN_NAMES: ${{ secrets.DEMO_FORBIDDEN_NAMES }}
         run: uv run bin/validate.py
+      - name: Étiquette = version du manifeste
+        if: startsWith(github.ref, 'refs/tags/')
+        run: |
+          version="$(sed -n 's/^version: *//p' demo-data.yml)"
+          if [ "$version" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::Étiquette $GITHUB_REF_NAME, mais demo-data.yml dit $version : les démos vérifient la version chargée."
+            exit 1
+          fi

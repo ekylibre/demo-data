@@ -63,7 +63,35 @@ relance les tests, vérifie que la régénération ne change rien et lance `bin/
 ## Publier une version
 
 Version calendaire `AAAA.MM.N` dans `VERSION`, reprise par le manifeste. Une étiquette Git du même nom publie
-l'archive que les outils chargent (« Charger la démo » ou ligne de commande) ; la démo en ligne suit la dernière.
+l'archive que les outils chargent (ligne de commande ou rechargement) ; la CI refuse une étiquette qui n'est pas la
+version du manifeste. Publier ensuite une **release** GitHub de cette étiquette : c'est elle qui définit la
+« dernière version » et déclenche le rechargement des démos en ligne.
+
+## Démos en ligne
+
+`.github/workflows/reload-demos.yml` (logique dans `bin/reload_demos.py`) recharge demo.lyvre.org et
+demo.fourmy.org en parallèle, puis demo.aiffel.org (qui lit la ferme de Fourmy ; pas rechargé si Fourmy échoue) :
+
+- à chaque release publiée, les trois, à l'étiquette de la release ;
+- chaque nuit à 02:30 UTC, à la dernière release : Fourmy et Aiffel rechargés (les dates suivent le jour) ;
+  Lyvre se recharge seul à 02:00 et n'est que contrôlé (rechargé si sa version n'est pas la bonne) ;
+- à la main (*Run workflow*) : étiquette et démos au choix.
+
+Chaque démo répond `202` à `POST …/reload {"ref"}`, puis la tâche suit `GET …/status` (10 minutes au plus) et
+vérifie la version chargée. Résumé dans la page de l'exécution ; en cas d'échec, message Telegram.
+
+| Démo | Routes | Secret du dépôt |
+| --- | --- | --- |
+| Lyvre | `/api/v1/demo/reload`, `/api/v1/demo/status` | `LYVRE_DEMO_ADMIN_TOKEN` |
+| Fourmy | `/api/v1/admin/demo/reload`, `/api/v1/admin/demo/status` | `FOURMY_DEMO_ADMIN_TOKEN` |
+| Aiffel | `/demo/reload`, `/demo/status` | `AIFFEL_DEMO_ADMIN_TOKEN` |
+
+Alerte : secrets `TELEGRAM_ALERT_BOT_TOKEN` et `TELEGRAM_ALERT_CHAT_ID` (facultatifs). Adresses : variables
+`LYVRE_DEMO_URL`, `FOURMY_DEMO_URL`, `AIFFEL_DEMO_URL` (défaut `https://demo.<outil>.org`). Essai local :
+
+```bash
+LYVRE_DEMO_URL=http://localhost:5001 LYVRE_DEMO_ADMIN_TOKEN=… python3 bin/reload_demos.py --ref 2026.12.0 --only lyvre
+```
 
 ## Confidentialité
 
