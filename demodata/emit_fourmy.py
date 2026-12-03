@@ -11,6 +11,7 @@ from __future__ import annotations
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
+import shapely
 from shapely.geometry import MultiPolygon, Polygon
 
 from . import CAMPAIGNS, FARM_CODE, FARM_NAME
@@ -63,7 +64,7 @@ def ewkt(geom, multi: bool = True) -> str:
         geom = MultiPolygon([geom])
     if not multi and isinstance(geom, MultiPolygon):
         geom = max(geom.geoms, key=lambda g: g.area)
-    return f"SRID=4326;{geom.wkt}"
+    return f"SRID=4326;{shapely.to_wkt(shapely.set_precision(geom, 1e-8), rounding_precision=8, trim=True)}"
 
 
 def tstzrange(start: datetime, stop: datetime | None = None) -> str:

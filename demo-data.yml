@@ -36,10 +36,10 @@ contents:
     path: fourmy/
     format: fourmy-fixture/1
     sha256:
-      gaec-joulin.json: 7bd5f9c159724dab354539cbeed5836022f4ed130f56481902e886db3d227d52
-      mini/gaec-joulin.json: 3689c1009141ad289529b02070e642a6cf8612de349ca23016ce5be4071f2bfe
+      gaec-joulin.json: dcd1d665ef0e0ca2bd1c7a2f4f25badd5ac693df8deb34c3784846c884ef3e57
+      mini/gaec-joulin.json: 180bf18de46d985fd67bd0b56b46f3f2b7f8527e4dcbe936d37e7981458bbaba
       mini/positions.csv: fdec3ad08539e05084f718b944e050198cc8d06e481197a0d12eacf8dc83d208
-      positions.csv: 28b7bd5d705ffa46822bf4d99b72ea677a280e4b78a3fce07dfee916a000f5b7
+      positions.csv: f6cd0e92f6938e5655deebfd8dd0bc85af2171949e0447137b978a591af0421a
   aiffel:
     path: aiffel/
     format: aiffel-demo/1
@@ -49,4 +49,4 @@ expected:
   parcels: 28
   hectares: 112.1
   interventions: 167
-  positions: 63028
+  positions: 62964

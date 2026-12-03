@@ -116,7 +116,7 @@ class Sources:
     @cached_property
     def zones(self) -> dict[str, dict]:
         """Bâtiments et lieux (zones.csv + zones.shp) ; seuls ceux qui ont une forme sont gardés."""
-        geoms = {rec["number"]: geom.buffer(0) for rec, geom in self.shapes("georeadings/zones")}
+        geoms = {rec["number"]: shapely.set_precision(geom.buffer(0), 1e-8) for rec, geom in self.shapes("georeadings/zones")}
         out = {}
         for r in self.csv("zones.csv"):
             if r["Code"] in geoms:
@@ -248,7 +248,8 @@ def _gml_geom(node) -> Polygon | MultiPolygon:
         inners = [_ring(c) for c in poly.findall("gml:innerBoundaryIs/gml:LinearRing/gml:coordinates", TELEPAC_NS)]
         polys.append(Polygon(outer, inners).buffer(0))
     geom = polys[0] if len(polys) == 1 else MultiPolygon(polys)
-    return shapely.transform(geom, _L93_TO_WGS84.transform, interleaved=False)
+    # Grille de 1e-8 degré (≈ 1 mm) : mêmes coordonnées quelle que soit la machine (GEOS, PROJ).
+    return shapely.set_precision(shapely.transform(geom, _L93_TO_WGS84.transform, interleaved=False), 1e-8)
 
 
 def _ring(node) -> list[tuple[float, float]]:
