@@ -27,7 +27,8 @@ Ekylibre, inchangée) et `sources/` (hypothèses écrites à la main) ; ils ne s
 Les données sont écrites pour l'**année de référence 2026** (campagnes 2024, 2025, 2026). Au chargement, chaque
 outil décale toutes les dates de `delta = année civile du jour (Europe/Paris) − 2026` ans (un 29 février devient
 28 février) ; Lyvre et Aiffel écartent ce qui tombe après aujourd'hui, Fourmy le garde en interventions prévues.
-Les cas de test communs sont dans `ref/date-shift-cases.json`.
+Les cas de test communs sont dans `ref/date-shift-cases.json`. Seules les dates sont décalées : libellés et numéros
+visibles ne portent donc pas d'année (« Lait de vache, janvier », « Blé tendre, récolte ») ; `bin/validate.py` le vérifie.
 
 ## Régénérer
 
@@ -99,7 +100,8 @@ LYVRE_DEMO_URL=http://localhost:5001 LYVRE_DEMO_ADMIN_TOKEN=… python3 bin/relo
 Duke : outils d'agent de Lyvre et MCP de Fourmy, clés `LYVRE_DEMO_SERVICE_KEY` et `FOURMY_DEMO_API_KEY` (avec
 les jetons d'administration, il compare aussi les versions chargées). Valeurs attendues : fichiers du dépôt,
 décalés au jour. Aucun appel au modèle d'IA ; la qualité des réponses de Duke se juge avec
-`python -m aiffel_demo golden` (vrais tours payés).
+`python -m aiffel_demo golden` (21 questions types dont celle de l'US-3, vrais tours payés : 21/21 et 0,03 € le
+03/12/2026 avec Claude Haiku 5.5).
 
 ```bash
 LYVRE_DEMO_SERVICE_KEY=… FOURMY_DEMO_API_KEY=… python3 bin/recette.py --markdown recette.md

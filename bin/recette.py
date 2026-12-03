@@ -282,12 +282,9 @@ def run(today: date, env: dict[str, str]) -> list[Check]:
         ctx = lyvre.tool("get_context")
         name = (ctx.get("organization") or {}).get("name") or ctx.get("name") or farm_name
         open_years = [fy["label"] for fy in ctx["fiscal_years"] if fy["status"] == "open"]
-        stale = [s["lines"][0]["label"] for s in sales_past if str(REFERENCE_YEAR) in s["lines"][0]["label"]]
         detail = f"exercice ouvert {', '.join(open_years)}, campagne Fourmy {n} ({'présente' if rotation else 'absente'})"
         if open_years != [str(n)] or not rotation:
             return "échec", detail
-        if clock.delta and stale:
-            return "écart", detail + f" ; libellés encore datés de {REFERENCE_YEAR} (ex. « {stale[0]} »)"
         return "ok", detail + (f" ; {name}" if name else "")
     check("US-7", f"La campagne N est l'année du jour ({n})", window)
     return checks
