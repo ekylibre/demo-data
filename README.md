@@ -93,6 +93,18 @@ Alerte : secrets `TELEGRAM_ALERT_BOT_TOKEN` et `TELEGRAM_ALERT_CHAT_ID` (faculta
 LYVRE_DEMO_URL=http://localhost:5001 LYVRE_DEMO_ADMIN_TOKEN=… python3 bin/reload_demos.py --ref 2026.12.0 --only lyvre
 ```
 
+### Recette
+
+`bin/recette.py` vérifie les histoires d'acceptation (US-1 à US-4, US-7) sur les démos en ligne, avec ce que voit
+Duke : outils d'agent de Lyvre et MCP de Fourmy, clés `LYVRE_DEMO_SERVICE_KEY` et `FOURMY_DEMO_API_KEY` (avec
+les jetons d'administration, il compare aussi les versions chargées). Valeurs attendues : fichiers du dépôt,
+décalés au jour. Aucun appel au modèle d'IA ; la qualité des réponses de Duke se juge avec
+`python -m aiffel_demo golden` (vrais tours payés).
+
+```bash
+LYVRE_DEMO_SERVICE_KEY=… FOURMY_DEMO_API_KEY=… python3 bin/recette.py --markdown recette.md
+```
+
 ## Confidentialité
 
 Identité réelle de l'exploitation conservée (décision D-1). IBAN, mots de passe et clés sont
