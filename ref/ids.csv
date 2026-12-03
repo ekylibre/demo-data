@@ -1,0 +1,461 @@
+type,code,name,uuid
+activite,ACT-BTH,Blé tendre d'hiver,1532360f-8b59-5410-95d9-f59f2b49ee2c
+activite,ACT-LUZ,Luzerne,9a6d7cb8-45d5-5bb3-9b5f-b91971ea5c15
+activite,ACT-MIS,Maïs ensilage,1341d4f8-1c87-5603-a453-e303fadbe863
+activite,ACT-MLC,Méteil (triticale et pois),4a55eceb-786d-548a-8ab4-6a035b821f60
+activite,ACT-PTR,Prairie temporaire,259b5f94-39f5-594d-81c3-50116f89c037
+activite,ACT-SOJ,Soja,7a7b6c94-6929-5c30-a9c5-7b35823813b0
+activite,ACT-TRN,Tournesol,7523bf52-5092-5eef-95e0-ded9dc02730f
+article,ART-AMMO_33,"Ammonitrate 33,5",dd42d63f-1a67-5f0e-b830-2a0ebb9c352b
+article,ART-ATLANTIS_WG,Atlantis WG,55103f76-3209-59e3-8a7c-caa21635a37e
+article,ART-AVIATOR_XPRO,Aviator Xpro,6de0e146-5846-52e1-9897-cfe257c322a7
+article,ART-AXIAL_PRATIC,Axial Pratic,94e7e158-4d9d-5837-a410-cca613d7cbdc
+article,ART-BROMOTRIL_225,Bromotril 225,83b594f4-8e0e-5bb5-9488-289e4766960a
+article,ART-CALLISTO,Callisto,70effa6b-39a6-5a92-8ce8-e95573921577
+article,ART-FUMIER,Fumier de bovins de l'exploitation,4a60edef-daaf-51c7-a4b2-e5b7796d01f8
+article,ART-LUCERNE_SEED,Semence de luzerne Neovia,4b148d90-3dc5-5253-be56-4e2b27ede706
+article,ART-METEIL_SEED,Semence de méteil triticale pois,679954f8-61ac-5817-b186-eb5a9f2346f6
+article,ART-MEXTRA,Mextra,282c0c91-fc61-59fd-8b44-ed08353552fb
+article,ART-NP_18_46,Phosphate d'ammoniaque 18-46,7ce0168b-0945-54fa-a6cf-21d3e8a0d86a
+article,ART-PRAIRIE_SEED,Semence de prairie RGA trèfle blanc,4435dea9-4095-5b1d-869e-034c3d347643
+article,ART-PROD-BLE,Blé tendre,faf19199-43cc-5672-921d-ea50a3e9992b
+article,ART-PROD-FOIN-LUZERNE,Foin de luzerne,9b23a0bc-cbc2-52a8-971a-22ab53fc8040
+article,ART-PROD-FOIN-PRAIRIE,Foin de prairie,6a7caf5b-946e-5ac7-a3d5-ef0096a26640
+article,ART-PROD-MAIS-ENSILAGE,Maïs ensilage,70e06f99-462f-58dd-a918-7854f94f77df
+article,ART-PROD-METEIL,Méteil grain,ccf5a387-eccc-5710-a364-1df3e632063e
+article,ART-PROD-SOJA,Soja,da9a356b-1fc0-5b10-8219-3ab9482d8881
+article,ART-PROD-TOURNESOL,Tournesol,b703926d-e1bd-5bc1-96d7-ce7689f0c7ed
+article,ART-SOY_SEED,Semence de soja,4852e99a-df72-5ba7-bcbd-0d8c82ff9542
+article,ART-SUNFLOWER_01,Semence de tournesol,ce398aea-37d9-5ca8-81ef-9b2b509bd131
+article,ART-WHEAT_SEED_RUBISKO,Semence de blé tendre Rubisko,08d45e23-62a3-5bbe-8348-79edfcc95bc8
+article,ART-ZEA_SEED_SHANNON,Semence de maïs Shannon (dose 50 000 grains),08183177-d69c-5d9a-995f-58d4f9a7a928
+campagne,CAMP-2024,Campagne 2024,1d798850-5b14-5520-b069-f8485ccf63e5
+campagne,CAMP-2025,Campagne 2025,cc06c314-880d-5dcb-aa96-a19ae889091a
+campagne,CAMP-2026,Campagne 2026,0296e5bd-6cd8-5eca-90b9-9b245d7e2c7c
+ferme,GAEC-JOULIN,GAEC JOULIN,29832a23-fa8f-587b-b515-88f7ec54e898
+intervention,INT-2024-BTH-00-0,Déchaumage,dfe47979-3e82-59a8-a6dc-988a03b466b0
+intervention,INT-2024-BTH-00-1,Déchaumage,1504b6df-d285-5d48-b0a2-c2f3225fd657
+intervention,INT-2024-BTH-00-2,Déchaumage,5940d262-1eba-5bd6-afd8-ceb0b138fa62
+intervention,INT-2024-BTH-01-0,Labour,0f7763ae-d8d5-593d-9167-f5dc1558e5f6
+intervention,INT-2024-BTH-02-0,Préparation du lit de semence,3bd19dc5-08f3-596d-9c47-25b9c04a5297
+intervention,INT-2024-BTH-02-1,Préparation du lit de semence,ef08ab00-60e7-5168-936f-4b22912a1264
+intervention,INT-2024-BTH-02-2,Préparation du lit de semence,600118d7-7621-58f9-b750-45a16e9f7344
+intervention,INT-2024-BTH-03-0,Semis blé Rubisko,91fcd522-ae10-57a7-a677-e9946ecd4cd9
+intervention,INT-2024-BTH-03-1,Semis blé Rubisko,c1d73642-2fbb-546d-bf4f-08a91cc0c769
+intervention,INT-2024-BTH-03-2,Semis blé Rubisko,3954156a-c8bc-575b-81a8-e5809cff9cc5
+intervention,INT-2024-BTH-04-0,Apport d'azote (tallage),c46ebd72-0979-5508-b440-687b4d9ed39b
+intervention,INT-2024-BTH-04-1,Apport d'azote (tallage),506a3dbe-f1a0-5878-be52-21a9eaebb007
+intervention,INT-2024-BTH-04-2,Apport d'azote (tallage),dece4303-55b2-5fd7-99e8-c880fd131816
+intervention,INT-2024-BTH-05-0,Désherbage de printemps,1b502935-9d24-5f51-a762-2aa17dd5c7d7
+intervention,INT-2024-BTH-05-1,Désherbage de printemps,b753c660-7618-5c6b-8aee-2c17345b1a09
+intervention,INT-2024-BTH-05-2,Désherbage de printemps,ab986fce-d481-571c-8dba-d3a50a52e686
+intervention,INT-2024-BTH-06-0,Apport d'azote (montaison),1d355016-91ed-516c-98fa-fc44d5308b42
+intervention,INT-2024-BTH-06-1,Apport d'azote (montaison),d30ba3e5-3186-555d-9282-ce379c6e2420
+intervention,INT-2024-BTH-06-2,Apport d'azote (montaison),51397898-032d-5c02-8a67-848c75f7cbb7
+intervention,INT-2024-BTH-07-0,Fongicide,1a03ab1d-4a70-51a4-9029-f307681447fe
+intervention,INT-2024-BTH-07-1,Fongicide,0e69118e-0a38-5fda-808e-15ce741fca10
+intervention,INT-2024-BTH-07-2,Fongicide,f18b08ea-5df0-5806-96a3-18d0741d1d92
+intervention,INT-2024-BTH-08-0,Moisson,2b7d0e4e-dda1-5e14-a16f-d51966ab193e
+intervention,INT-2024-BTH-08-1,Moisson,f0dbf630-2977-5a0e-983a-e827544342bb
+intervention,INT-2024-BTH-08-2,Moisson,9c95a6d5-85b7-53d6-b8d4-e1c6d16f770a
+intervention,INT-2024-LUZ-02-0,Fauche,6642c080-eae0-5361-aa26-8a8bd7e481fe
+intervention,INT-2024-LUZ-03-0,Pressage première coupe,a7171b6c-2c06-5ff9-8d4f-52ddaa5b9f50
+intervention,INT-2024-LUZ-04-0,Fauche,9bc41dd8-76b8-50c1-94d0-0ad55ad2e94d
+intervention,INT-2024-LUZ-05-0,Pressage deuxième coupe,bc19736c-3d3b-5d8f-9cbe-dab9cc3e34a9
+intervention,INT-2024-MIS-00-0,Épandage de fumier,eb5af1fe-853f-5e2b-bde5-077c16c3b053
+intervention,INT-2024-MIS-00-1,Épandage de fumier,b2b389f5-6cee-5347-8bf2-b25dcfbf5be7
+intervention,INT-2024-MIS-01-0,Labour,0d7f4e11-0989-5046-b636-a99293f78dac
+intervention,INT-2024-MIS-01-1,Labour,7b42dd10-96b2-5323-88c8-31d9cdd261f3
+intervention,INT-2024-MIS-02-0,Reprise du labour,e766874c-9b3b-53a8-869d-4973c93bd0a7
+intervention,INT-2024-MIS-02-1,Reprise du labour,9c7a6689-62c9-5657-91ac-02e8e7be955f
+intervention,INT-2024-MIS-03-0,Semis maïs 95 000 grains/ha,158fd86a-7eb1-5d1b-8a59-10aeb6ec297a
+intervention,INT-2024-MIS-03-1,Semis maïs 95 000 grains/ha,22cb1a89-85c9-58ec-8c68-7e1fd5c99fbf
+intervention,INT-2024-MIS-04-0,Désherbage de post-levée,a4cd5ae8-586c-596d-bf35-527d219e69fd
+intervention,INT-2024-MIS-04-1,Désherbage de post-levée,9fe28f95-9a62-5d1b-8386-5facab8fa194
+intervention,INT-2024-MIS-05-0,Binage,5cdf8e57-f00f-5735-953b-0ad889ebd2cc
+intervention,INT-2024-MIS-06-0,Ensilage,e35c15f6-559f-579f-af31-59e4311821b2
+intervention,INT-2024-MIS-06-1,Ensilage,85e17ddc-1dd8-5fc5-b122-9a707e31300c
+intervention,INT-2024-PTR-00-0,Épandage de fumier,83bf6c60-a992-5aa2-a3fc-e41e8ee4d934
+intervention,INT-2024-PTR-01-0,Fauche pour ensilage d'herbe,830913ba-8bc1-5b75-9171-b513dbdc63b7
+intervention,INT-2024-PTR-02-0,Ensilage d'herbe,1ac00ea0-027a-5eb4-b801-0bb666d0b4c9
+intervention,INT-2024-PTR-03-0,Fauche pour foin,c83a7ec7-1931-5752-a95b-7d23ab722a47
+intervention,INT-2024-PTR-04-0,Pressage du foin,60841f57-09e9-58f7-a649-fec6293cfbd3
+intervention,INT-2024-SOJ-00-0,Faux semis,900f4a6d-2d3d-5c5e-a1d9-24f87f9f1861
+intervention,INT-2024-SOJ-01-0,Semis soja 550 000 grains/ha,cf4df169-e294-548b-8f7c-8c9330a194b5
+intervention,INT-2024-SOJ-02-0,Binage,ee8e236e-50bd-532a-99b6-4b9cecbc702a
+intervention,INT-2024-SOJ-03-0,Second binage,d12dcad9-732d-5845-b8af-a3a3ac34bb7e
+intervention,INT-2024-SOJ-04-0,Récolte soja,6e3c270f-e9a5-53e0-9096-ad1748b4ff10
+intervention,INT-2024-TRN-00-0,Labour,ed773bad-b411-5b7d-a434-19e4524f03e4
+intervention,INT-2024-TRN-01-0,Préparation du lit de semence,fb7ab7ea-e5fa-5669-9937-9cab01808b78
+intervention,INT-2024-TRN-02-0,Semis tournesol,e6bbec60-2e3b-5097-b94f-4212850eb673
+intervention,INT-2024-TRN-03-0,Binage,64b01e5b-809f-58b6-b659-0cebb1b4051c
+intervention,INT-2024-TRN-05-0,Récolte tournesol,213c282a-7840-5656-8054-51ccc44c9927
+intervention,INT-2025-BTH-00-0,Déchaumage,7211f3ec-33c6-5e8e-9137-52d93d667cbf
+intervention,INT-2025-BTH-00-1,Déchaumage,390df5dd-0291-5029-a2bb-cea8c2074a3b
+intervention,INT-2025-BTH-01-0,Labour,c0ea4bdb-8786-5c4f-8432-0c2d22edc344
+intervention,INT-2025-BTH-02-0,Préparation du lit de semence,b548a397-8098-5dfa-8ec9-943d29636afe
+intervention,INT-2025-BTH-02-1,Préparation du lit de semence,003cd245-8f18-5f7b-bce9-0843e76927eb
+intervention,INT-2025-BTH-03-0,Semis blé Rubisko,bacd0329-52b7-55f0-a29a-8ba840b17f0e
+intervention,INT-2025-BTH-03-1,Semis blé Rubisko,c96a6677-37b3-55a4-95cf-667e6ab390c7
+intervention,INT-2025-BTH-04-0,Apport d'azote (tallage),233c232a-3ca1-56d7-b11f-797136072129
+intervention,INT-2025-BTH-04-1,Apport d'azote (tallage),d48bc1be-d0e3-5433-a92c-337457e4ab88
+intervention,INT-2025-BTH-05-0,Désherbage de printemps,2454cefa-e100-56c3-9b84-b26c2d3b6584
+intervention,INT-2025-BTH-05-1,Désherbage de printemps,b98ddd7a-c336-5ecb-a32d-75b13ee6cfed
+intervention,INT-2025-BTH-06-0,Apport d'azote (montaison),6fec0786-4b29-552f-aaa1-6b26fe7f5cf1
+intervention,INT-2025-BTH-06-1,Apport d'azote (montaison),c6dc0e53-982b-545b-bba6-4e1b3c81c9d2
+intervention,INT-2025-BTH-07-0,Fongicide,8c46dbd2-7373-5cdd-b7c7-5b15a397c81b
+intervention,INT-2025-BTH-07-1,Fongicide,e235159a-ee19-54a0-9fa9-83b8a13be6e9
+intervention,INT-2025-BTH-08-0,Moisson,1512cf8e-65b4-5c4a-9bdd-92a4dede83f7
+intervention,INT-2025-BTH-08-1,Moisson,3cfc67bd-4a11-55f7-a600-22b212c412c8
+intervention,INT-2025-LUZ-02-0,Fauche,b5a6f2e3-223e-5566-906f-63d7aea9277f
+intervention,INT-2025-LUZ-03-0,Pressage première coupe,ccb5b479-644e-5750-875a-baf5d66d8bcc
+intervention,INT-2025-LUZ-04-0,Fauche,a9ad922f-e2da-565a-bbd3-38fce9469f03
+intervention,INT-2025-LUZ-05-0,Pressage deuxième coupe,bdaa5316-fd80-50c5-b23b-4ea8de2e8795
+intervention,INT-2025-MIS-00-0,Épandage de fumier,526dfac8-19f6-5dc2-bbc9-04c3bba56525
+intervention,INT-2025-MIS-00-1,Épandage de fumier,32deb3f7-8ce6-5e7f-b114-42ab9460f6af
+intervention,INT-2025-MIS-00-2,Épandage de fumier,6da314c2-9380-5243-b48a-d389a56f6a88
+intervention,INT-2025-MIS-01-0,Labour,1a4e30d0-d75c-5980-bc96-5d6dbb54bde6
+intervention,INT-2025-MIS-01-1,Labour,8f9c7562-f6e8-5d75-8e51-e69fd3784a01
+intervention,INT-2025-MIS-01-2,Labour,75a7dc55-0484-52be-a5ee-3a0ec34561e2
+intervention,INT-2025-MIS-02-0,Reprise du labour,31893884-4f3a-5494-86ba-b0002acbf14a
+intervention,INT-2025-MIS-02-1,Reprise du labour,76a15645-92ef-5817-9eda-0eb7d7f951a7
+intervention,INT-2025-MIS-02-2,Reprise du labour,508369f5-c909-5afb-b991-474d84a121c7
+intervention,INT-2025-MIS-03-0,Semis maïs 95 000 grains/ha,65bbf2d0-dc9c-5642-95a3-71ca6f62324a
+intervention,INT-2025-MIS-03-1,Semis maïs 95 000 grains/ha,3bd80493-bdd5-5a25-98c7-9b6d600c1019
+intervention,INT-2025-MIS-03-2,Semis maïs 95 000 grains/ha,2039fe79-8d76-52ca-9285-4f2cda3af6ee
+intervention,INT-2025-MIS-04-0,Désherbage de post-levée,75a3859b-a8c3-5a26-a0e3-26db67196692
+intervention,INT-2025-MIS-04-1,Désherbage de post-levée,76c17351-a7ff-582d-80fd-fbfe0b4fcd89
+intervention,INT-2025-MIS-04-2,Désherbage de post-levée,ff4a593f-c2ee-5dd0-b688-dee5f45ee7c7
+intervention,INT-2025-MIS-05-0,Binage,aa02ad46-2d4c-5513-8907-704c37f5bf77
+intervention,INT-2025-MIS-06-0,Ensilage,83a2a298-cf26-5f72-8201-4f3b45b17615
+intervention,INT-2025-MIS-06-1,Ensilage,60c7f77e-ca16-5125-8c99-800f4aaa80da
+intervention,INT-2025-MIS-06-2,Ensilage,11f25847-0a3d-54be-a625-393f154fc284
+intervention,INT-2025-PTR-00-0,Épandage de fumier,fb65ba52-1b6c-5d69-860a-1ce088292221
+intervention,INT-2025-PTR-01-0,Fauche pour ensilage d'herbe,516caca8-c168-5f47-b055-2281b4c25047
+intervention,INT-2025-PTR-02-0,Ensilage d'herbe,9d078fd1-2e8e-52f0-86f6-be1d325d27d2
+intervention,INT-2025-PTR-03-0,Fauche pour foin,6b4a3b5d-3f89-5205-a433-386c182b6a3f
+intervention,INT-2025-PTR-04-0,Pressage du foin,7b991a4b-85b2-5370-ae45-36deb4f5cc48
+intervention,INT-2025-SOJ-00-0,Faux semis,d06d76f1-1066-519f-b17e-6fb3a3945a17
+intervention,INT-2025-SOJ-01-0,Semis soja 550 000 grains/ha,2a8a4186-54cc-57e7-8447-9337bf78d7e4
+intervention,INT-2025-SOJ-02-0,Binage,b2c011b3-5994-55ef-ae6a-ced7f1703766
+intervention,INT-2025-SOJ-03-0,Second binage,95deae5d-9c8c-5798-a229-575e0e3334de
+intervention,INT-2025-SOJ-04-0,Récolte soja,d9e9e04f-9125-5b87-beb0-298885928d19
+intervention,INT-2025-TRN-00-0,Labour,6a7b95bb-f48a-5fb7-b211-9bf1d42d0783
+intervention,INT-2025-TRN-01-0,Préparation du lit de semence,ba5285de-cbab-513d-bd0c-e5d3922a8c22
+intervention,INT-2025-TRN-02-0,Semis tournesol,befed14c-7ead-572b-81be-51e7285dc819
+intervention,INT-2025-TRN-03-0,Binage,f2c9f3b0-efa2-57e8-909f-70738f2121b1
+intervention,INT-2025-TRN-04-0,Second binage,39aae0d7-352b-5f46-98b7-8c1bec76ccc5
+intervention,INT-2025-TRN-05-0,Récolte tournesol,727a11d9-bf59-5be1-87cd-55244aee27f0
+intervention,INT-2026-BTH-00-0,Déchaumage,4743180a-0827-5833-956b-d7d5fe666990
+intervention,INT-2026-BTH-00-1,Déchaumage,1acf16e9-5aeb-5563-b704-fc0f5a274096
+intervention,INT-2026-BTH-00-2,Déchaumage,2948342b-722f-540b-82fa-18acf503a037
+intervention,INT-2026-BTH-01-0,Labour,95ef3f57-7ff3-5708-adfa-6928b6eb20e1
+intervention,INT-2026-BTH-01-1,Labour,8abb0151-f876-5040-827a-6952302a1013
+intervention,INT-2026-BTH-02-0,Préparation du lit de semence,c1109115-0e40-5bfe-b40e-7019a7e0f325
+intervention,INT-2026-BTH-02-1,Préparation du lit de semence,c3acd98f-7da3-5894-95f8-aa6443c23d46
+intervention,INT-2026-BTH-02-2,Préparation du lit de semence,0680f144-4b82-5d15-978b-f9b7be0be0e5
+intervention,INT-2026-BTH-03-0,Semis blé Rubisko,025069b2-cd6c-5a2a-ad98-76be85745055
+intervention,INT-2026-BTH-03-1,Semis blé Rubisko,1625390e-3eb9-5014-b290-d41bdc41612d
+intervention,INT-2026-BTH-03-2,Semis blé Rubisko,05eb0d32-108b-55a7-9cca-c9af799c0007
+intervention,INT-2026-BTH-04-0,Apport d'azote (tallage),6ca88086-9a88-5f29-bd07-fac78fabab08
+intervention,INT-2026-BTH-04-1,Apport d'azote (tallage),414cc911-430e-56fd-9ba2-04f1a80493af
+intervention,INT-2026-BTH-04-2,Apport d'azote (tallage),d64173ee-e7fb-5079-83c3-e60af835bb86
+intervention,INT-2026-BTH-05-0,Désherbage de printemps,a2169b9b-68c5-5155-99ca-a35c3fc9d752
+intervention,INT-2026-BTH-05-1,Désherbage de printemps,01b50b68-f74a-59b5-9955-83765d7de249
+intervention,INT-2026-BTH-05-2,Désherbage de printemps,4217fd55-ebb2-5bf6-a0ad-3839c602792a
+intervention,INT-2026-BTH-06-0,Apport d'azote (montaison),26a87a32-6801-5251-8299-04c91ab440bb
+intervention,INT-2026-BTH-06-1,Apport d'azote (montaison),a04a0f50-54b0-5a3d-be5f-2515da8dd8df
+intervention,INT-2026-BTH-06-2,Apport d'azote (montaison),56be0fb6-9b1c-5729-a1f5-4f29e7a72d6f
+intervention,INT-2026-BTH-07-0,Fongicide,1a8d53d3-50d1-5751-9ee6-c481cbe22582
+intervention,INT-2026-BTH-07-1,Fongicide,2cb0568a-b46e-5ca3-a466-89d26d894d97
+intervention,INT-2026-BTH-07-2,Fongicide,6f62196f-14c5-50f8-b7ad-b128c3d4ae08
+intervention,INT-2026-BTH-08-0,Moisson,4bc3819c-bd43-5779-91cd-71b7ff2bb911
+intervention,INT-2026-BTH-08-1,Moisson,4ab4577f-8df0-5455-8ee3-4f68bc2be507
+intervention,INT-2026-BTH-08-2,Moisson,9e92032d-b74d-5892-9647-53cc61ce47a3
+intervention,INT-2026-LUZ-00-0,Préparation du sol,59e30a94-e88f-58fa-ac4d-154eaa2ede31
+intervention,INT-2026-LUZ-01-0,Semis luzerne,e99aed05-ac39-5878-826b-cea393ac311d
+intervention,INT-2026-LUZ-02-0,Fauche,859387bc-5e74-529c-bfac-f3625f724646
+intervention,INT-2026-LUZ-03-0,Pressage première coupe,38732551-5e7b-52c7-8698-303a02b6fd99
+intervention,INT-2026-LUZ-04-0,Fauche,4949649f-2f55-5cf2-b262-608e64212464
+intervention,INT-2026-LUZ-05-0,Pressage deuxième coupe,64aa2602-8c48-5e29-851d-c42be218e801
+intervention,INT-2026-MIS-00-0,Épandage de fumier,dfa8c884-0906-55f4-a173-947b375c390b
+intervention,INT-2026-MIS-01-0,Labour,7bfbe095-ce41-5cdb-a4f9-7034abf10585
+intervention,INT-2026-MIS-02-0,Reprise du labour,f0a2719a-bc19-56fa-a7c6-bbeee7c0efe1
+intervention,INT-2026-MIS-03-0,Semis maïs 95 000 grains/ha,59073026-4668-5ee0-989e-1b04d09a3d41
+intervention,INT-2026-MIS-04-0,Désherbage de post-levée,9b0f8cb2-5dc4-5aa6-84aa-9f8f5773402d
+intervention,INT-2026-MIS-05-0,Binage,59592c2e-5d02-55bd-8aa5-cf19e6198e9b
+intervention,INT-2026-MIS-06-0,Ensilage,e1079c19-78ea-54c9-ac14-16219ba2d431
+intervention,INT-2026-MLC-00-0,Labour,52df8312-fd6c-516f-a7e8-a1da47505e77
+intervention,INT-2026-MLC-01-0,Semis méteil,00461779-c506-5775-bfb8-bdee5615db8e
+intervention,INT-2026-MLC-02-0,Épandage de fumier,68eac4d0-6a73-5b67-8c04-2bddfd16c5ed
+intervention,INT-2026-MLC-03-0,Moisson méteil,bb27f99c-233e-5c68-bc90-9c36affe6344
+intervention,INT-2026-SOJ-00-0,Faux semis,e8b08139-614e-532f-9481-89fddd19ee2d
+intervention,INT-2026-SOJ-01-0,Semis soja 550 000 grains/ha,d17e46d2-50d1-5d2f-915c-09c830e4175a
+intervention,INT-2026-SOJ-02-0,Binage,93d1881d-70a3-5c4b-a770-cdad1b34baf1
+intervention,INT-2026-SOJ-03-0,Second binage,4b9b7e83-7d6c-558d-9793-a47de47ee5ea
+intervention,INT-2026-SOJ-04-0,Récolte soja,14a7e2ae-9ee5-5e6c-abab-9b8cb4985b61
+intervention,INT-2026-TRN-00-0,Labour,918f8db4-115b-58b2-ad3d-0f50a84e54e0
+intervention,INT-2026-TRN-01-0,Préparation du lit de semence,e373131b-4dfc-5147-a6d3-d04c05f892b8
+intervention,INT-2026-TRN-02-0,Semis tournesol,4f47db04-07d6-51d9-909a-0f1d7ae4da3c
+intervention,INT-2026-TRN-03-0,Binage,20bb7089-6967-508c-9379-2277baaba357
+intervention,INT-2026-TRN-04-0,Second binage,ce0019a1-a627-5582-899e-0496dd6db107
+intervention,INT-2026-TRN-05-0,Récolte tournesol,a494608d-6474-5cf7-9a27-f6b66339467a
+lieu,LIEU-S02_D01,Silo en bas 1,71a8f46f-eda1-5493-94fc-b3a03bc63a8e
+lieu,LIEU-S02_D02,Silo en bas 2,48acb15c-aa62-5656-9b19-2646c3e7c85e
+lieu,LIEU-S03_B01,Bâtiment génisse,5ac7ed72-0c0a-5a22-8a9a-e5f99ff44083
+lieu,LIEU-S03_D01,Silo génisse 1,44124b26-afec-567d-9401-bab8edf425f3
+lieu,LIEU-S03_D02,Silo génisse 2,4c2e4dec-057c-5df1-a5ac-0344fd369036
+lieu,LIEU-S03_D03,Fumière génisse,697f779f-84e0-5377-bbcb-367ae9b4dd99
+lieu,LIEU-S03_D04,Aire couchage génisse 1,8c17ac25-09af-5c9f-a896-7af863b6bf35
+lieu,LIEU-S03_D05,Aire couchage génisse 2,489fbf2c-1d85-5dd9-bebd-fbe63082a3df
+lieu,LIEU-S03_D06,Aire stockage fourrage génisse 1,1d60ecab-0e57-5fd8-8c93-5a31b434f7b3
+lieu,LIEU-S03_D07,Aire couchage génisse 3,72b5566c-35c9-5764-b3fe-768f0e6993ab
+lieu,LIEU-S03_D08,Aire stockage fourrage génisse 2,b75ab7f6-b01e-5e71-a7e8-e231073139c9
+lieu,LIEU-S03_D09,Aire couchage génisse 4,dd9559b7-811f-5ef4-a905-2f9a3968d2da
+lieu,LIEU-S03_D10,Aire couchage génisse 5,e59933d5-ebc9-5378-8fba-aab92d8e7155
+lieu,LIEU-S03_D11,Aire couchage génisse 6,5127f3be-a9aa-563d-930f-55197a06dcc9
+lieu,LIEU-S03_D12,Nurserie,ce7ed482-a958-53d6-8c44-81d30408341e
+lieu,LIEU-S03_D13,Aire stockage fourrage et matériel nurserie,ba315b46-78a8-5496-8ac3-eb7b993da6a8
+lieu,LIEU-S04_D01,Taupinière,fc956b63-43a5-56a3-8858-bed165578f46
+lieu,LIEU-S05_B01,Bâtiment vache laitière,b867d187-b5b4-58ce-b3c7-3aae6aa2ad06
+lieu,LIEU-S05_B02,Bâtiment historique,add42ed9-1542-511d-8034-260d5fc5a39e
+lieu,LIEU-S05_D01,Silo neuf stabulation,df87cf30-9cdb-536e-a743-d35e97768a6a
+lieu,LIEU-S05_D02,Silo 2 stabulation,3646c7a0-cdb7-5f1b-8cb5-957aa069df31
+lieu,LIEU-S05_D03,Silo 1 stabulation,08aa18e3-3bfa-51be-b6a4-fc488bd33534
+lieu,LIEU-S05_D04,Aire couchage vache,d43c66a8-d113-5d95-99df-0cb84f13530d
+lieu,LIEU-S05_D05,Fumière stabulation,54a8e410-f1c8-5854-81d4-f81cda26e805
+lieu,LIEU-S05_D06,Aire stockage fourrage et matériel,c18f2b13-fb9c-5538-a32b-6cc8481973bd
+lieu,LIEU-S05_D07,Aire préparation aliment,1fb4b9e6-3240-57d4-9952-e0bd7116e693
+lieu,LIEU-S05_D08,Aire de stockage produits finis,199394d2-0d72-5efa-8abb-2bb7efc9eb5b
+lieu,LIEU-S05_D09,Laiterie,bf6ffa4c-637c-5eaa-baf8-b28d7762b84f
+lieu,LIEU-S05_D10,Salle de traite,9a32aaba-a341-5b7e-9baa-33af138694d4
+lieu,LIEU-S05_D11,'Terrasse - Aire d''attente',fb3f5d2e-dc6c-5206-beaa-13274cfca2fa
+lieu,LIEU-S05_D12,Aire de parcours,769463f0-5a23-53f5-af0c-36ea20698e09
+lieu,LIEU-S06_B01,Bâtiment intrabois,2aa7353f-4996-5621-acc7-9ecc0de9942c
+lieu,LIEU-S06_D01,Silo intrabois,6486fae5-0bc0-5f85-93b7-b70943be5a36
+lieu,LIEU-S06_D02,Aire stockage intrabois,e5253ecb-0ee1-5515-9e3d-d57558b5ed0e
+lieu,LIEU-S06_D03,Case 8,cb337969-bc50-5ac4-97fb-0c13a16d92a5
+lieu,LIEU-S06_D04,Case 7,d2253a67-6ea4-5a58-8270-b9f2c4c3c4b2
+lieu,LIEU-S06_D05,Case 6,907d0112-150c-5559-8569-e648d4c366f9
+lieu,LIEU-S06_D06,Case 5,ab6d130f-c4b9-5ced-90b7-b47a2873e9bd
+lieu,LIEU-S06_D07,Case 4,45bac032-fd90-5835-bf2b-86570bd0b0ca
+lieu,LIEU-S06_D08,Case 3,6980175a-4ee2-5d53-a9e4-cb4ffa571aa1
+lieu,LIEU-S06_D09,Case 2,a547e27b-be70-589f-8e61-ffa0fa8204f1
+lieu,LIEU-S06_D10,Case 1,38baae52-cd2c-53a9-b8bf-c5f73b93fca9
+lieu,LIEU-S06_D11,Pailler Intrabois,d67dc130-73f0-54d1-9d12-78e74e08d4a9
+lieu,LIEU-S07_B01,Poulailler 1,bdf7a8a0-5127-5b8d-985c-ff4cd6732156
+lieu,LIEU-S07_B02,Poulailler 2,87f467a9-83ed-505f-b30a-ad0b7200e66a
+lieu,LIEU-S07_D01,Aire couchage veau 1,3cff593e-36bd-5bac-aad9-99344652824d
+lieu,LIEU-S07_D02,Aire couchage veau 2,0d6c50a5-3c73-5d66-a56f-e5c6d03a13bd
+lieu,LIEU-S09_B01,Maison,f75c4dfe-1f55-582e-87ee-6f85a1578e55
+lieu,LIEU-S09_D01,Zone Outils,8d9c4a3f-f214-5f2a-82cc-852a91be4309
+lieu,LIEU-S09_D02,Zone Bureau,a6342c6d-d839-5870-85b7-345e92921cdc
+lieu,LIEU-S09_D03,Zone Stockage Produits Phytosanitaires (Bureau),92506314-c986-58da-97b6-7408c6aef3d8
+lot,LOT-AMMO_33,"Ammonitrate 33,5",639b71f5-d347-544c-a634-b1098fc2b7bb
+lot,LOT-ATLANTIS_WG,Atlantis WG,2481707a-7126-59ae-90d7-02eb84985619
+lot,LOT-AVIATOR_XPRO,Aviator Xpro,eb25b34e-d2ec-529f-8bfd-0ca7cd567556
+lot,LOT-AXIAL_PRATIC,Axial Pratic,2af7a79b-445d-5aab-8643-469314a87f9d
+lot,LOT-BROMOTRIL_225,Bromotril 225,d6881adb-3f06-5226-9476-7665aeb8bbf1
+lot,LOT-CALLISTO,Callisto,78e8847f-620b-50bc-920b-ff1c7ade7fe7
+lot,LOT-FUMIER,Fumier de bovins de l'exploitation,5d4e92bc-92f2-57a6-9f17-93226f27693d
+lot,LOT-LUCERNE_SEED,Semence de luzerne Neovia,041f1f2c-13cf-5c89-9c0e-8192e08118ca
+lot,LOT-METEIL_SEED,Semence de méteil triticale pois,e41242aa-12d0-5e48-990c-9bc5b5c004b2
+lot,LOT-MEXTRA,Mextra,4b01036c-3a2f-5961-9106-c96847381950
+lot,LOT-NP_18_46,Phosphate d'ammoniaque 18-46,b5125463-b49a-5b23-9ac4-9eb05c29e2ec
+lot,LOT-PRAIRIE_SEED,Semence de prairie RGA trèfle blanc,7c23485a-9c02-5106-9bd0-0fcb76aa0cc3
+lot,LOT-PROD-BLE-2024,Blé tendre 2024,6f58319b-8419-5b14-a300-ca065237b644
+lot,LOT-PROD-BLE-2025,Blé tendre 2025,c3c33b81-98d5-5cfe-ad38-6c03a4a97d50
+lot,LOT-PROD-BLE-2026,Blé tendre 2026,254555fe-75d2-5d8a-9ae0-2af5262b4e76
+lot,LOT-PROD-FOIN-LUZERNE-2024,Foin de luzerne 2024,d59e9238-5ff6-572b-b9fe-79f9e573b0fa
+lot,LOT-PROD-FOIN-LUZERNE-2025,Foin de luzerne 2025,508ad911-cb1a-55f5-b435-ac5befedcb82
+lot,LOT-PROD-FOIN-LUZERNE-2026,Foin de luzerne 2026,658d7e08-8700-5707-83d5-c664dd071e71
+lot,LOT-PROD-FOIN-PRAIRIE-2024,Foin de prairie 2024,771ce59b-5ef4-5288-a7c6-2065f762f32b
+lot,LOT-PROD-FOIN-PRAIRIE-2025,Foin de prairie 2025,f9d2bfca-d7a6-5091-a2e3-920021edf80f
+lot,LOT-PROD-FOIN-PRAIRIE-2026,Foin de prairie 2026,297a0874-e0c0-554b-a2be-4d165cd48c5b
+lot,LOT-PROD-MAIS-ENSILAGE-2024,Maïs ensilage 2024,6674fb60-0014-575c-9537-fe5c22feae68
+lot,LOT-PROD-MAIS-ENSILAGE-2025,Maïs ensilage 2025,97671042-d265-5c89-ad87-b08623ec282e
+lot,LOT-PROD-MAIS-ENSILAGE-2026,Maïs ensilage 2026,76110bd3-a69f-527a-814a-f2016a535b85
+lot,LOT-PROD-METEIL-2024,Méteil grain 2024,9f252ff4-8a7b-551e-81a1-b549484c6989
+lot,LOT-PROD-METEIL-2025,Méteil grain 2025,c86c6c84-15ab-5d4b-b4a6-8121b5519bbf
+lot,LOT-PROD-METEIL-2026,Méteil grain 2026,e487f80c-8f13-5fba-8bff-eb4c94b78a64
+lot,LOT-PROD-SOJA-2024,Soja 2024,c9b56cb8-bb01-56ee-9b32-5745c696bf5a
+lot,LOT-PROD-SOJA-2025,Soja 2025,8cbe2231-1481-51e0-932d-99d0d0f3fe0f
+lot,LOT-PROD-SOJA-2026,Soja 2026,4d06e2f4-3a41-5956-bc0b-727fef254a4c
+lot,LOT-PROD-TOURNESOL-2024,Tournesol 2024,9e60a693-6a33-57f5-9ed7-6715e2fffc68
+lot,LOT-PROD-TOURNESOL-2025,Tournesol 2025,11e08f96-a246-57d5-993d-66fd3cd47aa9
+lot,LOT-PROD-TOURNESOL-2026,Tournesol 2026,e15e98f3-599b-54d0-8a66-8dc5ad1ff929
+lot,LOT-SOY_SEED,Semence de soja,e4afa736-a6ef-5794-9182-5de608b6d69b
+lot,LOT-SUNFLOWER_01,Semence de tournesol,e8a88af3-d36a-50d9-bf8d-5b23d91da253
+lot,LOT-WHEAT_SEED_RUBISKO,Semence de blé tendre Rubisko,a4db602d-1d59-566e-bc6c-b4b855c49ca0
+lot,LOT-ZEA_SEED_SHANNON,Semence de maïs Shannon (dose 50 000 grains),acefd790-6e90-5cf3-9a75-58d836d53194
+materiel,MAT-ANDAI,Andaineur,da538bcc-c8b9-5e91-a14f-bea429ff81d6
+materiel,MAT-CLAAS_98_SL,CLAAS 98 SL,57fdcc39-7f77-576d-afe4-56540bac10e8
+materiel,MAT-CLAAS_JAGUAR_870,CLAAS JAGUAR 870,44502d38-3b3b-59fe-b771-245a7e7e2ff2
+materiel,MAT-DESILEUSE,Désileuse,0b200bf6-157d-5748-9688-49b5af5ce6d6
+materiel,MAT-ENROULEUR-PERROT,Enrouleur Perrot,ce34b005-0957-538f-b0ed-ed282c52e2a9
+materiel,MAT-EPAN_01,Semoir engrais centrifuge,7d5c7c65-a69c-5ff2-af3a-ac05ed2d693c
+materiel,MAT-EPAN_02,Epandeur chaux,52772035-cc1f-5603-8109-85ee74626f7a
+materiel,MAT-FAUCHEUSE,Faucheuse,f8435cd7-6115-551f-9c2b-3a67a33bb865
+materiel,MAT-MONO_11,Remorque monocoque,bfe14a13-f214-528d-b2b3-9fec8c11ba5c
+materiel,MAT-MOWER,Girobroyeur,ec583939-9802-5e43-966e-1cef9c1817b4
+materiel,MAT-PAILLEUSE,Pailleuse,d3792908-1950-5a7e-91d4-a8335df5c382
+materiel,MAT-PLANT_01,Machine à planter WAGNER Champion GPS,868ac1ee-2a8b-5f67-8770-551bd3f82cf5
+materiel,MAT-PLANT_MAN,Plantoir,3837ae1f-c226-5ab1-b94d-9e74cb7c35bc
+materiel,MAT-PLOW_01,Charrue 4 socs,38d1a0d1-a3e7-5a9a-8ceb-09f3e883cf7d
+materiel,MAT-PLOW_02,Charrue réversible 5 socs,bbcdbcd7-d08b-5db1-b57d-fd01c83a3ebc
+materiel,MAT-PLOW_03,Vibroculteur,16954972-9e25-50e3-9091-5c7961058954
+materiel,MAT-PLOW_04,Covercrop,a5d7da0a-bdf7-5251-983f-0a60339031b3
+materiel,MAT-PLOW_05,Herse,81aa7389-44ae-5385-b116-7cf56a20ade2
+materiel,MAT-PLOW_06,Cultipacker,221fbd96-024e-50d5-a22d-ab138510267e
+materiel,MAT-PLOW_07,Bineuse,beb967be-5e42-53c8-82ec-926b386c35a0
+materiel,MAT-PRESSE-BALLE-CARRE,Presse balle carré,f1eb2f19-f1e8-59b0-8210-8c011b4e020a
+materiel,MAT-PRESSE-BALLE-CARRE-MOYENNE-DENSITE,Presse balle carré moyenne densité,2b7144d7-4885-5741-bc5c-0564bd4cb149
+materiel,MAT-PRESSE-BALLE-RONDE,Presse balle ronde,2ef258a6-91ee-53e3-b724-10cc0b4883e1
+materiel,MAT-PULVE_01,Pulvérisateur,ce8fdab7-777c-5320-a0fe-6dd93680987e
+materiel,MAT-RABOT-250,Rabot 250,1e029f1c-d056-5089-86de-46bc28fa65f9
+materiel,MAT-REM_11,Remorque 11T,755c56b4-2e66-58b8-a54f-ac27a94d7390
+materiel,MAT-REM_18,Remorque 18T,cacd6f66-3630-54a7-8327-325d60bd20c1
+materiel,MAT-SEM_01,Semoir grains,3d57b385-340b-552e-a4bd-710b0f87e094
+materiel,MAT-SEM_02,Semoir maïs,186d8b94-f8b3-58ab-9845-d68626e77424
+materiel,MAT-SEM_03,Semoir maïs dispersseurs,4ac0e3ca-4672-5e29-85e7-b8c1371844e8
+materiel,MAT-SPREADER_TRAILER,Remorque épandeur,346dd328-6e1c-582c-b052-e6051dae0bce
+materiel,MAT-TRAC_4240,Tracteur CASE-IH 4240,7b00bc16-ebbe-5c36-ad38-a51fb5ec99e2
+materiel,MAT-TRAC_533,Tracteur CASE-IH 533,aa755fee-1a76-535c-af33-31f6d2560307
+materiel,MAT-TRAC_745,Tracteur CASE-IH 745,dcb710c6-cfc2-5a89-963b-d2a07713b4da
+materiel,MAT-TRAC_745D,Tracteur CASE-IH 745 Desilleuse fourche,061b86ba-7c1e-5840-83b0-a51c8fa83db5
+materiel,MAT-TRAC_R110,Tracteur RENAULT 110.54,5d6bd4c6-d813-5c3b-b4de-460236873fd7
+parcelle,PARC-ZC01,Petit champ,e1f9aa3c-63f6-5db2-b198-f3f95d089f5a
+parcelle,PARC-ZC02,Grand champ,f6bbe763-1336-5dbb-8532-1e1382074d5c
+parcelle,PARC-ZC03,Bousseau,c81b64fd-50fd-57ef-a750-19c2f78b231e
+parcelle,PARC-ZC04,Raguenaud,2b31fa51-c1da-5ff9-ae08-c6838029b31e
+parcelle,PARC-ZC05,Le terrier,b67ca540-46aa-5898-b8c4-f4cfd2325a59
+parcelle,PARC-ZC06,Enclouse des châtaigniers,1ebb540f-cbd0-5151-9cd4-0378709e52f3
+parcelle,PARC-ZC07,Bois granger,b9f5c806-df07-5751-bb02-492e07fd015f
+parcelle,PARC-ZC08,Orme 5 têtes 2,942651cc-4f4e-5b2c-8f34-f1a2ed919e74
+parcelle,PARC-ZC09,Orme 5 têtes 1,b70225f8-70f6-5272-900b-314a42825292
+parcelle,PARC-ZC10,Chaumasse,501d2dc8-5c49-5d85-a789-7eb69661a85a
+parcelle,PARC-ZC12,Les grandes pièces,0ef5190d-08cc-5ae1-9b75-e3e1c0f6b8eb
+parcelle,PARC-ZC13,La renanbrie,0eb3e4d8-9aa8-50cd-bd43-faec85a58fa3
+parcelle,PARC-ZC14,Poteau EDF,9d0b86a3-05fd-5b44-90a3-a7fb7b2bc500
+parcelle,PARC-ZC15,Le silo,bcdc5274-1a27-5c2d-9dfb-1f12b11ba35e
+parcelle,PARC-ZC16,Les aiguilles,8955b908-9954-5f32-b830-1bc7c0cfe80b
+parcelle,PARC-ZC17,Champ guillon grand,22a0f005-e85c-5f3c-ab98-819cd6b69285
+parcelle,PARC-ZC18,Champ guillon petit,769a2a50-a673-5942-8ec8-d3542454348c
+parcelle,PARC-ZC19,Bernessard,53390172-572b-55a1-9729-619e739a1f80
+parcelle,PARC-ZC20,À côté de la vigne,c098b3ad-2493-5f5d-850b-d111cb374aa4
+parcelle,PARC-ZC21,Les châtaigniers,2cc5575d-779f-5cea-b22f-03ad7cf89149
+parcelle,PARC-ZC22,Les avoinies,79d832c3-b510-5dcd-b32f-a6a17eed35be
+parcelle,PARC-ZC23,La bouchanière,33a5966b-1dd7-5cd5-99b4-9d3db5af85a9
+parcelle,PARC-ZC24,Menard fille,0debfeee-5004-5cef-8c01-d7123ee2e602
+parcelle,PARC-ZC25,Les pommiers,7feb5708-74ca-5164-80a9-7ee49ebcad01
+parcelle,PARC-ZC26,Le philippot,e38ce392-9cd7-5e19-b396-4191c5e51002
+parcelle,PARC-ZC27,Laurière,78338f87-de2c-5697-9169-5210abcffe9e
+parcelle,PARC-ZC28,Carrefour,fe499320-5a06-5f4e-b741-f255029e40b9
+parcelle,PARC-ZC32,Desrentes,3c1337de-d8cc-5a52-9526-b99c68a726ac
+personne,PERS-AJ,Antoine JOULIN,4e49fabd-2f96-56d6-b9ec-24f0a6b1bbc3
+personne,PERS-CJ,Christian JOULIN,648715cf-1b6c-53d9-a18c-a583573bb596
+personne,PERS-DJ,David JOULIN,1e6ba3c6-3ac6-5325-9bc6-8366ee2c10dd
+personne,PERS-JY,Jean-Yves BRASLONG,708c9a82-a252-55fa-be21-e60564d759e2
+personne,PERS-YJ,Yvan JOULIN,9469ffd9-baa7-5220-b58a-bfbd63b16345
+production,CULT-ZC01-2024,Maïs ensilage 2024 Petit champ,1f999177-d5e8-5a6f-b6aa-7cc12cd01b09
+production,CULT-ZC01-2025,Blé tendre d'hiver 2025 Petit champ,09b26f1c-34e0-54ed-beb1-d5538cfa7509
+production,CULT-ZC01-2026,Soja 2026 Petit champ,08ff9458-d209-53c6-869c-243f4d51ef61
+production,CULT-ZC02-2024,Tournesol 2024 Grand champ,632df278-e3de-5d1b-8b6d-7180cc6227ad
+production,CULT-ZC02-2025,Blé tendre d'hiver 2025 Grand champ,89d71b5d-3713-56ec-a97a-eb8762fc4dca
+production,CULT-ZC02-2026,Maïs ensilage 2026 Grand champ,fb645a96-d93b-50e6-b536-ab4c43f00a3f
+production,CULT-ZC03-2024,Blé tendre d'hiver 2024 Bousseau,38dfea48-2d2e-5d95-bd5d-70b09188ade3
+production,CULT-ZC03-2025,Maïs ensilage 2025 Bousseau,3395f29a-bbe9-5efc-a5c3-f1ad053f2f18
+production,CULT-ZC03-2026,Blé tendre d'hiver 2026 Bousseau,9113af27-f264-5fe9-b67b-64078d7d96a0
+production,CULT-ZC04-2024,Blé tendre d'hiver 2024 Raguenaud,3c5b2b8e-8d01-5963-8f8d-e25a67455470
+production,CULT-ZC04-2025,Maïs ensilage 2025 Raguenaud,4e81712d-c304-5afa-9fa8-8baaff99dd44
+production,CULT-ZC04-2026,Blé tendre d'hiver 2026 Raguenaud,9295c5c9-9e0b-593f-a77d-776ffa25d78a
+production,CULT-ZC05-2024,Blé tendre d'hiver 2024 Le terrier,5525dd9e-edfc-512a-beca-af49fc791904
+production,CULT-ZC05-2025,Soja 2025 Le terrier,58e849ac-f4c0-5803-ad9f-8cd90912b881
+production,CULT-ZC05-2026,Maïs ensilage 2026 Le terrier,d52c406c-4995-5aa7-95bf-9dee9564203e
+production,CULT-ZC06-2024,Maïs ensilage 2024 Enclouse des châtaigniers,1b7ab5cd-a607-5c14-ad4e-0cb40ae4cd02
+production,CULT-ZC06-2025,Blé tendre d'hiver 2025 Enclouse des châtaigniers,a1118040-48eb-54c9-bff7-63c9f535bd39
+production,CULT-ZC06-2026,Tournesol 2026 Enclouse des châtaigniers,651579cf-21c7-5804-b2d2-6a9e51c25e2b
+production,CULT-ZC07-2024,Soja 2024 Bois granger,453fb166-e38c-56b6-afb9-10b30cdb7064
+production,CULT-ZC07-2025,Blé tendre d'hiver 2025 Bois granger,09de067d-7178-53a1-a684-3e26ec54528a
+production,CULT-ZC07-2026,Maïs ensilage 2026 Bois granger,7723abb2-4975-5347-b5a3-75925ea6398e
+production,CULT-ZC08-2024,Luzerne 2024 Orme 5 têtes 2,5bad3bbd-bac8-50f2-93f6-ca79753ece42
+production,CULT-ZC08-2025,Maïs ensilage 2025 Orme 5 têtes 2,055d2f9c-542d-513a-978d-e06f55b5deb4
+production,CULT-ZC08-2026,Blé tendre d'hiver 2026 Orme 5 têtes 2,627faa7e-1ab3-5c01-9533-353c7f22b8d5
+production,CULT-ZC09-2024,Maïs ensilage 2024 Orme 5 têtes 1,3fc5c527-56bf-55e8-af38-ed4ff8eeede0
+production,CULT-ZC09-2025,Blé tendre d'hiver 2025 Orme 5 têtes 1,d019a13f-630c-5f5a-949e-2690da69bb85
+production,CULT-ZC09-2026,Soja 2026 Orme 5 têtes 1,a62c6c64-3a07-5a50-8b4a-783513dfe56c
+production,CULT-ZC10-2024,Blé tendre d'hiver 2024 Chaumasse,7165352e-a3cb-51ca-80e5-f16bc794564b
+production,CULT-ZC10-2025,Maïs ensilage 2025 Chaumasse,98bfd3b5-742f-55ca-bc2e-4653a3dd6a9d
+production,CULT-ZC10-2026,Blé tendre d'hiver 2026 Chaumasse,416ef0cc-8f61-5756-8680-e0608f134ee5
+production,CULT-ZC12-2024,Prairie temporaire 2024 Les grandes pièces,b162a258-e0f5-55d0-8e8c-855850430d8f
+production,CULT-ZC12-2025,Prairie temporaire 2025 Les grandes pièces,7b8c448b-1a4c-5d11-9aaa-f57e3bbf9935
+production,CULT-ZC12-2026,Maïs ensilage 2026 Les grandes pièces,9152c799-0cd4-5f90-8109-50430a89f027
+production,CULT-ZC13-2024,Blé tendre d'hiver 2024 La renanbrie,3e94d1f7-9c6b-5f70-9955-bdd2e9056d57
+production,CULT-ZC13-2025,Tournesol 2025 La renanbrie,0be28454-e139-5c2d-baaf-653558ce755e
+production,CULT-ZC13-2026,Blé tendre d'hiver 2026 La renanbrie,4e595b06-0fa7-54e3-9ff2-6dc1d654f4ae
+production,CULT-ZC14-2024,Blé tendre d'hiver 2024 Poteau EDF,c1b6722b-42ef-5b1b-81cc-ea12ea4c6138
+production,CULT-ZC14-2025,Maïs ensilage 2025 Poteau EDF,d865de26-40a6-5ddf-ba43-da1de33ef1b3
+production,CULT-ZC14-2026,Blé tendre d'hiver 2026 Poteau EDF,e9461324-badb-5cd5-a582-ca17ddb69170
+production,CULT-ZC15-2024,Maïs ensilage 2024 Le silo,26cbab56-c048-5108-a947-56a524fb93c8
+production,CULT-ZC15-2025,Blé tendre d'hiver 2025 Le silo,9aead32b-6699-5f7a-b6d6-b803e0b6e198
+production,CULT-ZC15-2026,Soja 2026 Le silo,cb998a2f-677e-5ef9-8af1-984562225c46
+production,CULT-ZC16-2024,Luzerne 2024 Les aiguilles,bf616d7b-4103-5beb-a451-4aa49d35dd2f
+production,CULT-ZC16-2025,Luzerne 2025 Les aiguilles,88f9454e-734f-5bc2-b66f-7911e1b0ca6e
+production,CULT-ZC16-2026,Blé tendre d'hiver 2026 Les aiguilles,4672e586-cd62-5d51-86ff-46a1afa42d11
+production,CULT-ZC17-2024,Blé tendre d'hiver 2024 Champ guillon grand,7a8fbf0d-9202-5616-806c-3cd76e6559a4
+production,CULT-ZC17-2025,Maïs ensilage 2025 Champ guillon grand,b687d4b8-a5f3-5ac3-9130-fa124f8eee11
+production,CULT-ZC17-2026,Blé tendre d'hiver 2026 Champ guillon grand,440d5fd6-4dce-5516-a36a-fe77a04143ba
+production,CULT-ZC18-2024,Soja 2024 Champ guillon petit,d584feca-3504-51d7-9891-061b360442e3
+production,CULT-ZC18-2025,Blé tendre d'hiver 2025 Champ guillon petit,eb347ed2-af43-5e8c-bf6b-7bdcf32ccf68
+production,CULT-ZC18-2026,Maïs ensilage 2026 Champ guillon petit,4c5cec12-1dd5-5657-be8b-ce31b604ed9f
+production,CULT-ZC19-2024,Blé tendre d'hiver 2024 Bernessard,245686e3-682f-5670-aced-052c81355237
+production,CULT-ZC19-2025,Maïs ensilage 2025 Bernessard,cfe775ff-cdd2-5ef0-9bd7-23871152699a
+production,CULT-ZC19-2026,Blé tendre d'hiver 2026 Bernessard,e85b8da0-cd63-589a-8681-469acaf64752
+production,CULT-ZC20-2024,Blé tendre d'hiver 2024 À côté de la vigne,6adffcd3-6629-5541-aa9a-a78b00dbe087
+production,CULT-ZC20-2025,Maïs ensilage 2025 À côté de la vigne,891f509b-808a-538c-86c7-a93bc7ae9b88
+production,CULT-ZC20-2026,Soja 2026 À côté de la vigne,c138ee6c-18d9-5d21-a497-ac834ee8c86a
+production,CULT-ZC21-2024,Luzerne 2024 Les châtaigniers,5f546cbb-5239-5b2e-821b-5e72f79a27b2
+production,CULT-ZC21-2025,Blé tendre d'hiver 2025 Les châtaigniers,ee761648-a038-5039-bec2-f1264e41dd52
+production,CULT-ZC21-2026,Maïs ensilage 2026 Les châtaigniers,d2148566-27a4-5ba6-89b7-263811437e15
+production,CULT-ZC22-2024,Blé tendre d'hiver 2024 Les avoinies,586b3518-201b-5952-acb6-565fc8d707f8
+production,CULT-ZC22-2025,Soja 2025 Les avoinies,aaf44102-f6e4-5c46-b36e-b7b053bd22e3
+production,CULT-ZC22-2026,Blé tendre d'hiver 2026 Les avoinies,f4fa3759-bef5-5069-a184-d742938b4b74
+production,CULT-ZC23-2024,Maïs ensilage 2024 La bouchanière,5fa20bb4-0f64-5155-8311-736e77dd3f71
+production,CULT-ZC23-2025,Blé tendre d'hiver 2025 La bouchanière,f7c8fc1d-2106-5544-9562-f0ec0e0794c4
+production,CULT-ZC23-2026,Méteil (triticale et pois) 2026 La bouchanière,ba685230-2998-58cd-85b3-b7913748822e
+production,CULT-ZC24-2024,Blé tendre d'hiver 2024 Menard fille,e0fbb682-84a6-56a5-b370-fe1ebda2c6cc
+production,CULT-ZC24-2025,Maïs ensilage 2025 Menard fille,30fd3943-1e00-5ebd-ad8d-64c94e4deccb
+production,CULT-ZC24-2026,Blé tendre d'hiver 2026 Menard fille,b0c924f0-bd2b-501f-bdb1-674d9dc7ceb3
+production,CULT-ZC25-2024,Blé tendre d'hiver 2024 Les pommiers,e2ad6797-3844-55f2-b3d8-5feba5e2b5df
+production,CULT-ZC25-2025,Soja 2025 Les pommiers,28a24329-1dfb-5691-99b5-e12d74cc799d
+production,CULT-ZC25-2026,Blé tendre d'hiver 2026 Les pommiers,a52ffaa5-be02-546d-97da-15787652f034
+production,CULT-ZC26-2024,Blé tendre d'hiver 2024 Le philippot,0aa86777-f1cf-50a3-b174-a9a849094093
+production,CULT-ZC26-2025,Maïs ensilage 2025 Le philippot,ca7650db-58ce-5226-ab49-dac9b51bc4ed
+production,CULT-ZC26-2026,Blé tendre d'hiver 2026 Le philippot,3b286376-ee73-51cb-af34-f8f33717ebf7
+production,CULT-ZC27-2024,Maïs ensilage 2024 Laurière,7be488b1-bb32-5196-8c3e-b256c40a7ec2
+production,CULT-ZC27-2025,Blé tendre d'hiver 2025 Laurière,ae631338-2f50-5273-8808-cf7ecf6d9a0f
+production,CULT-ZC27-2026,Luzerne 2026 Laurière,2cbe9296-24dc-54bb-b66e-ae0cf435510d
+production,CULT-ZC28-2024,Blé tendre d'hiver 2024 Carrefour,f7799b09-567b-592b-9239-840bef279904
+production,CULT-ZC28-2025,Maïs ensilage 2025 Carrefour,438eb358-3e20-5f7c-a184-2ad5c3481b57
+production,CULT-ZC28-2026,Blé tendre d'hiver 2026 Carrefour,2debcfa6-91dd-545a-98ac-92d8e1721055
+production,CULT-ZC32-2024,Blé tendre d'hiver 2024 Desrentes,f0c577e2-1740-52e6-9699-f14dea64bfd8
+production,CULT-ZC32-2025,Maïs ensilage 2025 Desrentes,50c8386b-7a25-57f8-bba5-db12433d7428
+production,CULT-ZC32-2026,Tournesol 2026 Desrentes,94e1cd93-740f-537d-8000-a2c5235decda
+tiers,TIERS-ASP,ASP,e2536d46-ce0a-5be8-ac5a-b5f360918b6f
+tiers,TIERS-BLEU,BLEU,e4345fe4-b8c1-5692-b6f4-16114a73c81c
+tiers,TIERS-CETA-DE-GUYANNE,CETA DE GUYANNE,459c8636-09e4-518a-9b8d-7adc0409a8ad
+tiers,TIERS-CHARENTES-ELLIANCE,CHARENTES ELLIANCE,25742692-0e64-53d3-b669-9a9aa67fd6fc
+tiers,TIERS-CHRISTIAN-JOULIN,Christian JOULIN,388e2951-03c5-5433-acc0-825f93b4fd89
+tiers,TIERS-CNP,CNP,3c83537f-21f5-5d89-9b07-bfc5f88bb88a
+tiers,TIERS-COOP-DE-BURLAY,COOP DE BURLAY,501c21f3-6f52-590c-9399-071012554711
+tiers,TIERS-CREDIT-QUI-BRICOLE,CREDIT QUI BRICOLE,edb572a2-6236-5167-925d-fbd15300311f
+tiers,TIERS-DELTI-SUD,DELTI SUD,1064412f-bc7b-5e01-9a22-f810c3ff5210
+tiers,TIERS-DIRECT-NRJ,DIRECT NRJ,2ddce610-d158-5e94-b5b9-4dc8a15a5e43
+tiers,TIERS-DOMINIQUE-JOULIN,Dominique JOULIN,17e1ef9f-6162-5482-842a-4a6bc5e6de5e
+tiers,TIERS-EDF,EDF,fec0ad75-90de-5d8b-a921-cbd4fcfb9d30
+tiers,TIERS-GROUPETTO,GROUPETTO,de1b5066-798a-5957-a57b-97a646c28a41
+tiers,TIERS-LAURENT-JOULIN,Laurent JOULIN,d1e9210d-e891-5b95-b280-a4f1051bf2a6
+tiers,TIERS-MSA-17,MSA 17,9252228a-b451-5563-bafb-0b1737d03dfe
+tiers,TIERS-SCI-CHENES-VERTS,SCI Chênes verts,7b483bcd-9b93-5196-a10d-2b9795c76180
+tiers,TIERS-TERRILACTI,TERRILACTI,b9ed1e42-06ea-5955-8129-b08d6279b552
+tiers,TIERS-VITIS,VITIS,533fa793-1cf8-5234-b058-b89627a48733

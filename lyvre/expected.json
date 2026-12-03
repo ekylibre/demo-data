@@ -1,0 +1,51 @@
+{
+ "format": "lyvre-demo/1",
+ "fec/FEC20241231.txt": {
+  "lines": 1387,
+  "entries": 386,
+  "total_debit_cents": 155559707,
+  "total_credit_cents": 155559707,
+  "class_net_debit_cents": {
+   "1": -5487222,
+   "2": 8123893,
+   "3": 4648461,
+   "4": -9054932,
+   "5": -638042,
+   "6": 16646093,
+   "7": -14238251
+  },
+  "result_cents": -2407842
+ },
+ "fec/FEC20251231.txt": {
+  "lines": 1320,
+  "entries": 385,
+  "total_debit_cents": 112265966,
+  "total_credit_cents": 112265966,
+  "class_net_debit_cents": {
+   "1": 5061715,
+   "2": -832613,
+   "3": -1064814,
+   "4": -7217738,
+   "5": 1645608,
+   "6": 16646093,
+   "7": -14238251
+  },
+  "result_cents": -2407842
+ },
+ "n": {
+  "aids": 4,
+  "assets": 16,
+  "deliveries": 5,
+  "entities": 18,
+  "entries": 28,
+  "products": 3,
+  "purchases": 13,
+  "sales": 15,
+  "stock": 5
+ },
+ "n_totals": {
+  "sales_untaxed": "151801.40",
+  "purchases_untaxed": "59242.65",
+  "aids": "37100.00"
+ }
+}

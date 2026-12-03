@@ -1,0 +1,48 @@
+[
+ {
+  "id": "47d32b14-6427-5022-b741-72da79ba0eff",
+  "date": "2026-01-01",
+  "label": "Vaches laitières",
+  "quantity": 62,
+  "unit": "tête",
+  "unit_value": "1350.00",
+  "account": "3112"
+ },
+ {
+  "id": "692ff852-fb95-5dc2-8db2-f2f333233af9",
+  "date": "2026-01-01",
+  "label": "Génisses de plus de 2 ans",
+  "quantity": 18,
+  "unit": "tête",
+  "unit_value": "1100.00",
+  "account": "3112"
+ },
+ {
+  "id": "f6aa276d-a632-50b2-8a6c-1c4db7d2d25d",
+  "date": "2026-01-01",
+  "label": "Génisses de 1 à 2 ans",
+  "quantity": 20,
+  "unit": "tête",
+  "unit_value": "750.00",
+  "account": "3112"
+ },
+ {
+  "id": "77dd643b-2475-516b-8755-954728ae84c0",
+  "date": "2026-01-01",
+  "label": "Veaux de moins d'un an",
+  "quantity": 24,
+  "unit": "tête",
+  "unit_value": "260.00",
+  "account": "3113"
+ },
+ {
+  "id": "45db8297-b563-5887-aac1-e1874f48572b",
+  "date": "2026-01-01",
+  "label": "Blé tendre, récolte précédente",
+  "quantity": 469.3,
+  "unit": "q",
+  "unit_value": "21.00",
+  "account": "3551",
+  "article": "ART-PROD-BLE"
+ }
+]

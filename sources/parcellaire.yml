@@ -1,0 +1,47 @@
+# Parcellaire et assolement du GAEC JOULIN pour les campagnes de la démo.
+#
+# Les parcelles sont celles de la déclaration TELEPAC 2023 (îlot, parcelle) :
+# leurs formes sont propres et complètes, contrairement aux zones cultivables
+# d'alamano (codes sans forme, formes LPnn sans code). Chaque parcelle reprend
+# le code ZCnn et le nom de la zone cultivable qu'elle recouvre (alamano/
+# cultivable_zones.csv), ce qui garde le lien avec la démo Ekylibre.
+#
+# Assolement : 2023 est lu dans TELEPAC (pour mémoire), 2024 à 2026 forment une
+# rotation écrite à la main (P-12) : blé après maïs, soja ou tournesol ; maïs
+# ensilage pour le troupeau laitier ; luzerne et prairie gardées plusieurs
+# années. Les déclarations TELEPAC 2024 à 2026 de demo/ (copies de 2023) ne
+# sont pas relues.
+#
+# Codes culture (PAC) : BTH blé tendre d'hiver, MIS maïs ensilage, SOJ soja,
+# TRN tournesol, LUZ luzerne, PTR prairie temporaire, MLC mélange céréales et
+# légumineuses (méteil), CAR carotte, MCR mélange de céréales.
+source_year: 2023
+parcels:
+  - {code: ZC01, name: Petit champ,               islet: 1,  parcel: 1, crops: {2023: BTH, 2024: MIS, 2025: BTH, 2026: SOJ}}
+  - {code: ZC02, name: Grand champ,               islet: 2,  parcel: 1, crops: {2023: BTH, 2024: TRN, 2025: BTH, 2026: MIS}}
+  - {code: ZC03, name: Bousseau,                  islet: 3,  parcel: 1, crops: {2023: CAR, 2024: BTH, 2025: MIS, 2026: BTH}}
+  - {code: ZC04, name: Raguenaud,                 islet: 4,  parcel: 1, crops: {2023: CAR, 2024: BTH, 2025: MIS, 2026: BTH}}
+  - {code: ZC05, name: Le terrier,                islet: 5,  parcel: 1, crops: {2023: MIS, 2024: BTH, 2025: SOJ, 2026: MIS}}
+  - {code: ZC06, name: Enclouse des châtaigniers, islet: 6,  parcel: 1, crops: {2023: BTH, 2024: MIS, 2025: BTH, 2026: TRN}}
+  - {code: ZC07, name: Bois granger,              islet: 7,  parcel: 1, crops: {2023: BTH, 2024: SOJ, 2025: BTH, 2026: MIS}}
+  - {code: ZC08, name: Orme 5 têtes 2,            islet: 8,  parcel: 3, crops: {2023: LUZ, 2024: LUZ, 2025: MIS, 2026: BTH}}
+  - {code: ZC09, name: Orme 5 têtes 1,            islet: 8,  parcel: 2, crops: {2023: MCR, 2024: MIS, 2025: BTH, 2026: SOJ}}
+  - {code: ZC10, name: Chaumasse,                 islet: 8,  parcel: 1, crops: {2023: SOJ, 2024: BTH, 2025: MIS, 2026: BTH}}
+  - {code: ZC12, name: Les grandes pièces,        islet: 9,  parcel: 1, crops: {2023: PTR, 2024: PTR, 2025: PTR, 2026: MIS}}
+  - {code: ZC13, name: La renanbrie,              islet: 9,  parcel: 2, crops: {2023: SOJ, 2024: BTH, 2025: TRN, 2026: BTH}}
+  - {code: ZC14, name: Poteau EDF,                islet: 9,  parcel: 3, crops: {2023: TRN, 2024: BTH, 2025: MIS, 2026: BTH}}
+  - {code: ZC15, name: Le silo,                   islet: 10, parcel: 1, crops: {2023: BTH, 2024: MIS, 2025: BTH, 2026: SOJ}}
+  - {code: ZC16, name: Les aiguilles,             islet: 11, parcel: 1, crops: {2023: LUZ, 2024: LUZ, 2025: LUZ, 2026: BTH}}
+  - {code: ZC17, name: Champ guillon grand,       islet: 12, parcel: 1, crops: {2023: SOJ, 2024: BTH, 2025: MIS, 2026: BTH}}
+  - {code: ZC18, name: Champ guillon petit,       islet: 17, parcel: 1, crops: {2023: BTH, 2024: SOJ, 2025: BTH, 2026: MIS}}
+  - {code: ZC19, name: Bernessard,                islet: 13, parcel: 1, crops: {2023: MIS, 2024: BTH, 2025: MIS, 2026: BTH}}
+  - {code: ZC20, name: À côté de la vigne,        islet: 18, parcel: 1, crops: {2023: SOJ, 2024: BTH, 2025: MIS, 2026: SOJ}}
+  - {code: ZC21, name: Les châtaigniers,          islet: 14, parcel: 1, crops: {2023: LUZ, 2024: LUZ, 2025: BTH, 2026: MIS}}
+  - {code: ZC22, name: Les avoinies,              islet: 15, parcel: 1, crops: {2023: MIS, 2024: BTH, 2025: SOJ, 2026: BTH}}
+  - {code: ZC23, name: La bouchanière,            islet: 16, parcel: 1, crops: {2023: MLC, 2024: MIS, 2025: BTH, 2026: MLC}}
+  - {code: ZC24, name: Menard fille,              islet: 19, parcel: 1, crops: {2023: TRN, 2024: BTH, 2025: MIS, 2026: BTH}}
+  - {code: ZC25, name: Les pommiers,              islet: 20, parcel: 1, crops: {2023: TRN, 2024: BTH, 2025: SOJ, 2026: BTH}}
+  - {code: ZC26, name: Le philippot,              islet: 21, parcel: 1, crops: {2023: SOJ, 2024: BTH, 2025: MIS, 2026: BTH}}
+  - {code: ZC27, name: Laurière,                  islet: 22, parcel: 1, crops: {2023: MLC, 2024: MIS, 2025: BTH, 2026: LUZ}}
+  - {code: ZC28, name: Carrefour,                 islet: 23, parcel: 1, crops: {2023: MIS, 2024: BTH, 2025: MIS, 2026: BTH}}
+  - {code: ZC32, name: Desrentes,                 islet: 24, parcel: 1, crops: {2023: SOJ, 2024: BTH, 2025: MIS, 2026: TRN}}

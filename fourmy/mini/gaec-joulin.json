@@ -1,0 +1,4063 @@
+{
+ "meta": {
+  "label": "gaec-joulin",
+  "description": "GAEC JOULIN, démo unifiée (ekylibre/demo-data, CC-BY-SA 4.0) : campagnes 2024 à 2026, année de référence 2026",
+  "format": "fourmy-fixture/1",
+  "exportedAt": "2026-01-01T00:00:00+01:00",
+  "farmId": "29832a23-fa8f-587b-b515-88f7ec54e898",
+  "referenceYear": 2026,
+  "dateColumns": {
+   "farms": [
+    "created_at",
+    "updated_at"
+   ],
+   "campaigns": [
+    "starts_on",
+    "stops_on",
+    "created_at",
+    "updated_at"
+   ],
+   "activities": [
+    "created_at",
+    "updated_at"
+   ],
+   "land_parcels": [
+    "created_at",
+    "updated_at"
+   ],
+   "land_parcel_versions": [
+    "valid"
+   ],
+   "productions": [
+    "created_at",
+    "updated_at"
+   ],
+   "places": [
+    "created_at",
+    "updated_at"
+   ],
+   "place_versions": [
+    "valid"
+   ],
+   "equipments": [
+    "created_at",
+    "updated_at"
+   ],
+   "articles": [
+    "created_at",
+    "updated_at"
+   ],
+   "lots": [
+    "created_at",
+    "updated_at"
+   ],
+   "people": [
+    "created_at",
+    "updated_at"
+   ],
+   "interventions": [
+    "started_at",
+    "stopped_at",
+    "created_at",
+    "updated_at"
+   ],
+   "intervention_periods": [
+    "started_at",
+    "stopped_at"
+   ],
+   "stock_movements": [
+    "occurred_at",
+    "created_at"
+   ],
+   "tracker_bindings": [
+    "valid"
+   ],
+   "positions": [
+    "time"
+   ]
+  },
+  "yearColumns": {
+   "campaigns": [
+    "year"
+   ]
+  },
+  "positionsFile": "positions.csv",
+  "expected": {
+   "counts": {
+    "farms": 1,
+    "campaigns": 3,
+    "activities": 7,
+    "land_parcels": 11,
+    "land_parcel_versions": 11,
+    "productions": 33,
+    "places": 51,
+    "place_versions": 51,
+    "containers": 0,
+    "container_versions": 0,
+    "equipments": 36,
+    "articles": 23,
+    "lots": 37,
+    "lot_lineage": 0,
+    "people": 5,
+    "interventions": 10,
+    "intervention_periods": 14,
+    "intervention_parameters": 56,
+    "stock_movements": 7,
+    "tracker_bindings": 3,
+    "positions": 300
+   },
+   "phytoRowsByYear": {
+    "2026": 1
+   }
+  }
+ },
+ "tables": {
+  "farms": [
+   {
+    "id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "name": "GAEC JOULIN",
+    "legal_name": "GAEC JOULIN",
+    "legal_form": "gaec",
+    "siret": "32627372900011",
+    "pacage": "017168772",
+    "vat_number": "FR17326273729",
+    "naf_code": "01.11Z",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   }
+  ],
+  "campaigns": [
+   {
+    "id": "0296e5bd-6cd8-5eca-90b9-9b245d7e2c7c",
+    "year": 2026,
+    "starts_on": "2026-01-01",
+    "stops_on": "2026-12-31",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "1d798850-5b14-5520-b069-f8485ccf63e5",
+    "year": 2024,
+    "starts_on": "2024-01-01",
+    "stops_on": "2024-12-31",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "cc06c314-880d-5dcb-aa96-a19ae889091a",
+    "year": 2025,
+    "starts_on": "2025-01-01",
+    "stops_on": "2025-12-31",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   }
+  ],
+  "activities": [
+   {
+    "id": "1341d4f8-1c87-5603-a453-e303fadbe863",
+    "name": "Maïs ensilage",
+    "family": "plant_farming",
+    "reference": null,
+    "cultivation": "zea_mays",
+    "color": null,
+    "suspended": false,
+    "deduced": false,
+    "crop_code": "55501",
+    "cap_code": "MIS",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "1532360f-8b59-5410-95d9-f59f2b49ee2c",
+    "name": "Blé tendre d'hiver",
+    "family": "plant_farming",
+    "reference": null,
+    "cultivation": "triticum_aestivum",
+    "color": null,
+    "suspended": false,
+    "deduced": false,
+    "crop_code": "51002",
+    "cap_code": "BTH",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "259b5f94-39f5-594d-81c3-50116f89c037",
+    "name": "Prairie temporaire",
+    "family": "plant_farming",
+    "reference": null,
+    "cultivation": "lolium_perenne",
+    "color": null,
+    "suspended": false,
+    "deduced": false,
+    "crop_code": "57001",
+    "cap_code": "PTR",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "4a55eceb-786d-548a-8ab4-6a035b821f60",
+    "name": "Méteil (triticale et pois)",
+    "family": "plant_farming",
+    "reference": null,
+    "cultivation": "x_triticosecale",
+    "color": null,
+    "suspended": false,
+    "deduced": false,
+    "crop_code": "51004",
+    "cap_code": "MLC",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "7523bf52-5092-5eef-95e0-ded9dc02730f",
+    "name": "Tournesol",
+    "family": "plant_farming",
+    "reference": null,
+    "cultivation": "helianthus_annuus",
+    "color": null,
+    "suspended": false,
+    "deduced": false,
+    "crop_code": "59001",
+    "cap_code": "TRN",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "7a7b6c94-6929-5c30-a9c5-7b35823813b0",
+    "name": "Soja",
+    "family": "plant_farming",
+    "reference": null,
+    "cultivation": "glycine_max",
+    "color": null,
+    "suspended": false,
+    "deduced": false,
+    "crop_code": "58001",
+    "cap_code": "SOJ",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "9a6d7cb8-45d5-5bb3-9b5f-b91971ea5c15",
+    "name": "Luzerne",
+    "family": "plant_farming",
+    "reference": null,
+    "cultivation": "medicago_sativa",
+    "color": null,
+    "suspended": false,
+    "deduced": false,
+    "crop_code": "54501",
+    "cap_code": "LUZ",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   }
+  ],
+  "land_parcels": [
+   {
+    "id": "0ef5190d-08cc-5ae1-9b75-e3e1c0f6b8eb",
+    "name": "Les grandes pièces",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "1ebb540f-cbd0-5151-9cd4-0378709e52f3",
+    "name": "Enclouse des châtaigniers",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "2cc5575d-779f-5cea-b22f-03ad7cf89149",
+    "name": "Les châtaigniers",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "33a5966b-1dd7-5cd5-99b4-9d3db5af85a9",
+    "name": "La bouchanière",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "3c1337de-d8cc-5a52-9526-b99c68a726ac",
+    "name": "Desrentes",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "769a2a50-a673-5942-8ec8-d3542454348c",
+    "name": "Champ guillon petit",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "78338f87-de2c-5697-9169-5210abcffe9e",
+    "name": "Laurière",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "b67ca540-46aa-5898-b8c4-f4cfd2325a59",
+    "name": "Le terrier",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "b9f5c806-df07-5751-bb02-492e07fd015f",
+    "name": "Bois granger",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "f6bbe763-1336-5dbb-8532-1e1382074d5c",
+    "name": "Grand champ",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "fe499320-5a06-5f4e-b741-f255029e40b9",
+    "name": "Carrefour",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   }
+  ],
+  "land_parcel_versions": [
+   {
+    "id": "4fed1ca2-c480-5149-bd1d-68c5cac40189",
+    "land_parcel_id": "2cc5575d-779f-5cea-b22f-03ad7cf89149",
+    "shape": "SRID=4326;MULTIPOLYGON (((-0.74663839 45.83807477, -0.74726483 45.83832948, -0.74783735 45.83866945, -0.74802517 45.83879679, -0.74704017 45.83959391, -0.74717503 45.83968096, -0.74528586 45.84138948, -0.74453728 45.84112116, -0.74408869 45.84085181, -0.74378871 45.84064044, -0.74637307 45.83796172, -0.74663839 45.83807477)))",
+    "area_m2": 55511.0,
+    "pac_islet": "14",
+    "viti": null,
+    "valid": "[\"2022-12-31 23:00:00+00\",)"
+   },
+   {
+    "id": "5f401e1b-3086-5638-acb2-44a7e1145a7c",
+    "land_parcel_id": "fe499320-5a06-5f4e-b741-f255029e40b9",
+    "shape": "SRID=4326;MULTIPOLYGON (((-0.8335457 45.81449792, -0.83316738 45.81444053, -0.83286123 45.81434113, -0.83259212 45.81415368, -0.83231312 45.81394889, -0.83206952 45.81360472, -0.83288016 45.81300743, -0.83414394 45.81205491, -0.83545346 45.81101328, -0.8367007 45.81146134, -0.83742469 45.8118796, -0.83571465 45.81358371, -0.83421497 45.81459062, -0.83391896 45.81447759, -0.8335457 45.81449792)))",
+    "area_m2": 81256.1,
+    "pac_islet": "23",
+    "viti": null,
+    "valid": "[\"2022-12-31 23:00:00+00\",)"
+   },
+   {
+    "id": "5f4a5862-3229-5aa0-b179-a1dc9aa31920",
+    "land_parcel_id": "f6bbe763-1336-5dbb-8532-1e1382074d5c",
+    "shape": "SRID=4326;MULTIPOLYGON (((-0.77000433 45.80433289, -0.76989123 45.80421232, -0.76986448 45.80416402, -0.76983132 45.80402294, -0.76982302 45.8039577, -0.76981533 45.80383666, -0.76980966 45.80372034, -0.76981659 45.80366617, -0.76984295 45.8036134, -0.76989768 45.80351349, -0.77005027 45.80335097, -0.77011149 45.80334843, -0.77063 45.80350304, -0.77104886 45.80356251, -0.7712148 45.80330912, -0.77142105 45.80315007, -0.77154212 45.80303735, -0.77161457 45.80289186, -0.77175985 45.80269039, -0.77185605 45.80262263, -0.77203721 45.80259274, -0.7722372 45.80258903, -0.77260071 45.80260913, -0.77273076 45.80262853, -0.77281953 45.80267181, -0.77289702 45.80273298, -0.77300589 45.80294202, -0.77306 45.80304067, -0.77311493 45.80310507, -0.7731889 45.80314786, -0.77329014 45.80322741, -0.77335028 45.8033472, -0.77339853 45.80349673, -0.77342037 45.80361956, -0.77339958 45.80374794, -0.77336658 45.80395213, -0.77327234 45.8042267, -0.77313834 45.80444597, -0.77296899 45.80465002, -0.77284856 45.80471379, -0.77278586 45.80472917, -0.77234799 45.80461388, -0.77201882 45.80452064, -0.77193551 45.80452581, -0.77186851 45.80456984, -0.77181912 45.80464671, -0.77180299 45.80484206, -0.7718119 45.80495036, -0.77177624 45.8050243, -0.77173964 45.80506243, -0.77166778 45.8050701, -0.77152184 45.80507498, -0.77135533 45.80506579, -0.77112022 45.80503332, -0.77095698 45.80500246, -0.77084953 45.80496974, -0.77065907 45.80489294, -0.77052691 45.8048176, -0.77044012 45.80475225, -0.77031064 45.80464233, -0.77018273 45.80451055, -0.77000433 45.80433289)))",
+    "area_m2": 50076.1,
+    "pac_islet": "2",
+    "viti": null,
+    "valid": "[\"2022-12-31 23:00:00+00\",)"
+   },
+   {
+    "id": "6bdb213d-ea28-50e5-a34b-5eb8e3a5b4d7",
+    "land_parcel_id": "0ef5190d-08cc-5ae1-9b75-e3e1c0f6b8eb",
+    "shape": "SRID=4326;MULTIPOLYGON (((-0.79647499 45.8222478, -0.79651558 45.82203472, -0.79658643 45.82187388, -0.79672371 45.82167265, -0.79680195 45.8215946, -0.7969287 45.82149607, -0.79706846 45.82141029, -0.79720933 45.8213354, -0.79736558 45.82125213, -0.7974697 45.82116299, -0.79762567 45.82102997, -0.79765716 45.82101606, -0.79794684 45.82109322, -0.79825052 45.82114695, -0.79854535 45.82117897, -0.7987198 45.82118338, -0.79891483 45.82117681, -0.79910017 45.82115022, -0.79944737 45.82105931, -0.79988575 45.82098492, -0.80034115 45.82090995, -0.80066703 45.82088616, -0.80107861 45.82084112, -0.80154175 45.8208147, -0.80158111 45.82081954, -0.80157563 45.82084963, -0.80154058 45.82099861, -0.80151689 45.82111865, -0.80150302 45.82122769, -0.80151501 45.82137516, -0.8015302 45.82146407, -0.80157533 45.82159458, -0.8016306 45.82170831, -0.8018011 45.82206586, -0.79926918 45.82221664, -0.79926938 45.8222179, -0.79645311 45.82238877, -0.79647499 45.8222478)))",
+    "area_m2": 49483.7,
+    "pac_islet": "9",
+    "viti": null,
+    "valid": "[\"2022-12-31 23:00:00+00\",)"
+   },
+   {
+    "id": "6e1ed5f0-bb75-5d61-ab2d-72b88cca34dc",
+    "land_parcel_id": "3c1337de-d8cc-5a52-9526-b99c68a726ac",
+    "shape": "SRID=4326;MULTIPOLYGON (((-0.82994133 45.81732874, -0.82978465 45.81725225, -0.82967808 45.81720299, -0.82950525 45.81715344, -0.82930201 45.81710683, -0.82910122 45.81707543, -0.82860515 45.81702235, -0.82892737 45.81669034, -0.82956077 45.81603028, -0.82967926 45.81592036, -0.83019245 45.81541837, -0.83023711 45.8154038, -0.83027626 45.81539956, -0.83035102 45.81539993, -0.83038071 45.81540908, -0.83085248 45.81559617, -0.83094258 45.81563809, -0.83104975 45.81568668, -0.83133706 45.81584812, -0.83149936 45.81596279, -0.83170876 45.81613507, -0.83199765 45.81627622, -0.83211865 45.81634447, -0.83222581 45.81640082, -0.83305744 45.81575007, -0.83310098 45.81574347, -0.83314924 45.81575208, -0.83347097 45.81590989, -0.8335235 45.81591759, -0.83356421 45.81591778, -0.83359579 45.81591671, -0.83364497 45.81590872, -0.83437489 45.81570853, -0.83439003 45.81569853, -0.83442819 45.81556451, -0.83446704 45.81553791, -0.83461185 45.81547452, -0.83569327 45.81501334, -0.83575732 45.81500493, -0.83579068 45.8150038, -0.83582436 45.81500733, -0.83613584 45.81519146, -0.83716672 45.81584571, -0.83714947 45.8158727, -0.8367002 45.81611056, -0.83627592 45.81633394, -0.83563522 45.81665825, -0.8351736 45.81691315, -0.83501219 45.81702172, -0.83488008 45.81712741, -0.83459563 45.81735636, -0.83411713 45.81779903, -0.83380332 45.8180719, -0.83378458 45.81807108, -0.8325957 45.81740664, -0.83207421 45.81796664, -0.83159383 45.81848249, -0.83130803 45.81878939, -0.83080188 45.8186091, -0.83076766 45.81858469, -0.83073961 45.81855154, -0.8307285 45.81852824, -0.83071156 45.81830942, -0.83069264 45.81818782, -0.83066808 45.81809481, -0.83064458 45.81803269, -0.83059378 45.81792789, -0.83048971 45.8177942, -0.83039029 45.81769536, -0.8302504 45.81755616, -0.83006245 45.81741631, -0.82994133 45.81732874)))",
+    "area_m2": 120926.4,
+    "pac_islet": "24",
+    "viti": null,
+    "valid": "[\"2022-12-31 23:00:00+00\",)"
+   },
+   {
+    "id": "7146369f-72c4-5923-9878-d4c47dd5d602",
+    "land_parcel_id": "769a2a50-a673-5942-8ec8-d3542454348c",
+    "shape": "SRID=4326;MULTIPOLYGON (((-0.76454434 45.83073663, -0.76421177 45.83099944, -0.76401945 45.83116714, -0.76370953 45.83094764, -0.76422532 45.83052873, -0.76454434 45.83073663)))",
+    "area_m2": 2091.1,
+    "pac_islet": "17",
+    "viti": null,
+    "valid": "[\"2022-12-31 23:00:00+00\",)"
+   },
+   {
+    "id": "76061ded-7ec7-5ae5-9382-ff39b540867a",
+    "land_parcel_id": "33a5966b-1dd7-5cd5-99b4-9d3db5af85a9",
+    "shape": "SRID=4326;MULTIPOLYGON (((-0.73809276 45.83881929, -0.73850766 45.83859684, -0.73819392 45.83837348, -0.73830626 45.83844489, -0.7379426 45.83818979, -0.73793068 45.83819018, -0.73794147 45.83817313, -0.74008126 45.83679157, -0.74023116 45.83688008, -0.74086182 45.83648055, -0.74109973 45.83656107, -0.74176217 45.83691949, -0.74247525 45.83763959, -0.74045636 45.83915181, -0.73979031 45.83895039, -0.73941092 45.83884548, -0.73913859 45.83880267, -0.73872278 45.83879165, -0.73809276 45.83881929)))",
+    "area_m2": 57386.1,
+    "pac_islet": "16",
+    "viti": null,
+    "valid": "[\"2022-12-31 23:00:00+00\",)"
+   },
+   {
+    "id": "792685d1-1e92-5588-930f-7e1595858797",
+    "land_parcel_id": "78338f87-de2c-5697-9169-5210abcffe9e",
+    "shape": "SRID=4326;MULTIPOLYGON (((-0.83332647 45.8103982, -0.83445231 45.81065624, -0.83539716 45.81096597, -0.83410994 45.81194453, -0.83385783 45.81186588, -0.83071164 45.811123, -0.83176486 45.81043939, -0.83207692 45.81019391, -0.83332647 45.8103982)))",
+    "area_m2": 38045.9,
+    "pac_islet": "22",
+    "viti": null,
+    "valid": "[\"2022-12-31 23:00:00+00\",)"
+   },
+   {
+    "id": "a657c9fe-e604-59c4-9ffc-c7bca714f291",
+    "land_parcel_id": "1ebb540f-cbd0-5151-9cd4-0378709e52f3",
+    "shape": "SRID=4326;MULTIPOLYGON (((-0.79628541 45.82058299, -0.79645123 45.82059759, -0.79663918 45.82064312, -0.7967808 45.82067845, -0.79697239 45.82074003, -0.79720338 45.82083136, -0.79751033 45.82095753, -0.79750818 45.82098471, -0.7974212 45.82108113, -0.79733913 45.82115096, -0.7971773 45.82125383, -0.79698102 45.82137106, -0.79688461 45.82143429, -0.79674162 45.82153888, -0.79666756 45.82160789, -0.79660968 45.82167428, -0.79650671 45.82183662, -0.79644864 45.82194688, -0.7964208 45.82201941, -0.79637998 45.8221798, -0.7963541 45.82235981, -0.79628181 45.82278338, -0.7962055 45.82318128, -0.79619831 45.82326945, -0.79620411 45.82337032, -0.79622646 45.82346347, -0.79628881 45.82356652, -0.79637694 45.82368077, -0.79658788 45.82394022, -0.79673528 45.82411397, -0.79642777 45.82417032, -0.79536163 45.82436843, -0.79461053 45.82450922, -0.79456494 45.82448286, -0.79428958 45.82394041, -0.79381211 45.82316197, -0.79363031 45.82288113, -0.79343333 45.82254328, -0.79323501 45.82212302, -0.79304632 45.82174123, -0.79282155 45.82131113, -0.79268953 45.82108911, -0.79322992 45.82086864, -0.79337622 45.82084096, -0.79347608 45.82082164, -0.79369972 45.82076473, -0.79388307 45.82071806, -0.79408564 45.82067757, -0.79428149 45.8206579, -0.79445802 45.8206476, -0.79513098 45.8206245, -0.79581361 45.82059579, -0.79603997 45.82058283, -0.79628541 45.82058299)))",
+    "area_m2": 97290.5,
+    "pac_islet": "6",
+    "viti": null,
+    "valid": "[\"2022-12-31 23:00:00+00\",)"
+   },
+   {
+    "id": "c6943519-b1f6-5faa-a0bd-25ceef11ee6f",
+    "land_parcel_id": "b9f5c806-df07-5751-bb02-492e07fd015f",
+    "shape": "SRID=4326;MULTIPOLYGON (((-0.7963777 45.82573111, -0.79570327 45.82586909, -0.79534427 45.8259289, -0.7951012 45.82541961, -0.79486318 45.82495408, -0.79461932 45.82452275, -0.7953089 45.82439734, -0.79646283 45.824178, -0.79673557 45.82412767, -0.7968295 45.82426078, -0.79706661 45.82463563, -0.79725066 45.82493114, -0.79735085 45.8251082, -0.79744189 45.82522434, -0.79758341 45.82538438, -0.79773246 45.82554909, -0.79788594 45.82570937, -0.79796235 45.82581513, -0.79800885 45.8258757, -0.79806158 45.82599675, -0.7980766 45.82610744, -0.7980703 45.82624793, -0.79803377 45.82635211, -0.79791774 45.82650083, -0.79777659 45.8266042, -0.79762895 45.8266804, -0.79743893 45.8267518, -0.79711083 45.82683715, -0.79684193 45.82687581, -0.79678616 45.82685002, -0.79675752 45.82672143, -0.79671038 45.82645364, -0.79666853 45.82621817, -0.79652942 45.82579233, -0.79651637 45.82575578, -0.79647899 45.82572616, -0.7963777 45.82573111)))",
+    "area_m2": 42519.3,
+    "pac_islet": "7",
+    "viti": null,
+    "valid": "[\"2022-12-31 23:00:00+00\",)"
+   },
+   {
+    "id": "eecf0356-f5eb-59b1-8113-761cdb17bfc1",
+    "land_parcel_id": "b67ca540-46aa-5898-b8c4-f4cfd2325a59",
+    "shape": "SRID=4326;MULTIPOLYGON (((-0.79265386 45.81927368, -0.79304083 45.81985452, -0.79327231 45.82020325, -0.79354203 45.82062648, -0.79359154 45.8206975, -0.79353406 45.8207181, -0.79345319 45.8207371, -0.79337279 45.82074315, -0.79328654 45.82074366, -0.79313908 45.8207498, -0.79297276 45.82071246, -0.79291732 45.82070001, -0.79280382 45.82063704, -0.79273863 45.82058198, -0.79267278 45.82051741, -0.79247585 45.82020057, -0.79226815 45.81989174, -0.79202676 45.81955637, -0.79181293 45.81922484, -0.79178875 45.81915484, -0.79179153 45.81911724, -0.79181846 45.81907977, -0.79189819 45.81902291, -0.79213034 45.81891906, -0.79234066 45.81884182, -0.79265386 45.81927368)))",
+    "area_m2": 12081.7,
+    "pac_islet": "5",
+    "viti": null,
+    "valid": "[\"2022-12-31 23:00:00+00\",)"
+   }
+  ],
+  "productions": [
+   {
+    "id": "09de067d-7178-53a1-a684-3e26ec54528a",
+    "campaign_id": "cc06c314-880d-5dcb-aa96-a19ae889091a",
+    "land_parcel_id": "b9f5c806-df07-5751-bb02-492e07fd015f",
+    "nature": "field_crop",
+    "species": "triticum_aestivum",
+    "cultivation": "triticum_aestivum",
+    "activity_id": "1532360f-8b59-5410-95d9-f59f2b49ee2c",
+    "declared": true,
+    "cultivation_mode": "open_field",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "1b7ab5cd-a607-5c14-ad4e-0cb40ae4cd02",
+    "campaign_id": "1d798850-5b14-5520-b069-f8485ccf63e5",
+    "land_parcel_id": "1ebb540f-cbd0-5151-9cd4-0378709e52f3",
+    "nature": "field_crop",
+    "species": "zea_mays",
+    "cultivation": "zea_mays",
+    "activity_id": "1341d4f8-1c87-5603-a453-e303fadbe863",
+    "declared": true,
+    "cultivation_mode": "open_field",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "2cbe9296-24dc-54bb-b66e-ae0cf435510d",
+    "campaign_id": "0296e5bd-6cd8-5eca-90b9-9b245d7e2c7c",
+    "land_parcel_id": "78338f87-de2c-5697-9169-5210abcffe9e",
+    "nature": "grassland",
+    "species": "medicago_sativa",
+    "cultivation": "medicago_sativa",
+    "activity_id": "9a6d7cb8-45d5-5bb3-9b5f-b91971ea5c15",
+    "declared": true,
+    "cultivation_mode": "open_field",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "2debcfa6-91dd-545a-98ac-92d8e1721055",
+    "campaign_id": "0296e5bd-6cd8-5eca-90b9-9b245d7e2c7c",
+    "land_parcel_id": "fe499320-5a06-5f4e-b741-f255029e40b9",
+    "nature": "field_crop",
+    "species": "triticum_aestivum",
+    "cultivation": "triticum_aestivum",
+    "activity_id": "1532360f-8b59-5410-95d9-f59f2b49ee2c",
+    "declared": true,
+    "cultivation_mode": "open_field",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "438eb358-3e20-5f7c-a184-2ad5c3481b57",
+    "campaign_id": "cc06c314-880d-5dcb-aa96-a19ae889091a",
+    "land_parcel_id": "fe499320-5a06-5f4e-b741-f255029e40b9",
+    "nature": "field_crop",
+    "species": "zea_mays",
+    "cultivation": "zea_mays",
+    "activity_id": "1341d4f8-1c87-5603-a453-e303fadbe863",
+    "declared": true,
+    "cultivation_mode": "open_field",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "453fb166-e38c-56b6-afb9-10b30cdb7064",
+    "campaign_id": "1d798850-5b14-5520-b069-f8485ccf63e5",
+    "land_parcel_id": "b9f5c806-df07-5751-bb02-492e07fd015f",
+    "nature": "field_crop",
+    "species": "glycine_max",
+    "cultivation": "glycine_max",
+    "activity_id": "7a7b6c94-6929-5c30-a9c5-7b35823813b0",
+    "declared": true,
+    "cultivation_mode": "open_field",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "4c5cec12-1dd5-5657-be8b-ce31b604ed9f",
+    "campaign_id": "0296e5bd-6cd8-5eca-90b9-9b245d7e2c7c",
+    "land_parcel_id": "769a2a50-a673-5942-8ec8-d3542454348c",
+    "nature": "field_crop",
+    "species": "zea_mays",
+    "cultivation": "zea_mays",
+    "activity_id": "1341d4f8-1c87-5603-a453-e303fadbe863",
+    "declared": true,
+    "cultivation_mode": "open_field",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "50c8386b-7a25-57f8-bba5-db12433d7428",
+    "campaign_id": "cc06c314-880d-5dcb-aa96-a19ae889091a",
+    "land_parcel_id": "3c1337de-d8cc-5a52-9526-b99c68a726ac",
+    "nature": "field_crop",
+    "species": "zea_mays",
+    "cultivation": "zea_mays",
+    "activity_id": "1341d4f8-1c87-5603-a453-e303fadbe863",
+    "declared": true,
+    "cultivation_mode": "open_field",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "5525dd9e-edfc-512a-beca-af49fc791904",
+    "campaign_id": "1d798850-5b14-5520-b069-f8485ccf63e5",
+    "land_parcel_id": "b67ca540-46aa-5898-b8c4-f4cfd2325a59",
+    "nature": "field_crop",
+    "species": "triticum_aestivum",
+    "cultivation": "triticum_aestivum",
+    "activity_id": "1532360f-8b59-5410-95d9-f59f2b49ee2c",
+    "declared": true,
+    "cultivation_mode": "open_field",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "58e849ac-f4c0-5803-ad9f-8cd90912b881",
+    "campaign_id": "cc06c314-880d-5dcb-aa96-a19ae889091a",
+    "land_parcel_id": "b67ca540-46aa-5898-b8c4-f4cfd2325a59",
+    "nature": "field_crop",
+    "species": "glycine_max",
+    "cultivation": "glycine_max",
+    "activity_id": "7a7b6c94-6929-5c30-a9c5-7b35823813b0",
+    "declared": true,
+    "cultivation_mode": "open_field",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "5f546cbb-5239-5b2e-821b-5e72f79a27b2",
+    "campaign_id": "1d798850-5b14-5520-b069-f8485ccf63e5",
+    "land_parcel_id": "2cc5575d-779f-5cea-b22f-03ad7cf89149",
+    "nature": "grassland",
+    "species": "medicago_sativa",
+    "cultivation": "medicago_sativa",
+    "activity_id": "9a6d7cb8-45d5-5bb3-9b5f-b91971ea5c15",
+    "declared": true,
+    "cultivation_mode": "open_field",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "5fa20bb4-0f64-5155-8311-736e77dd3f71",
+    "campaign_id": "1d798850-5b14-5520-b069-f8485ccf63e5",
+    "land_parcel_id": "33a5966b-1dd7-5cd5-99b4-9d3db5af85a9",
+    "nature": "field_crop",
+    "species": "zea_mays",
+    "cultivation": "zea_mays",
+    "activity_id": "1341d4f8-1c87-5603-a453-e303fadbe863",
+    "declared": true,
+    "cultivation_mode": "open_field",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "632df278-e3de-5d1b-8b6d-7180cc6227ad",
+    "campaign_id": "1d798850-5b14-5520-b069-f8485ccf63e5",
+    "land_parcel_id": "f6bbe763-1336-5dbb-8532-1e1382074d5c",
+    "nature": "field_crop",
+    "species": "helianthus_annuus",
+    "cultivation": "helianthus_annuus",
+    "activity_id": "7523bf52-5092-5eef-95e0-ded9dc02730f",
+    "declared": true,
+    "cultivation_mode": "open_field",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "651579cf-21c7-5804-b2d2-6a9e51c25e2b",
+    "campaign_id": "0296e5bd-6cd8-5eca-90b9-9b245d7e2c7c",
+    "land_parcel_id": "1ebb540f-cbd0-5151-9cd4-0378709e52f3",
+    "nature": "field_crop",
+    "species": "helianthus_annuus",
+    "cultivation": "helianthus_annuus",
+    "activity_id": "7523bf52-5092-5eef-95e0-ded9dc02730f",
+    "declared": true,
+    "cultivation_mode": "open_field",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "7723abb2-4975-5347-b5a3-75925ea6398e",
+    "campaign_id": "0296e5bd-6cd8-5eca-90b9-9b245d7e2c7c",
+    "land_parcel_id": "b9f5c806-df07-5751-bb02-492e07fd015f",
+    "nature": "field_crop",
+    "species": "zea_mays",
+    "cultivation": "zea_mays",
+    "activity_id": "1341d4f8-1c87-5603-a453-e303fadbe863",
+    "declared": true,
+    "cultivation_mode": "open_field",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "7b8c448b-1a4c-5d11-9aaa-f57e3bbf9935",
+    "campaign_id": "cc06c314-880d-5dcb-aa96-a19ae889091a",
+    "land_parcel_id": "0ef5190d-08cc-5ae1-9b75-e3e1c0f6b8eb",
+    "nature": "grassland",
+    "species": "lolium_perenne",
+    "cultivation": "lolium_perenne",
+    "activity_id": "259b5f94-39f5-594d-81c3-50116f89c037",
+    "declared": true,
+    "cultivation_mode": "open_field",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "7be488b1-bb32-5196-8c3e-b256c40a7ec2",
+    "campaign_id": "1d798850-5b14-5520-b069-f8485ccf63e5",
+    "land_parcel_id": "78338f87-de2c-5697-9169-5210abcffe9e",
+    "nature": "field_crop",
+    "species": "zea_mays",
+    "cultivation": "zea_mays",
+    "activity_id": "1341d4f8-1c87-5603-a453-e303fadbe863",
+    "declared": true,
+    "cultivation_mode": "open_field",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "89d71b5d-3713-56ec-a97a-eb8762fc4dca",
+    "campaign_id": "cc06c314-880d-5dcb-aa96-a19ae889091a",
+    "land_parcel_id": "f6bbe763-1336-5dbb-8532-1e1382074d5c",
+    "nature": "field_crop",
+    "species": "triticum_aestivum",
+    "cultivation": "triticum_aestivum",
+    "activity_id": "1532360f-8b59-5410-95d9-f59f2b49ee2c",
+    "declared": true,
+    "cultivation_mode": "open_field",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "9152c799-0cd4-5f90-8109-50430a89f027",
+    "campaign_id": "0296e5bd-6cd8-5eca-90b9-9b245d7e2c7c",
+    "land_parcel_id": "0ef5190d-08cc-5ae1-9b75-e3e1c0f6b8eb",
+    "nature": "field_crop",
+    "species": "zea_mays",
+    "cultivation": "zea_mays",
+    "activity_id": "1341d4f8-1c87-5603-a453-e303fadbe863",
+    "declared": true,
+    "cultivation_mode": "open_field",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "94e1cd93-740f-537d-8000-a2c5235decda",
+    "campaign_id": "0296e5bd-6cd8-5eca-90b9-9b245d7e2c7c",
+    "land_parcel_id": "3c1337de-d8cc-5a52-9526-b99c68a726ac",
+    "nature": "field_crop",
+    "species": "helianthus_annuus",
+    "cultivation": "helianthus_annuus",
+    "activity_id": "7523bf52-5092-5eef-95e0-ded9dc02730f",
+    "declared": true,
+    "cultivation_mode": "open_field",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "a1118040-48eb-54c9-bff7-63c9f535bd39",
+    "campaign_id": "cc06c314-880d-5dcb-aa96-a19ae889091a",
+    "land_parcel_id": "1ebb540f-cbd0-5151-9cd4-0378709e52f3",
+    "nature": "field_crop",
+    "species": "triticum_aestivum",
+    "cultivation": "triticum_aestivum",
+    "activity_id": "1532360f-8b59-5410-95d9-f59f2b49ee2c",
+    "declared": true,
+    "cultivation_mode": "open_field",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "ae631338-2f50-5273-8808-cf7ecf6d9a0f",
+    "campaign_id": "cc06c314-880d-5dcb-aa96-a19ae889091a",
+    "land_parcel_id": "78338f87-de2c-5697-9169-5210abcffe9e",
+    "nature": "field_crop",
+    "species": "triticum_aestivum",
+    "cultivation": "triticum_aestivum",
+    "activity_id": "1532360f-8b59-5410-95d9-f59f2b49ee2c",
+    "declared": true,
+    "cultivation_mode": "open_field",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "b162a258-e0f5-55d0-8e8c-855850430d8f",
+    "campaign_id": "1d798850-5b14-5520-b069-f8485ccf63e5",
+    "land_parcel_id": "0ef5190d-08cc-5ae1-9b75-e3e1c0f6b8eb",
+    "nature": "grassland",
+    "species": "lolium_perenne",
+    "cultivation": "lolium_perenne",
+    "activity_id": "259b5f94-39f5-594d-81c3-50116f89c037",
+    "declared": true,
+    "cultivation_mode": "open_field",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "ba685230-2998-58cd-85b3-b7913748822e",
+    "campaign_id": "0296e5bd-6cd8-5eca-90b9-9b245d7e2c7c",
+    "land_parcel_id": "33a5966b-1dd7-5cd5-99b4-9d3db5af85a9",
+    "nature": "field_crop",
+    "species": "x_triticosecale",
+    "cultivation": "x_triticosecale",
+    "activity_id": "4a55eceb-786d-548a-8ab4-6a035b821f60",
+    "declared": true,
+    "cultivation_mode": "open_field",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "d2148566-27a4-5ba6-89b7-263811437e15",
+    "campaign_id": "0296e5bd-6cd8-5eca-90b9-9b245d7e2c7c",
+    "land_parcel_id": "2cc5575d-779f-5cea-b22f-03ad7cf89149",
+    "nature": "field_crop",
+    "species": "zea_mays",
+    "cultivation": "zea_mays",
+    "activity_id": "1341d4f8-1c87-5603-a453-e303fadbe863",
+    "declared": true,
+    "cultivation_mode": "open_field",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "d52c406c-4995-5aa7-95bf-9dee9564203e",
+    "campaign_id": "0296e5bd-6cd8-5eca-90b9-9b245d7e2c7c",
+    "land_parcel_id": "b67ca540-46aa-5898-b8c4-f4cfd2325a59",
+    "nature": "field_crop",
+    "species": "zea_mays",
+    "cultivation": "zea_mays",
+    "activity_id": "1341d4f8-1c87-5603-a453-e303fadbe863",
+    "declared": true,
+    "cultivation_mode": "open_field",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "d584feca-3504-51d7-9891-061b360442e3",
+    "campaign_id": "1d798850-5b14-5520-b069-f8485ccf63e5",
+    "land_parcel_id": "769a2a50-a673-5942-8ec8-d3542454348c",
+    "nature": "field_crop",
+    "species": "glycine_max",
+    "cultivation": "glycine_max",
+    "activity_id": "7a7b6c94-6929-5c30-a9c5-7b35823813b0",
+    "declared": true,
+    "cultivation_mode": "open_field",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "eb347ed2-af43-5e8c-bf6b-7bdcf32ccf68",
+    "campaign_id": "cc06c314-880d-5dcb-aa96-a19ae889091a",
+    "land_parcel_id": "769a2a50-a673-5942-8ec8-d3542454348c",
+    "nature": "field_crop",
+    "species": "triticum_aestivum",
+    "cultivation": "triticum_aestivum",
+    "activity_id": "1532360f-8b59-5410-95d9-f59f2b49ee2c",
+    "declared": true,
+    "cultivation_mode": "open_field",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "ee761648-a038-5039-bec2-f1264e41dd52",
+    "campaign_id": "cc06c314-880d-5dcb-aa96-a19ae889091a",
+    "land_parcel_id": "2cc5575d-779f-5cea-b22f-03ad7cf89149",
+    "nature": "field_crop",
+    "species": "triticum_aestivum",
+    "cultivation": "triticum_aestivum",
+    "activity_id": "1532360f-8b59-5410-95d9-f59f2b49ee2c",
+    "declared": true,
+    "cultivation_mode": "open_field",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "f0c577e2-1740-52e6-9699-f14dea64bfd8",
+    "campaign_id": "1d798850-5b14-5520-b069-f8485ccf63e5",
+    "land_parcel_id": "3c1337de-d8cc-5a52-9526-b99c68a726ac",
+    "nature": "field_crop",
+    "species": "triticum_aestivum",
+    "cultivation": "triticum_aestivum",
+    "activity_id": "1532360f-8b59-5410-95d9-f59f2b49ee2c",
+    "declared": true,
+    "cultivation_mode": "open_field",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "f7799b09-567b-592b-9239-840bef279904",
+    "campaign_id": "1d798850-5b14-5520-b069-f8485ccf63e5",
+    "land_parcel_id": "fe499320-5a06-5f4e-b741-f255029e40b9",
+    "nature": "field_crop",
+    "species": "triticum_aestivum",
+    "cultivation": "triticum_aestivum",
+    "activity_id": "1532360f-8b59-5410-95d9-f59f2b49ee2c",
+    "declared": true,
+    "cultivation_mode": "open_field",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "f7c8fc1d-2106-5544-9562-f0ec0e0794c4",
+    "campaign_id": "cc06c314-880d-5dcb-aa96-a19ae889091a",
+    "land_parcel_id": "33a5966b-1dd7-5cd5-99b4-9d3db5af85a9",
+    "nature": "field_crop",
+    "species": "triticum_aestivum",
+    "cultivation": "triticum_aestivum",
+    "activity_id": "1532360f-8b59-5410-95d9-f59f2b49ee2c",
+    "declared": true,
+    "cultivation_mode": "open_field",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "fb645a96-d93b-50e6-b536-ab4c43f00a3f",
+    "campaign_id": "0296e5bd-6cd8-5eca-90b9-9b245d7e2c7c",
+    "land_parcel_id": "f6bbe763-1336-5dbb-8532-1e1382074d5c",
+    "nature": "field_crop",
+    "species": "zea_mays",
+    "cultivation": "zea_mays",
+    "activity_id": "1341d4f8-1c87-5603-a453-e303fadbe863",
+    "declared": true,
+    "cultivation_mode": "open_field",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   }
+  ],
+  "places": [
+   {
+    "id": "08aa18e3-3bfa-51be-b6a4-fc488bd33534",
+    "name": "Silo 1 stabulation",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "0d6c50a5-3c73-5d66-a56f-e5c6d03a13bd",
+    "name": "Aire couchage veau 2",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "199394d2-0d72-5efa-8abb-2bb7efc9eb5b",
+    "name": "Aire de stockage produits finis",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "1d60ecab-0e57-5fd8-8c93-5a31b434f7b3",
+    "name": "Aire stockage fourrage génisse 1",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "1fb4b9e6-3240-57d4-9952-e0bd7116e693",
+    "name": "Aire préparation aliment",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "2aa7353f-4996-5621-acc7-9ecc0de9942c",
+    "name": "Bâtiment intrabois",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "3646c7a0-cdb7-5f1b-8cb5-957aa069df31",
+    "name": "Silo 2 stabulation",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "38baae52-cd2c-53a9-b8bf-c5f73b93fca9",
+    "name": "Case 1",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "3cff593e-36bd-5bac-aad9-99344652824d",
+    "name": "Aire couchage veau 1",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "44124b26-afec-567d-9401-bab8edf425f3",
+    "name": "Silo génisse 1",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "45bac032-fd90-5835-bf2b-86570bd0b0ca",
+    "name": "Case 4",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "489fbf2c-1d85-5dd9-bebd-fbe63082a3df",
+    "name": "Aire couchage génisse 2",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "48acb15c-aa62-5656-9b19-2646c3e7c85e",
+    "name": "Silo en bas 2",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "4c2e4dec-057c-5df1-a5ac-0344fd369036",
+    "name": "Silo génisse 2",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "5127f3be-a9aa-563d-930f-55197a06dcc9",
+    "name": "Aire couchage génisse 6",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "54a8e410-f1c8-5854-81d4-f81cda26e805",
+    "name": "Fumière stabulation",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "5ac7ed72-0c0a-5a22-8a9a-e5f99ff44083",
+    "name": "Bâtiment génisse",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "6486fae5-0bc0-5f85-93b7-b70943be5a36",
+    "name": "Silo intrabois",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "697f779f-84e0-5377-bbcb-367ae9b4dd99",
+    "name": "Fumière génisse",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "6980175a-4ee2-5d53-a9e4-cb4ffa571aa1",
+    "name": "Case 3",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "71a8f46f-eda1-5493-94fc-b3a03bc63a8e",
+    "name": "Silo en bas 1",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "72b5566c-35c9-5764-b3fe-768f0e6993ab",
+    "name": "Aire couchage génisse 3",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "769463f0-5a23-53f5-af0c-36ea20698e09",
+    "name": "Aire de parcours",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "87f467a9-83ed-505f-b30a-ad0b7200e66a",
+    "name": "Poulailler 2",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "8c17ac25-09af-5c9f-a896-7af863b6bf35",
+    "name": "Aire couchage génisse 1",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "8d9c4a3f-f214-5f2a-82cc-852a91be4309",
+    "name": "Zone Outils",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "907d0112-150c-5559-8569-e648d4c366f9",
+    "name": "Case 6",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "92506314-c986-58da-97b6-7408c6aef3d8",
+    "name": "Zone Stockage Produits Phytosanitaires (Bureau)",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "9a32aaba-a341-5b7e-9baa-33af138694d4",
+    "name": "Salle de traite",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "a547e27b-be70-589f-8e61-ffa0fa8204f1",
+    "name": "Case 2",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "a6342c6d-d839-5870-85b7-345e92921cdc",
+    "name": "Zone Bureau",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "ab6d130f-c4b9-5ced-90b7-b47a2873e9bd",
+    "name": "Case 5",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "add42ed9-1542-511d-8034-260d5fc5a39e",
+    "name": "Bâtiment historique",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "b75ab7f6-b01e-5e71-a7e8-e231073139c9",
+    "name": "Aire stockage fourrage génisse 2",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "b867d187-b5b4-58ce-b3c7-3aae6aa2ad06",
+    "name": "Bâtiment vache laitière",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "ba315b46-78a8-5496-8ac3-eb7b993da6a8",
+    "name": "Aire stockage fourrage et matériel nurserie",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "bdf7a8a0-5127-5b8d-985c-ff4cd6732156",
+    "name": "Poulailler 1",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "bf6ffa4c-637c-5eaa-baf8-b28d7762b84f",
+    "name": "Laiterie",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "c18f2b13-fb9c-5538-a32b-6cc8481973bd",
+    "name": "Aire stockage fourrage et matériel",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "cb337969-bc50-5ac4-97fb-0c13a16d92a5",
+    "name": "Case 8",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "ce7ed482-a958-53d6-8c44-81d30408341e",
+    "name": "Nurserie",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "d2253a67-6ea4-5a58-8270-b9f2c4c3c4b2",
+    "name": "Case 7",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "d43c66a8-d113-5d95-99df-0cb84f13530d",
+    "name": "Aire couchage vache",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "d67dc130-73f0-54d1-9d12-78e74e08d4a9",
+    "name": "Pailler Intrabois",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "dd9559b7-811f-5ef4-a905-2f9a3968d2da",
+    "name": "Aire couchage génisse 4",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "df87cf30-9cdb-536e-a743-d35e97768a6a",
+    "name": "Silo neuf stabulation",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "e5253ecb-0ee1-5515-9e3d-d57558b5ed0e",
+    "name": "Aire stockage intrabois",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "e59933d5-ebc9-5378-8fba-aab92d8e7155",
+    "name": "Aire couchage génisse 5",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "f75c4dfe-1f55-582e-87ee-6f85a1578e55",
+    "name": "Maison",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "fb3f5d2e-dc6c-5206-beaa-13274cfca2fa",
+    "name": "Terrasse - Aire d'attente",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "fc956b63-43a5-56a3-8858-bed165578f46",
+    "name": "Taupinière",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   }
+  ],
+  "place_versions": [
+   {
+    "id": "0a05d1f4-bde7-5539-a7f8-c9b1822379bd",
+    "place_id": "cb337969-bc50-5ac4-97fb-0c13a16d92a5",
+    "kind": "room",
+    "footprint": "SRID=4326;POLYGON ((-0.78484 45.82823342, -0.78486111 45.82819616, -0.78496101 45.82822068, -0.7849399 45.82825989, -0.78484563 45.82823538, -0.78484 45.82823342))",
+    "height_m": null,
+    "source": "ekylibre",
+    "valid": "[\"2014-12-31 23:00:00+00\",)"
+   },
+   {
+    "id": "0b7e6614-054a-5a09-aa15-d5bbbf6de096",
+    "place_id": "8c17ac25-09af-5c9f-a896-7af863b6bf35",
+    "kind": "room",
+    "footprint": "SRID=4326;POLYGON ((-0.78422545 45.82825648, -0.78418933 45.82832391, -0.78413256 45.82831132, -0.7841674 45.8282412, -0.78422545 45.82825648))",
+    "height_m": null,
+    "source": "ekylibre",
+    "valid": "[\"2014-12-31 23:00:00+00\",)"
+   },
+   {
+    "id": "0d20b9cf-e148-5e1a-9c9d-e42b17ea8550",
+    "place_id": "8d9c4a3f-f214-5f2a-82cc-852a91be4309",
+    "kind": "room",
+    "footprint": "SRID=4326;POLYGON ((-0.78380304 45.82794707, -0.78372336 45.82792289, -0.78374585 45.82788707, -0.78382617 45.82791304, -0.78380304 45.82794707))",
+    "height_m": null,
+    "source": "ekylibre",
+    "valid": "[\"2014-12-31 23:00:00+00\",)"
+   },
+   {
+    "id": "0f8e7c03-3aaa-5099-a9b4-422c6063631d",
+    "place_id": "92506314-c986-58da-97b6-7408c6aef3d8",
+    "kind": "storage",
+    "footprint": "SRID=4326;POLYGON ((-0.7837789 45.82791215, -0.78378734 45.8278999, -0.78382463 45.82791362, -0.78381759 45.82792392, -0.7837789 45.82791215))",
+    "height_m": null,
+    "source": "ekylibre",
+    "valid": "[\"2014-12-31 23:00:00+00\",)"
+   },
+   {
+    "id": "11822fd1-4d59-5df9-bcb1-77e1d67ec19a",
+    "place_id": "72b5566c-35c9-5764-b3fe-768f0e6993ab",
+    "kind": "room",
+    "footprint": "SRID=4326;POLYGON ((-0.78433512 45.82828345, -0.78440092 45.82829963, -0.78436221 45.82836796, -0.78429899 45.82835268, -0.78433512 45.82828345))",
+    "height_m": null,
+    "source": "ekylibre",
+    "valid": "[\"2014-12-31 23:00:00+00\",)"
+   },
+   {
+    "id": "1c115cd5-7a18-56e3-978f-f630c16a7ab2",
+    "place_id": "d2253a67-6ea4-5a58-8270-b9f2c4c3c4b2",
+    "kind": "room",
+    "footprint": "SRID=4326;POLYGON ((-0.78488362 45.82815008, -0.78498352 45.82817557, -0.78496101 45.82821675, -0.78486251 45.82819322, -0.78488362 45.82815008))",
+    "height_m": null,
+    "source": "ekylibre",
+    "valid": "[\"2014-12-31 23:00:00+00\",)"
+   },
+   {
+    "id": "1d9de9e9-34cd-5d9d-8b49-0494bb97593c",
+    "place_id": "add42ed9-1542-511d-8034-260d5fc5a39e",
+    "kind": "building",
+    "footprint": "SRID=4326;POLYGON ((-0.784216 45.827973, -0.784125 45.827953, -0.78413 45.827944, -0.783967 45.827902, -0.783948 45.827936, -0.783887 45.827924, -0.783945 45.82782, -0.784004 45.827834, -0.784259 45.827897, -0.784216 45.827973))",
+    "height_m": null,
+    "source": "ekylibre",
+    "valid": "[\"2014-12-31 23:00:00+00\",)"
+   },
+   {
+    "id": "1efb2723-5b7c-5d53-bea2-f2116f2a3e72",
+    "place_id": "48acb15c-aa62-5656-9b19-2646c3e7c85e",
+    "kind": "storage",
+    "footprint": "SRID=4326;POLYGON ((-0.784837 45.82871363, -0.78484087 45.82874779, -0.78464089 45.82875947, -0.78463444 45.82872441, -0.784837 45.82871363))",
+    "height_m": null,
+    "source": "ekylibre",
+    "valid": "[\"2014-12-31 23:00:00+00\",)"
+   },
+   {
+    "id": "24cb1633-8ccb-5bcf-a4bb-0b66289a14c5",
+    "place_id": "489fbf2c-1d85-5dd9-bebd-fbe63082a3df",
+    "kind": "room",
+    "footprint": "SRID=4326;POLYGON ((-0.78422932 45.82825648, -0.78427835 45.82826907, -0.78423965 45.82833829, -0.7841932 45.82832481, -0.78422932 45.82825648))",
+    "height_m": null,
+    "source": "ekylibre",
+    "valid": "[\"2014-12-31 23:00:00+00\",)"
+   },
+   {
+    "id": "2764fa92-cec0-5200-b267-c5882206a37e",
+    "place_id": "a6342c6d-d839-5870-85b7-345e92921cdc",
+    "kind": "room",
+    "footprint": "SRID=4326;POLYGON ((-0.78364176 45.82789603, -0.78366875 45.8278611, -0.78374328 45.82788573, -0.78372015 45.827922, -0.78364176 45.82789603))",
+    "height_m": null,
+    "source": "ekylibre",
+    "valid": "[\"2014-12-31 23:00:00+00\",)"
+   },
+   {
+    "id": "285ad0ba-4317-5323-a89a-0af75f3ae724",
+    "place_id": "769463f0-5a23-53f5-af0c-36ea20698e09",
+    "kind": "room",
+    "footprint": "SRID=4326;POLYGON ((-0.78426665 45.82789558, -0.78400705 45.8278311, -0.78404304 45.82775409, -0.78409958 45.82772543, -0.78431034 45.82755529, -0.78441572 45.82758395, -0.78426665 45.82789558))",
+    "height_m": null,
+    "source": "ekylibre",
+    "valid": "[\"2014-12-31 23:00:00+00\",)"
+   },
+   {
+    "id": "28a6d22c-7983-51e5-84c4-7217eac49105",
+    "place_id": "1d60ecab-0e57-5fd8-8c93-5a31b434f7b3",
+    "kind": "storage",
+    "footprint": "SRID=4326;POLYGON ((-0.78424352 45.82833829, -0.7842848 45.82826727, -0.78433254 45.82828435, -0.78429512 45.82835178, -0.78424352 45.82833829))",
+    "height_m": null,
+    "source": "ekylibre",
+    "valid": "[\"2014-12-31 23:00:00+00\",)"
+   },
+   {
+    "id": "2be61382-ffbf-5e9c-b6f1-0cd024614d95",
+    "place_id": "e59933d5-ebc9-5378-8fba-aab92d8e7155",
+    "kind": "room",
+    "footprint": "SRID=4326;POLYGON ((-0.78445769 45.82821962, -0.78454542 45.8282439, -0.78452348 45.82828345, -0.78443446 45.82825828, -0.78445769 45.82821962))",
+    "height_m": null,
+    "source": "ekylibre",
+    "valid": "[\"2014-12-31 23:00:00+00\",)"
+   },
+   {
+    "id": "3060cd0c-ed9e-558a-bc6b-9542911d2f5b",
+    "place_id": "dd9559b7-811f-5ef4-a905-2f9a3968d2da",
+    "kind": "room",
+    "footprint": "SRID=4326;POLYGON ((-0.78443059 45.82826277, -0.78452219 45.82828795, -0.78450026 45.82832121, -0.78440866 45.82829784, -0.78443059 45.82826277))",
+    "height_m": null,
+    "source": "ekylibre",
+    "valid": "[\"2014-12-31 23:00:00+00\",)"
+   },
+   {
+    "id": "399312c9-4d18-50b0-8866-0d086847da73",
+    "place_id": "c18f2b13-fb9c-5538-a32b-6cc8481973bd",
+    "kind": "storage",
+    "footprint": "SRID=4326;POLYGON ((-0.78425573 45.82792155, -0.78442022 45.82796498, -0.78439902 45.8280111, -0.78422231 45.82797259, -0.78425573 45.82792155))",
+    "height_m": null,
+    "source": "ekylibre",
+    "valid": "[\"2014-12-31 23:00:00+00\",)"
+   },
+   {
+    "id": "3bbfa3d5-e956-57f7-903e-e2b61f5b0617",
+    "place_id": "9a32aaba-a341-5b7e-9baa-33af138694d4",
+    "kind": "room",
+    "footprint": "SRID=4326;POLYGON ((-0.78391195 45.82788662, -0.78394665 45.82782125, -0.78401219 45.82784006, -0.78398392 45.82790453, -0.78395693 45.82789737, -0.78391195 45.82788662))",
+    "height_m": null,
+    "source": "ekylibre",
+    "valid": "[\"2014-12-31 23:00:00+00\",)"
+   },
+   {
+    "id": "55e61040-293b-5fbb-bb28-25f5489c9e40",
+    "place_id": "199394d2-0d72-5efa-8abb-2bb7efc9eb5b",
+    "kind": "storage",
+    "footprint": "SRID=4326;POLYGON ((-0.78401798 45.82783961, -0.78416448 45.82787633, -0.78413107 45.82794214, -0.78398778 45.82790498, -0.78401798 45.82783961))",
+    "height_m": null,
+    "source": "ekylibre",
+    "valid": "[\"2014-12-31 23:00:00+00\",)"
+   },
+   {
+    "id": "55fb2cff-85d2-5d1b-b713-a9eb2767100d",
+    "place_id": "697f779f-84e0-5377-bbcb-367ae9b4dd99",
+    "kind": "storage",
+    "footprint": "SRID=4326;POLYGON ((-0.78402806 45.82828525, -0.7840616 45.82822322, -0.78413385 45.828243, -0.78410289 45.82830413, -0.78402806 45.82828525))",
+    "height_m": null,
+    "source": "ekylibre",
+    "valid": "[\"2014-12-31 23:00:00+00\",)"
+   },
+   {
+    "id": "56bc1161-9f83-5557-a431-bd8bc9bdbf12",
+    "place_id": "fb3f5d2e-dc6c-5206-beaa-13274cfca2fa",
+    "kind": "room",
+    "footprint": "SRID=4326;POLYGON ((-0.78394665 45.82781857, -0.78397364 45.82773081, -0.78403661 45.82774603, -0.7840032 45.82783021, -0.78394665 45.82781857))",
+    "height_m": null,
+    "source": "ekylibre",
+    "valid": "[\"2014-12-31 23:00:00+00\",)"
+   },
+   {
+    "id": "5dd03c1a-25c2-591d-8f68-4a67a583ebac",
+    "place_id": "e5253ecb-0ee1-5515-9e3d-d57558b5ed0e",
+    "kind": "storage",
+    "footprint": "SRID=4326;POLYGON ((-0.78495053 45.82841291, -0.78476475 45.82835537, -0.78479571 45.82831042, -0.78483984 45.8282371, -0.78494795 45.82826547, -0.78502794 45.82828525, -0.78495053 45.82841291))",
+    "height_m": null,
+    "source": "ekylibre",
+    "valid": "[\"2014-12-31 23:00:00+00\",)"
+   },
+   {
+    "id": "60677bf2-bc51-58b2-837a-387343b937e7",
+    "place_id": "44124b26-afec-567d-9401-bab8edf425f3",
+    "kind": "storage",
+    "footprint": "SRID=4326;POLYGON ((-0.78414159 45.82809601, -0.7840887 45.82809151, -0.78411708 45.82802499, -0.78417127 45.82803308, -0.78440995 45.8281005, -0.78437253 45.82816343, -0.78414159 45.82809601))",
+    "height_m": null,
+    "source": "ekylibre",
+    "valid": "[\"2014-12-31 23:00:00+00\",)"
+   },
+   {
+    "id": "69513137-916f-51ad-86d2-243238dc0ffb",
+    "place_id": "4c2e4dec-057c-5df1-a5ac-0344fd369036",
+    "kind": "storage",
+    "footprint": "SRID=4326;POLYGON ((-0.78415449 45.82811039, -0.78436479 45.82816793, -0.78432738 45.82822726, -0.78407192 45.82814635, -0.78409515 45.8281005, -0.78415449 45.82811039))",
+    "height_m": null,
+    "source": "ekylibre",
+    "valid": "[\"2014-12-31 23:00:00+00\",)"
+   },
+   {
+    "id": "74257c91-89c4-555d-9ae2-e10ce4ba35f9",
+    "place_id": "907d0112-150c-5559-8569-e648d4c366f9",
+    "kind": "room",
+    "footprint": "SRID=4326;POLYGON ((-0.78490754 45.8281089, -0.78500463 45.82813538, -0.78498633 45.82817165, -0.78488925 45.82814714, -0.78490754 45.8281089))",
+    "height_m": null,
+    "source": "ekylibre",
+    "valid": "[\"2014-12-31 23:00:00+00\",)"
+   },
+   {
+    "id": "81d31320-3c1e-56f5-9adf-75b160373322",
+    "place_id": "5ac7ed72-0c0a-5a22-8a9a-e5f99ff44083",
+    "kind": "building",
+    "footprint": "SRID=4326;POLYGON ((-0.784287 45.828269, -0.784404 45.828298, -0.784484 45.828169, -0.784576 45.828195, -0.784584 45.828181, -0.784601 45.828151, -0.78468 45.828173, -0.784728 45.828186, -0.78472 45.828201, -0.784689 45.828256, -0.784638 45.828345, -0.784511 45.828311, -0.784462 45.828398, -0.784257 45.828345, -0.784185 45.828326, -0.784129 45.828312, -0.784161 45.828237, -0.784216 45.828251, -0.784287 45.828269))",
+    "height_m": null,
+    "source": "ekylibre",
+    "valid": "[\"2014-12-31 23:00:00+00\",)"
+   },
+   {
+    "id": "86445d39-412a-5179-805a-c4d8c9b23797",
+    "place_id": "d67dc130-73f0-54d1-9d12-78e74e08d4a9",
+    "kind": "room",
+    "footprint": "SRID=4326;POLYGON ((-0.78493005 45.82845598, -0.78473447 45.82840598, -0.78475417 45.82836382, -0.78494975 45.82841971, -0.78493005 45.82845598))",
+    "height_m": null,
+    "source": "ekylibre",
+    "valid": "[\"2014-12-31 23:00:00+00\",)"
+   },
+   {
+    "id": "91afb7f5-2c6e-519b-a2dc-d9d54d123798",
+    "place_id": "5127f3be-a9aa-563d-930f-55197a06dcc9",
+    "kind": "room",
+    "footprint": "SRID=4326;POLYGON ((-0.78448607 45.82817467, -0.7845738 45.82819895, -0.784548 45.8282394, -0.78445898 45.82821603, -0.78448607 45.82817467))",
+    "height_m": null,
+    "source": "ekylibre",
+    "valid": "[\"2014-12-31 23:00:00+00\",)"
+   },
+   {
+    "id": "96c7145f-d15c-51bf-9d81-e9e4bf5da0c6",
+    "place_id": "fc956b63-43a5-56a3-8858-bed165578f46",
+    "kind": "room",
+    "footprint": "SRID=4326;POLYGON ((-0.78455832 45.82804476, -0.78468218 45.8278326, -0.78482151 45.82787575, -0.78470798 45.82808432, -0.78455832 45.82804476))",
+    "height_m": null,
+    "source": "ekylibre",
+    "valid": "[\"2014-12-31 23:00:00+00\",)"
+   },
+   {
+    "id": "9a149dc2-b5a4-5925-8d89-cd0dd7f926a6",
+    "place_id": "bf6ffa4c-637c-5eaa-baf8-b28d7762b84f",
+    "kind": "room",
+    "footprint": "SRID=4326;POLYGON ((-0.78394794 45.82793319, -0.78389139 45.82792334, -0.78390938 45.82789021, -0.78396336 45.82790274, -0.78394794 45.82793319))",
+    "height_m": null,
+    "source": "ekylibre",
+    "valid": "[\"2014-12-31 23:00:00+00\",)"
+   },
+   {
+    "id": "9ce508ae-f121-5331-975c-ca7169db87ee",
+    "place_id": "3646c7a0-cdb7-5f1b-8cb5-957aa069df31",
+    "kind": "storage",
+    "footprint": "SRID=4326;POLYGON ((-0.78452864 45.82776068, -0.78435963 45.82771213, -0.78438415 45.82766448, -0.78455187 45.82771573, -0.78452864 45.82776068))",
+    "height_m": null,
+    "source": "ekylibre",
+    "valid": "[\"2014-12-31 23:00:00+00\",)"
+   },
+   {
+    "id": "a37f6413-5741-53c1-b8fb-6dc2f2260b94",
+    "place_id": "38baae52-cd2c-53a9-b8bf-c5f73b93fca9",
+    "kind": "room",
+    "footprint": "SRID=4326;POLYGON ((-0.78501588 45.82790203, -0.78511156 45.82792654, -0.78508905 45.82796576, -0.784999 45.82793929, -0.78501588 45.82790203))",
+    "height_m": null,
+    "source": "ekylibre",
+    "valid": "[\"2014-12-31 23:00:00+00\",)"
+   },
+   {
+    "id": "a3ac339e-2371-59e5-b760-9693b26c7353",
+    "place_id": "2aa7353f-4996-5621-acc7-9ecc0de9942c",
+    "kind": "building",
+    "footprint": "SRID=4326;POLYGON ((-0.785012 45.827896, -0.785115 45.82792, -0.785012 45.828129, -0.784946 45.828262, -0.785033 45.828281, -0.784985 45.828351, -0.784952 45.828414, -0.784825 45.828381, -0.784758 45.828358, -0.784778 45.828322, -0.784815 45.828268, -0.784925 45.828068, -0.785012 45.827896))",
+    "height_m": null,
+    "source": "ekylibre",
+    "valid": "[\"2014-12-31 23:00:00+00\",)"
+   },
+   {
+    "id": "b0c26dd9-55b7-5730-9cf4-e9219159e442",
+    "place_id": "45bac032-fd90-5835-bf2b-86570bd0b0ca",
+    "kind": "room",
+    "footprint": "SRID=4326;POLYGON ((-0.78495116 45.82802949, -0.78504684 45.82805498, -0.78502855 45.82808831, -0.78493427 45.82806478, -0.78495116 45.82802949))",
+    "height_m": null,
+    "source": "ekylibre",
+    "valid": "[\"2014-12-31 23:00:00+00\",)"
+   },
+   {
+    "id": "b147b22c-e6ff-5d0d-9c9c-1fa0b6bc0399",
+    "place_id": "6980175a-4ee2-5d53-a9e4-cb4ffa571aa1",
+    "kind": "room",
+    "footprint": "SRID=4326;POLYGON ((-0.78497367 45.82798537, -0.78506935 45.82800988, -0.78504824 45.82805204, -0.78495538 45.82802557, -0.78497367 45.82798537))",
+    "height_m": null,
+    "source": "ekylibre",
+    "valid": "[\"2014-12-31 23:00:00+00\",)"
+   },
+   {
+    "id": "b1a8153c-d37d-582d-9a77-08e2581718a5",
+    "place_id": "ce7ed482-a958-53d6-8c44-81d30408341e",
+    "kind": "room",
+    "footprint": "SRID=4326;POLYGON ((-0.78451961 45.82830862, -0.7845609 45.82823131, -0.7846796 45.82826188, -0.78463315 45.82834099, -0.78451961 45.82830862))",
+    "height_m": null,
+    "source": "ekylibre",
+    "valid": "[\"2014-12-31 23:00:00+00\",)"
+   },
+   {
+    "id": "b49c1abf-133f-5b1a-9455-31a3c73a119f",
+    "place_id": "0d6c50a5-3c73-5d66-a56f-e5c6d03a13bd",
+    "kind": "room",
+    "footprint": "SRID=4326;POLYGON ((-0.78382744 45.82749142, -0.7837468 45.82746265, -0.7837797 45.8274141, -0.78386291 45.82743973, -0.78382744 45.82749142))",
+    "height_m": null,
+    "source": "ekylibre",
+    "valid": "[\"2014-12-31 23:00:00+00\",)"
+   },
+   {
+    "id": "b9310075-ec3e-590a-be5f-969ad0e5d4b6",
+    "place_id": "ab6d130f-c4b9-5ced-90b7-b47a2873e9bd",
+    "kind": "room",
+    "footprint": "SRID=4326;POLYGON ((-0.78493146 45.82806969, -0.78502855 45.82809322, -0.78500463 45.82813145, -0.78491457 45.82810596, -0.78493146 45.82806969))",
+    "height_m": null,
+    "source": "ekylibre",
+    "valid": "[\"2014-12-31 23:00:00+00\",)"
+   },
+   {
+    "id": "c1a0ad57-a1f9-5d76-9180-309debab1676",
+    "place_id": "87f467a9-83ed-505f-b30a-ad0b7200e66a",
+    "kind": "building",
+    "footprint": "SRID=4326;POLYGON ((-0.78387969 45.82744332, -0.78383969 45.82749816, -0.78373906 45.8274631, -0.78377131 45.82741006, -0.78387969 45.82744332))",
+    "height_m": null,
+    "source": "ekylibre",
+    "valid": "[\"2014-12-31 23:00:00+00\",)"
+   },
+   {
+    "id": "ca01b769-550e-5fbd-b969-f49503073c09",
+    "place_id": "71a8f46f-eda1-5493-94fc-b3a03bc63a8e",
+    "kind": "storage",
+    "footprint": "SRID=4326;POLYGON ((-0.78483571 45.8286453, -0.78483829 45.82870823, -0.78463573 45.82871992, -0.78463057 45.82865519, -0.78483571 45.8286453))",
+    "height_m": null,
+    "source": "ekylibre",
+    "valid": "[\"2014-12-31 23:00:00+00\",)"
+   },
+   {
+    "id": "d1ae508d-e57e-5137-be1b-871063639ae7",
+    "place_id": "f75c4dfe-1f55-582e-87ee-6f85a1578e55",
+    "kind": "building",
+    "footprint": "SRID=4326;POLYGON ((-0.783537 45.827822, -0.783543 45.827812, -0.783501 45.827799, -0.783541 45.827734, -0.783869 45.82784, -0.783802 45.827945, -0.78359 45.827881, -0.783613 45.827846, -0.783537 45.827822))",
+    "height_m": null,
+    "source": "ekylibre",
+    "valid": "[\"2014-12-31 23:00:00+00\",)"
+   },
+   {
+    "id": "d63003ca-d7c1-50a2-ba29-b4730a495370",
+    "place_id": "ba315b46-78a8-5496-8ac3-eb7b993da6a8",
+    "kind": "storage",
+    "footprint": "SRID=4326;POLYGON ((-0.78456994 45.8282287, -0.78461106 45.82815706, -0.78472158 45.82818751, -0.78468046 45.82825557, -0.78456994 45.8282287))",
+    "height_m": null,
+    "source": "ekylibre",
+    "valid": "[\"2014-12-31 23:00:00+00\",)"
+   },
+   {
+    "id": "d6602417-f882-5860-a02b-c4e23c08ff52",
+    "place_id": "b867d187-b5b4-58ce-b3c7-3aae6aa2ad06",
+    "kind": "building",
+    "footprint": "SRID=4326;POLYGON ((-0.784422 45.827579, -0.784601 45.827623, -0.784521 45.827781, -0.784496 45.827829, -0.784472 45.827877, -0.784401 45.828015, -0.784342 45.828002, -0.784216 45.827973, -0.784259 45.827897, -0.784004 45.827834, -0.784043 45.827773, -0.784291 45.827835, -0.784348 45.827724, -0.784373 45.827676, -0.784422 45.827579))",
+    "height_m": null,
+    "source": "ekylibre",
+    "valid": "[\"2014-12-31 23:00:00+00\",)"
+   },
+   {
+    "id": "dc88ee80-01f9-5b39-add9-055ec715eb05",
+    "place_id": "df87cf30-9cdb-536e-a743-d35e97768a6a",
+    "kind": "storage",
+    "footprint": "SRID=4326;POLYGON ((-0.7845996 45.82763212, -0.78455574 45.82770943, -0.78438544 45.82765909, -0.78442672 45.82758537, -0.7845996 45.82763212))",
+    "height_m": null,
+    "source": "ekylibre",
+    "valid": "[\"2014-12-31 23:00:00+00\",)"
+   },
+   {
+    "id": "ddbedad7-0ada-5289-8ee0-cccb8ef61049",
+    "place_id": "bdf7a8a0-5127-5b8d-985c-ff4cd6732156",
+    "kind": "building",
+    "footprint": "SRID=4326;POLYGON ((-0.78402806 45.82734083, -0.7839829 45.82739567, -0.78386679 45.82734803, -0.78391065 45.82729319, -0.78402806 45.82734083))",
+    "height_m": null,
+    "source": "ekylibre",
+    "valid": "[\"2014-12-31 23:00:00+00\",)"
+   },
+   {
+    "id": "e253e310-ebbc-50bb-a420-3f22e083cf44",
+    "place_id": "54a8e410-f1c8-5854-81d4-f81cda26e805",
+    "kind": "storage",
+    "footprint": "SRID=4326;POLYGON ((-0.78433899 45.82747704, -0.78428609 45.82756334, -0.78409386 45.82772427, -0.78425126 45.82745456, -0.78433899 45.82747704))",
+    "height_m": null,
+    "source": "ekylibre",
+    "valid": "[\"2014-12-31 23:00:00+00\",)"
+   },
+   {
+    "id": "e6b14e5b-b750-5853-b7c5-22da7433134f",
+    "place_id": "08aa18e3-3bfa-51be-b6a4-fc488bd33534",
+    "kind": "storage",
+    "footprint": "SRID=4326;POLYGON ((-0.78452477 45.82776697, -0.78449768 45.82781372, -0.78432996 45.82776967, -0.78435963 45.82771842, -0.78452477 45.82776697))",
+    "height_m": null,
+    "source": "ekylibre",
+    "valid": "[\"2014-12-31 23:00:00+00\",)"
+   },
+   {
+    "id": "eabb03d1-bbf5-5afd-a73d-7b94f3f50382",
+    "place_id": "3cff593e-36bd-5bac-aad9-99344652824d",
+    "kind": "room",
+    "footprint": "SRID=4326;POLYGON ((-0.78387646 45.82735072, -0.78391839 45.82729768, -0.78400806 45.82733544, -0.78396871 45.82738624, -0.78387646 45.82735072))",
+    "height_m": null,
+    "source": "ekylibre",
+    "valid": "[\"2014-12-31 23:00:00+00\",)"
+   },
+   {
+    "id": "f5312a9e-2996-57cb-a8d4-917eecb77c40",
+    "place_id": "a547e27b-be70-589f-8e61-ffa0fa8204f1",
+    "kind": "room",
+    "footprint": "SRID=4326;POLYGON ((-0.78499478 45.82794419, -0.78508764 45.82797066, -0.78506935 45.82800596, -0.78497789 45.82798145, -0.78499478 45.82794419))",
+    "height_m": null,
+    "source": "ekylibre",
+    "valid": "[\"2014-12-31 23:00:00+00\",)"
+   },
+   {
+    "id": "f5bd5669-d7d9-5a35-b022-513cd521bdf6",
+    "place_id": "b75ab7f6-b01e-5e71-a7e8-e231073139c9",
+    "kind": "storage",
+    "footprint": "SRID=4326;POLYGON ((-0.78436608 45.82837066, -0.78440737 45.82829963, -0.78449897 45.82832391, -0.78446285 45.82839493, -0.78437253 45.82837245, -0.78436608 45.82837066))",
+    "height_m": null,
+    "source": "ekylibre",
+    "valid": "[\"2014-12-31 23:00:00+00\",)"
+   },
+   {
+    "id": "fa9e3148-90f2-5d98-a2b1-bd4af6e65e3c",
+    "place_id": "d43c66a8-d113-5d95-99df-0cb84f13530d",
+    "kind": "room",
+    "footprint": "SRID=4326;POLYGON ((-0.78432867 45.82777596, -0.78449381 45.82782091, -0.78442027 45.82796116, -0.78425642 45.8279189, -0.78432867 45.82777596))",
+    "height_m": null,
+    "source": "ekylibre",
+    "valid": "[\"2014-12-31 23:00:00+00\",)"
+   },
+   {
+    "id": "fd438f7b-8c26-5781-b0d0-727d680b8056",
+    "place_id": "6486fae5-0bc0-5f85-93b7-b70943be5a36",
+    "kind": "storage",
+    "footprint": "SRID=4326;POLYGON ((-0.78494537 45.82826053, -0.78510793 45.82794048, -0.78520083 45.82797644, -0.7850331 45.82828031, -0.78494537 45.82826053))",
+    "height_m": null,
+    "source": "ekylibre",
+    "valid": "[\"2014-12-31 23:00:00+00\",)"
+   },
+   {
+    "id": "fff36a87-0b58-54a4-832c-adf6830eedbc",
+    "place_id": "1fb4b9e6-3240-57d4-9952-e0bd7116e693",
+    "kind": "room",
+    "footprint": "SRID=4326;POLYGON ((-0.78412786 45.8279511, -0.78416641 45.82787588, -0.78425637 45.82789826, -0.78421524 45.82797125, -0.78412786 45.8279511))",
+    "height_m": null,
+    "source": "ekylibre",
+    "valid": "[\"2014-12-31 23:00:00+00\",)"
+   }
+  ],
+  "containers": [],
+  "container_versions": [],
+  "equipments": [
+   {
+    "id": "061b86ba-7c1e-5840-83b0-a51c8fa83db5",
+    "kind": "tractor",
+    "name": "Tracteur CASE-IH 745 Desilleuse fourche",
+    "state": "active",
+    "brand": "CASE-IH",
+    "model": "745",
+    "year": 1990,
+    "meter_unit": "hours",
+    "external_ids": {
+     "ekylibre": "TRAC_745D"
+    },
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "0b200bf6-157d-5748-9688-49b5af5ce6d6",
+    "kind": "trailed_equipment",
+    "name": "Désileuse",
+    "state": "active",
+    "brand": null,
+    "model": null,
+    "year": null,
+    "meter_unit": null,
+    "external_ids": {
+     "ekylibre": "DESILEUSE"
+    },
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "16954972-9e25-50e3-9091-5c7961058954",
+    "kind": "trailed_equipment",
+    "name": "Vibroculteur",
+    "state": "active",
+    "brand": null,
+    "model": null,
+    "year": null,
+    "meter_unit": null,
+    "external_ids": {
+     "ekylibre": "PLOW_03"
+    },
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "186d8b94-f8b3-58ab-9845-d68626e77424",
+    "kind": "trailed_equipment",
+    "name": "Semoir maïs",
+    "state": "active",
+    "brand": null,
+    "model": null,
+    "year": 1988,
+    "meter_unit": null,
+    "external_ids": {
+     "ekylibre": "SEM_02"
+    },
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "1e029f1c-d056-5089-86de-46bc28fa65f9",
+    "kind": "trailed_equipment",
+    "name": "Rabot 250",
+    "state": "active",
+    "brand": null,
+    "model": null,
+    "year": null,
+    "meter_unit": null,
+    "external_ids": {
+     "ekylibre": "RABOT-250"
+    },
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "221fbd96-024e-50d5-a22d-ab138510267e",
+    "kind": "trailed_equipment",
+    "name": "Cultipacker",
+    "state": "active",
+    "brand": null,
+    "model": null,
+    "year": null,
+    "meter_unit": null,
+    "external_ids": {
+     "ekylibre": "PLOW_06"
+    },
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "2b7144d7-4885-5741-bc5c-0564bd4cb149",
+    "kind": "trailed_equipment",
+    "name": "Presse balle carré moyenne densité",
+    "state": "active",
+    "brand": "CASE-IH",
+    "model": null,
+    "year": null,
+    "meter_unit": null,
+    "external_ids": {
+     "ekylibre": "PRESSE-BALLE-CARRE-MOYENNE-DENSITE"
+    },
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "2ef258a6-91ee-53e3-b724-10cc0b4883e1",
+    "kind": "trailed_equipment",
+    "name": "Presse balle ronde",
+    "state": "active",
+    "brand": null,
+    "model": null,
+    "year": null,
+    "meter_unit": null,
+    "external_ids": {
+     "ekylibre": "PRESSE-BALLE-RONDE"
+    },
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "346dd328-6e1c-582c-b052-e6051dae0bce",
+    "kind": "trailed_equipment",
+    "name": "Remorque épandeur",
+    "state": "active",
+    "brand": null,
+    "model": null,
+    "year": null,
+    "meter_unit": null,
+    "external_ids": {
+     "ekylibre": "SPREADER_TRAILER"
+    },
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "3837ae1f-c226-5ab1-b94d-9e74cb7c35bc",
+    "kind": "trailed_equipment",
+    "name": "Plantoir",
+    "state": "active",
+    "brand": null,
+    "model": null,
+    "year": 1999,
+    "meter_unit": null,
+    "external_ids": {
+     "ekylibre": "PLANT_MAN"
+    },
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "38d1a0d1-a3e7-5a9a-8ceb-09f3e883cf7d",
+    "kind": "trailed_equipment",
+    "name": "Charrue 4 socs",
+    "state": "active",
+    "brand": null,
+    "model": null,
+    "year": null,
+    "meter_unit": null,
+    "external_ids": {
+     "ekylibre": "PLOW_01"
+    },
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "3d57b385-340b-552e-a4bd-710b0f87e094",
+    "kind": "trailed_equipment",
+    "name": "Semoir grains",
+    "state": "active",
+    "brand": null,
+    "model": null,
+    "year": 2006,
+    "meter_unit": null,
+    "external_ids": {
+     "ekylibre": "SEM_01"
+    },
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "44502d38-3b3b-59fe-b771-245a7e7e2ff2",
+    "kind": "self_propelled_equipment",
+    "name": "CLAAS JAGUAR 870",
+    "state": "active",
+    "brand": null,
+    "model": null,
+    "year": null,
+    "meter_unit": "hours",
+    "external_ids": {
+     "ekylibre": "CLAAS_JAGUAR_870"
+    },
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "4ac0e3ca-4672-5e29-85e7-b8c1371844e8",
+    "kind": "trailed_equipment",
+    "name": "Semoir maïs dispersseurs",
+    "state": "active",
+    "brand": null,
+    "model": null,
+    "year": 2005,
+    "meter_unit": null,
+    "external_ids": {
+     "ekylibre": "SEM_03"
+    },
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "52772035-cc1f-5603-8109-85ee74626f7a",
+    "kind": "trailed_equipment",
+    "name": "Epandeur chaux",
+    "state": "active",
+    "brand": null,
+    "model": null,
+    "year": null,
+    "meter_unit": null,
+    "external_ids": {
+     "ekylibre": "EPAN_02"
+    },
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "57fdcc39-7f77-576d-afe4-56540bac10e8",
+    "kind": "self_propelled_equipment",
+    "name": "CLAAS 98 SL",
+    "state": "active",
+    "brand": null,
+    "model": null,
+    "year": null,
+    "meter_unit": "hours",
+    "external_ids": {
+     "ekylibre": "CLAAS_98_SL"
+    },
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "5d6bd4c6-d813-5c3b-b4de-460236873fd7",
+    "kind": "tractor",
+    "name": "Tracteur RENAULT 110.54",
+    "state": "active",
+    "brand": "RENAULT",
+    "model": "110.54",
+    "year": 2005,
+    "meter_unit": "hours",
+    "external_ids": {
+     "ekylibre": "TRAC_R110"
+    },
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "755c56b4-2e66-58b8-a54f-ac27a94d7390",
+    "kind": "trailed_equipment",
+    "name": "Remorque 11T",
+    "state": "active",
+    "brand": null,
+    "model": null,
+    "year": null,
+    "meter_unit": null,
+    "external_ids": {
+     "ekylibre": "REM_11"
+    },
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "7b00bc16-ebbe-5c36-ad38-a51fb5ec99e2",
+    "kind": "tractor",
+    "name": "Tracteur CASE-IH 4240",
+    "state": "active",
+    "brand": "CASE-IH",
+    "model": "4240",
+    "year": 1994,
+    "meter_unit": "hours",
+    "external_ids": {
+     "ekylibre": "TRAC_4240"
+    },
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "7d5c7c65-a69c-5ff2-af3a-ac05ed2d693c",
+    "kind": "trailed_equipment",
+    "name": "Semoir engrais centrifuge",
+    "state": "active",
+    "brand": null,
+    "model": null,
+    "year": 1999,
+    "meter_unit": null,
+    "external_ids": {
+     "ekylibre": "EPAN_01"
+    },
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "81aa7389-44ae-5385-b116-7cf56a20ade2",
+    "kind": "trailed_equipment",
+    "name": "Herse",
+    "state": "active",
+    "brand": null,
+    "model": null,
+    "year": null,
+    "meter_unit": null,
+    "external_ids": {
+     "ekylibre": "PLOW_05"
+    },
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "868ac1ee-2a8b-5f67-8770-551bd3f82cf5",
+    "kind": "trailed_equipment",
+    "name": "Machine à planter WAGNER Champion GPS",
+    "state": "active",
+    "brand": null,
+    "model": null,
+    "year": 1999,
+    "meter_unit": null,
+    "external_ids": {
+     "ekylibre": "PLANT_01"
+    },
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "a5d7da0a-bdf7-5251-983f-0a60339031b3",
+    "kind": "trailed_equipment",
+    "name": "Covercrop",
+    "state": "active",
+    "brand": null,
+    "model": null,
+    "year": null,
+    "meter_unit": null,
+    "external_ids": {
+     "ekylibre": "PLOW_04"
+    },
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "aa755fee-1a76-535c-af33-31f6d2560307",
+    "kind": "tractor",
+    "name": "Tracteur CASE-IH 533",
+    "state": "active",
+    "brand": "CASE-IH",
+    "model": "533",
+    "year": 1983,
+    "meter_unit": "hours",
+    "external_ids": {
+     "ekylibre": "TRAC_533"
+    },
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "bbcdbcd7-d08b-5db1-b57d-fd01c83a3ebc",
+    "kind": "trailed_equipment",
+    "name": "Charrue réversible 5 socs",
+    "state": "active",
+    "brand": null,
+    "model": null,
+    "year": null,
+    "meter_unit": null,
+    "external_ids": {
+     "ekylibre": "PLOW_02"
+    },
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "beb967be-5e42-53c8-82ec-926b386c35a0",
+    "kind": "trailed_equipment",
+    "name": "Bineuse",
+    "state": "active",
+    "brand": null,
+    "model": null,
+    "year": null,
+    "meter_unit": null,
+    "external_ids": {
+     "ekylibre": "PLOW_07"
+    },
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "bfe14a13-f214-528d-b2b3-9fec8c11ba5c",
+    "kind": "trailed_equipment",
+    "name": "Remorque monocoque",
+    "state": "active",
+    "brand": null,
+    "model": null,
+    "year": null,
+    "meter_unit": null,
+    "external_ids": {
+     "ekylibre": "MONO_11"
+    },
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "cacd6f66-3630-54a7-8327-325d60bd20c1",
+    "kind": "trailed_equipment",
+    "name": "Remorque 18T",
+    "state": "active",
+    "brand": null,
+    "model": null,
+    "year": null,
+    "meter_unit": null,
+    "external_ids": {
+     "ekylibre": "REM_18"
+    },
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "ce34b005-0957-538f-b0ed-ed282c52e2a9",
+    "kind": "trailed_equipment",
+    "name": "Enrouleur Perrot",
+    "state": "active",
+    "brand": null,
+    "model": null,
+    "year": null,
+    "meter_unit": null,
+    "external_ids": {
+     "ekylibre": "ENROULEUR-PERROT"
+    },
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "ce8fdab7-777c-5320-a0fe-6dd93680987e",
+    "kind": "trailed_equipment",
+    "name": "Pulvérisateur",
+    "state": "active",
+    "brand": "BERTHOULD",
+    "model": null,
+    "year": null,
+    "meter_unit": null,
+    "external_ids": {
+     "ekylibre": "PULVE_01"
+    },
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "d3792908-1950-5a7e-91d4-a8335df5c382",
+    "kind": "trailed_equipment",
+    "name": "Pailleuse",
+    "state": "active",
+    "brand": null,
+    "model": null,
+    "year": null,
+    "meter_unit": null,
+    "external_ids": {
+     "ekylibre": "PAILLEUSE"
+    },
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "da538bcc-c8b9-5e91-a14f-bea429ff81d6",
+    "kind": "trailed_equipment",
+    "name": "Andaineur",
+    "state": "active",
+    "brand": null,
+    "model": null,
+    "year": null,
+    "meter_unit": null,
+    "external_ids": {
+     "ekylibre": "ANDAI"
+    },
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "dcb710c6-cfc2-5a89-963b-d2a07713b4da",
+    "kind": "tractor",
+    "name": "Tracteur CASE-IH 745",
+    "state": "active",
+    "brand": "CASE-IH",
+    "model": "745",
+    "year": 1987,
+    "meter_unit": "hours",
+    "external_ids": {
+     "ekylibre": "TRAC_745"
+    },
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "ec583939-9802-5e43-966e-1cef9c1817b4",
+    "kind": "trailed_equipment",
+    "name": "Girobroyeur",
+    "state": "active",
+    "brand": null,
+    "model": null,
+    "year": null,
+    "meter_unit": null,
+    "external_ids": {
+     "ekylibre": "MOWER"
+    },
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "f1eb2f19-f1e8-59b0-8210-8c011b4e020a",
+    "kind": "trailed_equipment",
+    "name": "Presse balle carré",
+    "state": "active",
+    "brand": null,
+    "model": null,
+    "year": null,
+    "meter_unit": null,
+    "external_ids": {
+     "ekylibre": "PRESSE-BALLE-CARRE"
+    },
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "f8435cd7-6115-551f-9c2b-3a67a33bb865",
+    "kind": "trailed_equipment",
+    "name": "Faucheuse",
+    "state": "active",
+    "brand": null,
+    "model": null,
+    "year": null,
+    "meter_unit": null,
+    "external_ids": {
+     "ekylibre": "FAUCHEUSE"
+    },
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   }
+  ],
+  "articles": [
+   {
+    "id": "08183177-d69c-5d9a-995f-58d4f9a7a928",
+    "amm": null,
+    "kind": "seed",
+    "name": "Semence de maïs Shannon (dose 50 000 grains)",
+    "unit": "Kilogramme",
+    "custom": null,
+    "lexicon_ref": null,
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "08d45e23-62a3-5bbe-8348-79edfcc95bc8",
+    "amm": null,
+    "kind": "seed",
+    "name": "Semence de blé tendre Rubisko",
+    "unit": "Kilogramme",
+    "custom": null,
+    "lexicon_ref": null,
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "282c0c91-fc61-59fd-8b44-ed08353552fb",
+    "amm": "9700173",
+    "kind": "phyto",
+    "name": "Mextra",
+    "unit": "Litre",
+    "custom": null,
+    "lexicon_ref": "9700173_mextra",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "4435dea9-4095-5b1d-869e-034c3d347643",
+    "amm": null,
+    "kind": "seed",
+    "name": "Semence de prairie RGA trèfle blanc",
+    "unit": "Kilogramme",
+    "custom": null,
+    "lexicon_ref": null,
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "4852e99a-df72-5ba7-bcbd-0d8c82ff9542",
+    "amm": null,
+    "kind": "seed",
+    "name": "Semence de soja",
+    "unit": "Kilogramme",
+    "custom": null,
+    "lexicon_ref": null,
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "4a60edef-daaf-51c7-a4b2-e5b7796d01f8",
+    "amm": null,
+    "kind": "fertilizer",
+    "name": "Fumier de bovins de l'exploitation",
+    "unit": "Tonne",
+    "custom": null,
+    "lexicon_ref": "cowshed_cattle_manure",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "4b148d90-3dc5-5253-be56-4e2b27ede706",
+    "amm": null,
+    "kind": "seed",
+    "name": "Semence de luzerne Neovia",
+    "unit": "Kilogramme",
+    "custom": null,
+    "lexicon_ref": null,
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "55103f76-3209-59e3-8a7c-caa21635a37e",
+    "amm": "2010419",
+    "kind": "phyto",
+    "name": "Atlantis WG",
+    "unit": "Kilogramme",
+    "custom": null,
+    "lexicon_ref": "2010419_atlantis_wg",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "679954f8-61ac-5817-b186-eb5a9f2346f6",
+    "amm": null,
+    "kind": "seed",
+    "name": "Semence de méteil triticale pois",
+    "unit": "Kilogramme",
+    "custom": null,
+    "lexicon_ref": null,
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "6a7caf5b-946e-5ac7-a3d5-ef0096a26640",
+    "amm": null,
+    "kind": "harvest",
+    "name": "Foin de prairie",
+    "unit": "Tonne",
+    "custom": null,
+    "lexicon_ref": null,
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "6de0e146-5846-52e1-9897-cfe257c322a7",
+    "amm": "2110178",
+    "kind": "phyto",
+    "name": "Aviator Xpro",
+    "unit": "Litre",
+    "custom": null,
+    "lexicon_ref": "2110178_aviator_xpro",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "70e06f99-462f-58dd-a918-7854f94f77df",
+    "amm": null,
+    "kind": "harvest",
+    "name": "Maïs ensilage",
+    "unit": "Tonne",
+    "custom": null,
+    "lexicon_ref": null,
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "70effa6b-39a6-5a92-8ce8-e95573921577",
+    "amm": "9900047",
+    "kind": "phyto",
+    "name": "Callisto",
+    "unit": "Litre",
+    "custom": null,
+    "lexicon_ref": "9900047_callisto",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "7ce0168b-0945-54fa-a6cf-21d3e8a0d86a",
+    "amm": null,
+    "kind": "fertilizer",
+    "name": "Phosphate d'ammoniaque 18-46",
+    "unit": "Kilogramme",
+    "custom": null,
+    "lexicon_ref": null,
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "83b594f4-8e0e-5bb5-9488-289e4766960a",
+    "amm": "8700012",
+    "kind": "phyto",
+    "name": "Bromotril 225",
+    "unit": "Litre",
+    "custom": null,
+    "lexicon_ref": "8700012_bromotril_225",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "94e7e158-4d9d-5837-a410-cca613d7cbdc",
+    "amm": "2100138",
+    "kind": "phyto",
+    "name": "Axial Pratic",
+    "unit": "Litre",
+    "custom": null,
+    "lexicon_ref": "2100138_axial_pratic",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "9b23a0bc-cbc2-52a8-971a-22ab53fc8040",
+    "amm": null,
+    "kind": "harvest",
+    "name": "Foin de luzerne",
+    "unit": "Tonne",
+    "custom": null,
+    "lexicon_ref": null,
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "b703926d-e1bd-5bc1-96d7-ce7689f0c7ed",
+    "amm": null,
+    "kind": "harvest",
+    "name": "Tournesol",
+    "unit": "Quintal",
+    "custom": null,
+    "lexicon_ref": null,
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "ccf5a387-eccc-5710-a364-1df3e632063e",
+    "amm": null,
+    "kind": "harvest",
+    "name": "Méteil grain",
+    "unit": "Quintal",
+    "custom": null,
+    "lexicon_ref": null,
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "ce398aea-37d9-5ca8-81ef-9b2b509bd131",
+    "amm": null,
+    "kind": "seed",
+    "name": "Semence de tournesol",
+    "unit": "Kilogramme",
+    "custom": null,
+    "lexicon_ref": null,
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "da9a356b-1fc0-5b10-8219-3ab9482d8881",
+    "amm": null,
+    "kind": "harvest",
+    "name": "Soja",
+    "unit": "Quintal",
+    "custom": null,
+    "lexicon_ref": null,
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "dd42d63f-1a67-5f0e-b830-2a0ebb9c352b",
+    "amm": null,
+    "kind": "fertilizer",
+    "name": "Ammonitrate 33,5",
+    "unit": "Kilogramme",
+    "custom": null,
+    "lexicon_ref": "ammonitrate_33",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "faf19199-43cc-5672-921d-ea50a3e9992b",
+    "amm": null,
+    "kind": "harvest",
+    "name": "Blé tendre",
+    "unit": "Quintal",
+    "custom": null,
+    "lexicon_ref": null,
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   }
+  ],
+  "lots": [
+   {
+    "id": "041f1f2c-13cf-5c89-9c0e-8192e08118ca",
+    "code": "LOT-LUCERNE_SEED",
+    "attrs": null,
+    "article_id": "4b148d90-3dc5-5253-be56-4e2b27ede706",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "11e08f96-a246-57d5-993d-66fd3cd47aa9",
+    "code": "LOT-PROD-TOURNESOL-2025",
+    "attrs": null,
+    "article_id": "b703926d-e1bd-5bc1-96d7-ce7689f0c7ed",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "2481707a-7126-59ae-90d7-02eb84985619",
+    "code": "LOT-ATLANTIS_WG",
+    "attrs": null,
+    "article_id": "55103f76-3209-59e3-8a7c-caa21635a37e",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "254555fe-75d2-5d8a-9ae0-2af5262b4e76",
+    "code": "LOT-PROD-BLE-2026",
+    "attrs": null,
+    "article_id": "faf19199-43cc-5672-921d-ea50a3e9992b",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "297a0874-e0c0-554b-a2be-4d165cd48c5b",
+    "code": "LOT-PROD-FOIN-PRAIRIE-2026",
+    "attrs": null,
+    "article_id": "6a7caf5b-946e-5ac7-a3d5-ef0096a26640",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "2af7a79b-445d-5aab-8643-469314a87f9d",
+    "code": "LOT-AXIAL_PRATIC",
+    "attrs": null,
+    "article_id": "94e7e158-4d9d-5837-a410-cca613d7cbdc",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "4b01036c-3a2f-5961-9106-c96847381950",
+    "code": "LOT-MEXTRA",
+    "attrs": null,
+    "article_id": "282c0c91-fc61-59fd-8b44-ed08353552fb",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "4d06e2f4-3a41-5956-bc0b-727fef254a4c",
+    "code": "LOT-PROD-SOJA-2026",
+    "attrs": null,
+    "article_id": "da9a356b-1fc0-5b10-8219-3ab9482d8881",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "508ad911-cb1a-55f5-b435-ac5befedcb82",
+    "code": "LOT-PROD-FOIN-LUZERNE-2025",
+    "attrs": null,
+    "article_id": "9b23a0bc-cbc2-52a8-971a-22ab53fc8040",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "5d4e92bc-92f2-57a6-9f17-93226f27693d",
+    "code": "LOT-FUMIER",
+    "attrs": null,
+    "article_id": "4a60edef-daaf-51c7-a4b2-e5b7796d01f8",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "639b71f5-d347-544c-a634-b1098fc2b7bb",
+    "code": "LOT-AMMO_33",
+    "attrs": null,
+    "article_id": "dd42d63f-1a67-5f0e-b830-2a0ebb9c352b",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "658d7e08-8700-5707-83d5-c664dd071e71",
+    "code": "LOT-PROD-FOIN-LUZERNE-2026",
+    "attrs": null,
+    "article_id": "9b23a0bc-cbc2-52a8-971a-22ab53fc8040",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "6674fb60-0014-575c-9537-fe5c22feae68",
+    "code": "LOT-PROD-MAIS-ENSILAGE-2024",
+    "attrs": null,
+    "article_id": "70e06f99-462f-58dd-a918-7854f94f77df",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "6f58319b-8419-5b14-a300-ca065237b644",
+    "code": "LOT-PROD-BLE-2024",
+    "attrs": null,
+    "article_id": "faf19199-43cc-5672-921d-ea50a3e9992b",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "76110bd3-a69f-527a-814a-f2016a535b85",
+    "code": "LOT-PROD-MAIS-ENSILAGE-2026",
+    "attrs": null,
+    "article_id": "70e06f99-462f-58dd-a918-7854f94f77df",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "771ce59b-5ef4-5288-a7c6-2065f762f32b",
+    "code": "LOT-PROD-FOIN-PRAIRIE-2024",
+    "attrs": null,
+    "article_id": "6a7caf5b-946e-5ac7-a3d5-ef0096a26640",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "78e8847f-620b-50bc-920b-ff1c7ade7fe7",
+    "code": "LOT-CALLISTO",
+    "attrs": null,
+    "article_id": "70effa6b-39a6-5a92-8ce8-e95573921577",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "7c23485a-9c02-5106-9bd0-0fcb76aa0cc3",
+    "code": "LOT-PRAIRIE_SEED",
+    "attrs": null,
+    "article_id": "4435dea9-4095-5b1d-869e-034c3d347643",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "8cbe2231-1481-51e0-932d-99d0d0f3fe0f",
+    "code": "LOT-PROD-SOJA-2025",
+    "attrs": null,
+    "article_id": "da9a356b-1fc0-5b10-8219-3ab9482d8881",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "97671042-d265-5c89-ad87-b08623ec282e",
+    "code": "LOT-PROD-MAIS-ENSILAGE-2025",
+    "attrs": null,
+    "article_id": "70e06f99-462f-58dd-a918-7854f94f77df",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "9e60a693-6a33-57f5-9ed7-6715e2fffc68",
+    "code": "LOT-PROD-TOURNESOL-2024",
+    "attrs": null,
+    "article_id": "b703926d-e1bd-5bc1-96d7-ce7689f0c7ed",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "9f252ff4-8a7b-551e-81a1-b549484c6989",
+    "code": "LOT-PROD-METEIL-2024",
+    "attrs": null,
+    "article_id": "ccf5a387-eccc-5710-a364-1df3e632063e",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "a4db602d-1d59-566e-bc6c-b4b855c49ca0",
+    "code": "LOT-WHEAT_SEED_RUBISKO",
+    "attrs": null,
+    "article_id": "08d45e23-62a3-5bbe-8348-79edfcc95bc8",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "acefd790-6e90-5cf3-9a75-58d836d53194",
+    "code": "LOT-ZEA_SEED_SHANNON",
+    "attrs": null,
+    "article_id": "08183177-d69c-5d9a-995f-58d4f9a7a928",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "b5125463-b49a-5b23-9ac4-9eb05c29e2ec",
+    "code": "LOT-NP_18_46",
+    "attrs": null,
+    "article_id": "7ce0168b-0945-54fa-a6cf-21d3e8a0d86a",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "c3c33b81-98d5-5cfe-ad38-6c03a4a97d50",
+    "code": "LOT-PROD-BLE-2025",
+    "attrs": null,
+    "article_id": "faf19199-43cc-5672-921d-ea50a3e9992b",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "c86c6c84-15ab-5d4b-b4a6-8121b5519bbf",
+    "code": "LOT-PROD-METEIL-2025",
+    "attrs": null,
+    "article_id": "ccf5a387-eccc-5710-a364-1df3e632063e",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "c9b56cb8-bb01-56ee-9b32-5745c696bf5a",
+    "code": "LOT-PROD-SOJA-2024",
+    "attrs": null,
+    "article_id": "da9a356b-1fc0-5b10-8219-3ab9482d8881",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "d59e9238-5ff6-572b-b9fe-79f9e573b0fa",
+    "code": "LOT-PROD-FOIN-LUZERNE-2024",
+    "attrs": null,
+    "article_id": "9b23a0bc-cbc2-52a8-971a-22ab53fc8040",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "d6881adb-3f06-5226-9476-7665aeb8bbf1",
+    "code": "LOT-BROMOTRIL_225",
+    "attrs": null,
+    "article_id": "83b594f4-8e0e-5bb5-9488-289e4766960a",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "e15e98f3-599b-54d0-8a66-8dc5ad1ff929",
+    "code": "LOT-PROD-TOURNESOL-2026",
+    "attrs": null,
+    "article_id": "b703926d-e1bd-5bc1-96d7-ce7689f0c7ed",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "e41242aa-12d0-5e48-990c-9bc5b5c004b2",
+    "code": "LOT-METEIL_SEED",
+    "attrs": null,
+    "article_id": "679954f8-61ac-5817-b186-eb5a9f2346f6",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "e487f80c-8f13-5fba-8bff-eb4c94b78a64",
+    "code": "LOT-PROD-METEIL-2026",
+    "attrs": null,
+    "article_id": "ccf5a387-eccc-5710-a364-1df3e632063e",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "e4afa736-a6ef-5794-9182-5de608b6d69b",
+    "code": "LOT-SOY_SEED",
+    "attrs": null,
+    "article_id": "4852e99a-df72-5ba7-bcbd-0d8c82ff9542",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "e8a88af3-d36a-50d9-bf8d-5b23d91da253",
+    "code": "LOT-SUNFLOWER_01",
+    "attrs": null,
+    "article_id": "ce398aea-37d9-5ca8-81ef-9b2b509bd131",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "eb25b34e-d2ec-529f-8bfd-0ca7cd567556",
+    "code": "LOT-AVIATOR_XPRO",
+    "attrs": null,
+    "article_id": "6de0e146-5846-52e1-9897-cfe257c322a7",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "f9d2bfca-d7a6-5091-a2e3-920021edf80f",
+    "code": "LOT-PROD-FOIN-PRAIRIE-2025",
+    "attrs": null,
+    "article_id": "6a7caf5b-946e-5ac7-a3d5-ef0096a26640",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   }
+  ],
+  "lot_lineage": [],
+  "people": [
+   {
+    "id": "1e6ba3c6-3ac6-5325-9bc6-8366ee2c10dd",
+    "name": "David JOULIN",
+    "first_name": "David",
+    "last_name": "JOULIN",
+    "active": true,
+    "user_id": null,
+    "external_ids": {
+     "ekylibre": "DJ"
+    },
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "4e49fabd-2f96-56d6-b9ec-24f0a6b1bbc3",
+    "name": "Antoine JOULIN",
+    "first_name": "Antoine",
+    "last_name": "JOULIN",
+    "active": true,
+    "user_id": null,
+    "external_ids": {
+     "ekylibre": "AJ"
+    },
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "648715cf-1b6c-53d9-a18c-a583573bb596",
+    "name": "Christian JOULIN",
+    "first_name": "Christian",
+    "last_name": "JOULIN",
+    "active": true,
+    "user_id": null,
+    "external_ids": {
+     "ekylibre": "CJ"
+    },
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "708c9a82-a252-55fa-be21-e60564d759e2",
+    "name": "Jean-Yves BRASLONG",
+    "first_name": "Jean-Yves",
+    "last_name": "BRASLONG",
+    "active": true,
+    "user_id": null,
+    "external_ids": {
+     "ekylibre": "JY"
+    },
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "9469ffd9-baa7-5220-b58a-bfbd63b16345",
+    "name": "Yvan JOULIN",
+    "first_name": "Yvan",
+    "last_name": "JOULIN",
+    "active": true,
+    "user_id": null,
+    "external_ids": {
+     "ekylibre": "YJ"
+    },
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   }
+  ],
+  "interventions": [
+   {
+    "id": "0680f144-4b82-5d15-978b-f9b7be0be0e5",
+    "notes": "Préparation du lit de semence",
+    "origin": "import",
+    "status": "done",
+    "purposes": [],
+    "client_id": null,
+    "procedure": "seedbed_preparing",
+    "staffing": "free",
+    "affects_stock": true,
+    "period_precision": "time",
+    "started_at": "2025-10-17T08:00:00+02:00",
+    "stopped_at": "2025-10-17T12:00:00+02:00",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2025-10-17T12:00:00+02:00",
+    "updated_at": "2025-10-17T12:00:00+02:00"
+   },
+   {
+    "id": "52df8312-fd6c-516f-a7e8-a1da47505e77",
+    "notes": "Labour",
+    "origin": "import",
+    "status": "done",
+    "purposes": [],
+    "client_id": null,
+    "procedure": "plowing",
+    "staffing": "free",
+    "affects_stock": true,
+    "period_precision": "time",
+    "started_at": "2025-10-02T08:00:00+02:00",
+    "stopped_at": "2025-10-02T15:00:00+02:00",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2025-10-02T15:00:00+02:00",
+    "updated_at": "2025-10-02T15:00:00+02:00"
+   },
+   {
+    "id": "56be0fb6-9b1c-5729-a1f5-4f29e7a72d6f",
+    "notes": "Apport d'azote (montaison)",
+    "origin": "import",
+    "status": "done",
+    "purposes": [],
+    "client_id": null,
+    "procedure": "fertilizing",
+    "staffing": "free",
+    "affects_stock": true,
+    "period_precision": "time",
+    "started_at": "2026-04-10T08:00:00+02:00",
+    "stopped_at": "2026-04-10T09:45:00+02:00",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-04-10T09:45:00+02:00",
+    "updated_at": "2026-04-10T09:45:00+02:00"
+   },
+   {
+    "id": "59e30a94-e88f-58fa-ac4d-154eaa2ede31",
+    "notes": "Préparation du sol",
+    "origin": "import",
+    "status": "done",
+    "purposes": [],
+    "client_id": null,
+    "procedure": "superficial_plowing",
+    "staffing": "free",
+    "affects_stock": true,
+    "period_precision": "time",
+    "started_at": "2025-08-09T08:00:00+02:00",
+    "stopped_at": "2025-08-09T10:00:00+02:00",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2025-08-09T10:00:00+02:00",
+    "updated_at": "2025-08-09T10:00:00+02:00"
+   },
+   {
+    "id": "68eac4d0-6a73-5b67-8c04-2bddfd16c5ed",
+    "notes": "Épandage de fumier",
+    "origin": "import",
+    "status": "done",
+    "purposes": [],
+    "client_id": null,
+    "procedure": "organic_fertilizing",
+    "staffing": "free",
+    "affects_stock": true,
+    "period_precision": "time",
+    "started_at": "2026-02-16T08:00:00+01:00",
+    "stopped_at": "2026-02-16T12:30:00+01:00",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-02-16T12:30:00+01:00",
+    "updated_at": "2026-02-16T12:30:00+01:00"
+   },
+   {
+    "id": "6f62196f-14c5-50f8-b7ad-b128c3d4ae08",
+    "notes": "Fongicide",
+    "origin": "import",
+    "status": "done",
+    "purposes": [
+     "fungicide"
+    ],
+    "client_id": null,
+    "procedure": "spraying",
+    "staffing": "free",
+    "affects_stock": true,
+    "period_precision": "time",
+    "started_at": "2026-04-24T08:00:00+02:00",
+    "stopped_at": "2026-04-24T10:00:00+02:00",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-04-24T10:00:00+02:00",
+    "updated_at": "2026-04-24T10:00:00+02:00"
+   },
+   {
+    "id": "7bfbe095-ce41-5cdb-a4f9-7034abf10585",
+    "notes": "Labour",
+    "origin": "import",
+    "status": "done",
+    "purposes": [],
+    "client_id": null,
+    "procedure": "plowing",
+    "staffing": "free",
+    "affects_stock": true,
+    "period_precision": "time",
+    "started_at": "2026-03-26T08:00:00+01:00",
+    "stopped_at": "2026-03-28T15:30:00+01:00",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-03-28T15:30:00+01:00",
+    "updated_at": "2026-03-28T15:30:00+01:00"
+   },
+   {
+    "id": "bb27f99c-233e-5c68-bc90-9c36affe6344",
+    "notes": "Moisson méteil",
+    "origin": "import",
+    "status": "done",
+    "purposes": [],
+    "client_id": null,
+    "procedure": "harvesting",
+    "staffing": "free",
+    "affects_stock": true,
+    "period_precision": "time",
+    "started_at": "2026-07-03T08:00:00+02:00",
+    "stopped_at": "2026-07-03T11:30:00+02:00",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-07-03T11:30:00+02:00",
+    "updated_at": "2026-07-03T11:30:00+02:00"
+   },
+   {
+    "id": "ce0019a1-a627-5582-899e-0496dd6db107",
+    "notes": "Second binage",
+    "origin": "import",
+    "status": "done",
+    "purposes": [],
+    "client_id": null,
+    "procedure": "hoeing",
+    "staffing": "free",
+    "affects_stock": true,
+    "period_precision": "time",
+    "started_at": "2026-05-28T08:00:00+02:00",
+    "stopped_at": "2026-05-29T12:00:00+02:00",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-05-29T12:00:00+02:00",
+    "updated_at": "2026-05-29T12:00:00+02:00"
+   },
+   {
+    "id": "dfa8c884-0906-55f4-a173-947b375c390b",
+    "notes": "Épandage de fumier",
+    "origin": "import",
+    "status": "done",
+    "purposes": [],
+    "client_id": null,
+    "procedure": "organic_fertilizing",
+    "staffing": "free",
+    "affects_stock": true,
+    "period_precision": "time",
+    "started_at": "2026-03-04T08:00:00+01:00",
+    "stopped_at": "2026-03-05T16:00:00+01:00",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-03-05T16:00:00+01:00",
+    "updated_at": "2026-03-05T16:00:00+01:00"
+   }
+  ],
+  "intervention_periods": [
+   {
+    "id": "14a3a11c-d435-5794-b525-3b5ea3bd91e5",
+    "intervention_id": "ce0019a1-a627-5582-899e-0496dd6db107",
+    "started_at": "2026-05-28T08:00:00+02:00",
+    "stopped_at": "2026-05-28T17:00:00+02:00",
+    "crew_id": null
+   },
+   {
+    "id": "564163b2-6f06-5e97-9f71-8ed6ddecb545",
+    "intervention_id": "59e30a94-e88f-58fa-ac4d-154eaa2ede31",
+    "started_at": "2025-08-09T08:00:00+02:00",
+    "stopped_at": "2025-08-09T10:00:00+02:00",
+    "crew_id": null
+   },
+   {
+    "id": "667cd60f-adab-526e-8587-2057c79da7b7",
+    "intervention_id": "ce0019a1-a627-5582-899e-0496dd6db107",
+    "started_at": "2026-05-29T08:00:00+02:00",
+    "stopped_at": "2026-05-29T12:00:00+02:00",
+    "crew_id": null
+   },
+   {
+    "id": "6f29f1a8-5e7f-50d8-a422-d72e67ad5209",
+    "intervention_id": "0680f144-4b82-5d15-978b-f9b7be0be0e5",
+    "started_at": "2025-10-17T08:00:00+02:00",
+    "stopped_at": "2025-10-17T12:00:00+02:00",
+    "crew_id": null
+   },
+   {
+    "id": "851909d5-057d-5bd9-9e3b-e63122cd625a",
+    "intervention_id": "7bfbe095-ce41-5cdb-a4f9-7034abf10585",
+    "started_at": "2026-03-28T08:00:00+01:00",
+    "stopped_at": "2026-03-28T15:30:00+01:00",
+    "crew_id": null
+   },
+   {
+    "id": "875f2657-a060-557c-8366-d401af0af9ad",
+    "intervention_id": "68eac4d0-6a73-5b67-8c04-2bddfd16c5ed",
+    "started_at": "2026-02-16T08:00:00+01:00",
+    "stopped_at": "2026-02-16T12:30:00+01:00",
+    "crew_id": null
+   },
+   {
+    "id": "92225109-25e0-5057-8884-5f6a911e166c",
+    "intervention_id": "dfa8c884-0906-55f4-a173-947b375c390b",
+    "started_at": "2026-03-04T08:00:00+01:00",
+    "stopped_at": "2026-03-04T17:00:00+01:00",
+    "crew_id": null
+   },
+   {
+    "id": "9cf34b94-b457-5f8e-8c42-ff07482aec0a",
+    "intervention_id": "7bfbe095-ce41-5cdb-a4f9-7034abf10585",
+    "started_at": "2026-03-26T08:00:00+01:00",
+    "stopped_at": "2026-03-26T17:00:00+01:00",
+    "crew_id": null
+   },
+   {
+    "id": "a925677a-d3fa-551d-b40a-818e8defa64c",
+    "intervention_id": "56be0fb6-9b1c-5729-a1f5-4f29e7a72d6f",
+    "started_at": "2026-04-10T08:00:00+02:00",
+    "stopped_at": "2026-04-10T09:45:00+02:00",
+    "crew_id": null
+   },
+   {
+    "id": "bfe516ac-b345-5710-9a8c-37bc6360beb9",
+    "intervention_id": "dfa8c884-0906-55f4-a173-947b375c390b",
+    "started_at": "2026-03-05T08:00:00+01:00",
+    "stopped_at": "2026-03-05T16:00:00+01:00",
+    "crew_id": null
+   },
+   {
+    "id": "c18245e3-3570-5ce5-bac5-1628e3692d69",
+    "intervention_id": "7bfbe095-ce41-5cdb-a4f9-7034abf10585",
+    "started_at": "2026-03-27T08:00:00+01:00",
+    "stopped_at": "2026-03-27T17:00:00+01:00",
+    "crew_id": null
+   },
+   {
+    "id": "e5f8ac99-c838-5a1c-a916-0290884393b7",
+    "intervention_id": "6f62196f-14c5-50f8-b7ad-b128c3d4ae08",
+    "started_at": "2026-04-24T08:00:00+02:00",
+    "stopped_at": "2026-04-24T10:00:00+02:00",
+    "crew_id": null
+   },
+   {
+    "id": "e84f861e-38db-5f34-a254-79caf24814cb",
+    "intervention_id": "52df8312-fd6c-516f-a7e8-a1da47505e77",
+    "started_at": "2025-10-02T08:00:00+02:00",
+    "stopped_at": "2025-10-02T15:00:00+02:00",
+    "crew_id": null
+   },
+   {
+    "id": "ea1076a4-ddb1-5558-98ad-23f5ace9bdf8",
+    "intervention_id": "bb27f99c-233e-5c68-bc90-9c36affe6344",
+    "started_at": "2026-07-03T08:00:00+02:00",
+    "stopped_at": "2026-07-03T11:30:00+02:00",
+    "crew_id": null
+   }
+  ],
+  "intervention_parameters": [
+   {
+    "id": "002af35d-0302-504a-b578-e715e414ddc5",
+    "intervention_id": "7bfbe095-ce41-5cdb-a4f9-7034abf10585",
+    "role": "doer",
+    "ref_type": "person",
+    "ref_id": "4e49fabd-2f96-56d6-b9ec-24f0a6b1bbc3",
+    "quantity": null,
+    "unit": null,
+    "attrs": null,
+    "working_zone": null,
+    "crew_id": null
+   },
+   {
+    "id": "05fdbe9b-549e-5dbd-b963-8957570552e5",
+    "intervention_id": "bb27f99c-233e-5c68-bc90-9c36affe6344",
+    "role": "tool",
+    "ref_type": "equipment",
+    "ref_id": "57fdcc39-7f77-576d-afe4-56540bac10e8",
+    "quantity": null,
+    "unit": null,
+    "attrs": null,
+    "working_zone": null,
+    "crew_id": null
+   },
+   {
+    "id": "085bf9ae-a5d1-58d7-a313-77c4d8140991",
+    "intervention_id": "0680f144-4b82-5d15-978b-f9b7be0be0e5",
+    "role": "tool",
+    "ref_type": "equipment",
+    "ref_id": "dcb710c6-cfc2-5a89-963b-d2a07713b4da",
+    "quantity": null,
+    "unit": null,
+    "attrs": null,
+    "working_zone": null,
+    "crew_id": null
+   },
+   {
+    "id": "09ceeacc-8c3b-5714-b7f2-92b27359af6a",
+    "intervention_id": "59e30a94-e88f-58fa-ac4d-154eaa2ede31",
+    "role": "tool",
+    "ref_type": "equipment",
+    "ref_id": "16954972-9e25-50e3-9091-5c7961058954",
+    "quantity": null,
+    "unit": null,
+    "attrs": null,
+    "working_zone": null,
+    "crew_id": null
+   },
+   {
+    "id": "0c7c086d-fda7-58b8-9ee0-612674fedfca",
+    "intervention_id": "bb27f99c-233e-5c68-bc90-9c36affe6344",
+    "role": "doer",
+    "ref_type": "person",
+    "ref_id": "1e6ba3c6-3ac6-5325-9bc6-8366ee2c10dd",
+    "quantity": null,
+    "unit": null,
+    "attrs": null,
+    "working_zone": null,
+    "crew_id": null
+   },
+   {
+    "id": "0d7d638e-8c78-5587-96ba-aa986c765f85",
+    "intervention_id": "52df8312-fd6c-516f-a7e8-a1da47505e77",
+    "role": "tool",
+    "ref_type": "equipment",
+    "ref_id": "5d6bd4c6-d813-5c3b-b4de-460236873fd7",
+    "quantity": null,
+    "unit": null,
+    "attrs": null,
+    "working_zone": null,
+    "crew_id": null
+   },
+   {
+    "id": "112944cd-80d2-580a-82dd-a6975cef56a0",
+    "intervention_id": "dfa8c884-0906-55f4-a173-947b375c390b",
+    "role": "target",
+    "ref_type": "land_parcel",
+    "ref_id": "b9f5c806-df07-5751-bb02-492e07fd015f",
+    "quantity": 42519.3,
+    "unit": "square_meter",
+    "attrs": null,
+    "working_zone": "SRID=4326;MULTIPOLYGON (((-0.7963777 45.82573111, -0.79570327 45.82586909, -0.79534427 45.8259289, -0.7951012 45.82541961, -0.79486318 45.82495408, -0.79461932 45.82452275, -0.7953089 45.82439734, -0.79646283 45.824178, -0.79673557 45.82412767, -0.7968295 45.82426078, -0.79706661 45.82463563, -0.79725066 45.82493114, -0.79735085 45.8251082, -0.79744189 45.82522434, -0.79758341 45.82538438, -0.79773246 45.82554909, -0.79788594 45.82570937, -0.79796235 45.82581513, -0.79800885 45.8258757, -0.79806158 45.82599675, -0.7980766 45.82610744, -0.7980703 45.82624793, -0.79803377 45.82635211, -0.79791774 45.82650083, -0.79777659 45.8266042, -0.79762895 45.8266804, -0.79743893 45.8267518, -0.79711083 45.82683715, -0.79684193 45.82687581, -0.79678616 45.82685002, -0.79675752 45.82672143, -0.79671038 45.82645364, -0.79666853 45.82621817, -0.79652942 45.82579233, -0.79651637 45.82575578, -0.79647899 45.82572616, -0.7963777 45.82573111)))",
+    "crew_id": null
+   },
+   {
+    "id": "17696a5b-6c2a-54cd-aa3c-7de2568fb6bd",
+    "intervention_id": "7bfbe095-ce41-5cdb-a4f9-7034abf10585",
+    "role": "tool",
+    "ref_type": "equipment",
+    "ref_id": "5d6bd4c6-d813-5c3b-b4de-460236873fd7",
+    "quantity": null,
+    "unit": null,
+    "attrs": null,
+    "working_zone": null,
+    "crew_id": null
+   },
+   {
+    "id": "2386ff0b-9fdf-513d-8cf1-6bd68f8bf95e",
+    "intervention_id": "52df8312-fd6c-516f-a7e8-a1da47505e77",
+    "role": "tool",
+    "ref_type": "equipment",
+    "ref_id": "bbcdbcd7-d08b-5db1-b57d-fd01c83a3ebc",
+    "quantity": null,
+    "unit": null,
+    "attrs": null,
+    "working_zone": null,
+    "crew_id": null
+   },
+   {
+    "id": "2576c156-63c3-577e-b622-daa15448570e",
+    "intervention_id": "68eac4d0-6a73-5b67-8c04-2bddfd16c5ed",
+    "role": "input",
+    "ref_type": "article",
+    "ref_id": "4a60edef-daaf-51c7-a4b2-e5b7796d01f8",
+    "quantity": 15.0,
+    "unit": "ton_per_hectare",
+    "attrs": null,
+    "working_zone": null,
+    "crew_id": null
+   },
+   {
+    "id": "351ba5bf-6ec3-5388-b1cb-eaaeeb8dceb6",
+    "intervention_id": "6f62196f-14c5-50f8-b7ad-b128c3d4ae08",
+    "role": "target",
+    "ref_type": "land_parcel",
+    "ref_id": "fe499320-5a06-5f4e-b741-f255029e40b9",
+    "quantity": 81256.1,
+    "unit": "square_meter",
+    "attrs": null,
+    "working_zone": "SRID=4326;MULTIPOLYGON (((-0.8335457 45.81449792, -0.83316738 45.81444053, -0.83286123 45.81434113, -0.83259212 45.81415368, -0.83231312 45.81394889, -0.83206952 45.81360472, -0.83288016 45.81300743, -0.83414394 45.81205491, -0.83545346 45.81101328, -0.8367007 45.81146134, -0.83742469 45.8118796, -0.83571465 45.81358371, -0.83421497 45.81459062, -0.83391896 45.81447759, -0.8335457 45.81449792)))",
+    "crew_id": null
+   },
+   {
+    "id": "358b5012-e6dc-5e5d-bd92-785645c06b74",
+    "intervention_id": "7bfbe095-ce41-5cdb-a4f9-7034abf10585",
+    "role": "target",
+    "ref_type": "land_parcel",
+    "ref_id": "b67ca540-46aa-5898-b8c4-f4cfd2325a59",
+    "quantity": 12081.7,
+    "unit": "square_meter",
+    "attrs": null,
+    "working_zone": "SRID=4326;MULTIPOLYGON (((-0.79265386 45.81927368, -0.79304083 45.81985452, -0.79327231 45.82020325, -0.79354203 45.82062648, -0.79359154 45.8206975, -0.79353406 45.8207181, -0.79345319 45.8207371, -0.79337279 45.82074315, -0.79328654 45.82074366, -0.79313908 45.8207498, -0.79297276 45.82071246, -0.79291732 45.82070001, -0.79280382 45.82063704, -0.79273863 45.82058198, -0.79267278 45.82051741, -0.79247585 45.82020057, -0.79226815 45.81989174, -0.79202676 45.81955637, -0.79181293 45.81922484, -0.79178875 45.81915484, -0.79179153 45.81911724, -0.79181846 45.81907977, -0.79189819 45.81902291, -0.79213034 45.81891906, -0.79234066 45.81884182, -0.79265386 45.81927368)))",
+    "crew_id": null
+   },
+   {
+    "id": "38cd1360-3355-568d-ab50-03746b2c35ee",
+    "intervention_id": "ce0019a1-a627-5582-899e-0496dd6db107",
+    "role": "tool",
+    "ref_type": "equipment",
+    "ref_id": "dcb710c6-cfc2-5a89-963b-d2a07713b4da",
+    "quantity": null,
+    "unit": null,
+    "attrs": null,
+    "working_zone": null,
+    "crew_id": null
+   },
+   {
+    "id": "4187553e-11cc-5222-b2de-77e6f5ad6aff",
+    "intervention_id": "ce0019a1-a627-5582-899e-0496dd6db107",
+    "role": "target",
+    "ref_type": "land_parcel",
+    "ref_id": "3c1337de-d8cc-5a52-9526-b99c68a726ac",
+    "quantity": 120926.4,
+    "unit": "square_meter",
+    "attrs": null,
+    "working_zone": "SRID=4326;MULTIPOLYGON (((-0.82994133 45.81732874, -0.82978465 45.81725225, -0.82967808 45.81720299, -0.82950525 45.81715344, -0.82930201 45.81710683, -0.82910122 45.81707543, -0.82860515 45.81702235, -0.82892737 45.81669034, -0.82956077 45.81603028, -0.82967926 45.81592036, -0.83019245 45.81541837, -0.83023711 45.8154038, -0.83027626 45.81539956, -0.83035102 45.81539993, -0.83038071 45.81540908, -0.83085248 45.81559617, -0.83094258 45.81563809, -0.83104975 45.81568668, -0.83133706 45.81584812, -0.83149936 45.81596279, -0.83170876 45.81613507, -0.83199765 45.81627622, -0.83211865 45.81634447, -0.83222581 45.81640082, -0.83305744 45.81575007, -0.83310098 45.81574347, -0.83314924 45.81575208, -0.83347097 45.81590989, -0.8335235 45.81591759, -0.83356421 45.81591778, -0.83359579 45.81591671, -0.83364497 45.81590872, -0.83437489 45.81570853, -0.83439003 45.81569853, -0.83442819 45.81556451, -0.83446704 45.81553791, -0.83461185 45.81547452, -0.83569327 45.81501334, -0.83575732 45.81500493, -0.83579068 45.8150038, -0.83582436 45.81500733, -0.83613584 45.81519146, -0.83716672 45.81584571, -0.83714947 45.8158727, -0.8367002 45.81611056, -0.83627592 45.81633394, -0.83563522 45.81665825, -0.8351736 45.81691315, -0.83501219 45.81702172, -0.83488008 45.81712741, -0.83459563 45.81735636, -0.83411713 45.81779903, -0.83380332 45.8180719, -0.83378458 45.81807108, -0.8325957 45.81740664, -0.83207421 45.81796664, -0.83159383 45.81848249, -0.83130803 45.81878939, -0.83080188 45.8186091, -0.83076766 45.81858469, -0.83073961 45.81855154, -0.8307285 45.81852824, -0.83071156 45.81830942, -0.83069264 45.81818782, -0.83066808 45.81809481, -0.83064458 45.81803269, -0.83059378 45.81792789, -0.83048971 45.8177942, -0.83039029 45.81769536, -0.8302504 45.81755616, -0.83006245 45.81741631, -0.82994133 45.81732874)))",
+    "crew_id": null
+   },
+   {
+    "id": "435f76b5-aaa2-589e-9950-f89be19f9d6d",
+    "intervention_id": "7bfbe095-ce41-5cdb-a4f9-7034abf10585",
+    "role": "target",
+    "ref_type": "land_parcel",
+    "ref_id": "0ef5190d-08cc-5ae1-9b75-e3e1c0f6b8eb",
+    "quantity": 49483.7,
+    "unit": "square_meter",
+    "attrs": null,
+    "working_zone": "SRID=4326;MULTIPOLYGON (((-0.79647499 45.8222478, -0.79651558 45.82203472, -0.79658643 45.82187388, -0.79672371 45.82167265, -0.79680195 45.8215946, -0.7969287 45.82149607, -0.79706846 45.82141029, -0.79720933 45.8213354, -0.79736558 45.82125213, -0.7974697 45.82116299, -0.79762567 45.82102997, -0.79765716 45.82101606, -0.79794684 45.82109322, -0.79825052 45.82114695, -0.79854535 45.82117897, -0.7987198 45.82118338, -0.79891483 45.82117681, -0.79910017 45.82115022, -0.79944737 45.82105931, -0.79988575 45.82098492, -0.80034115 45.82090995, -0.80066703 45.82088616, -0.80107861 45.82084112, -0.80154175 45.8208147, -0.80158111 45.82081954, -0.80157563 45.82084963, -0.80154058 45.82099861, -0.80151689 45.82111865, -0.80150302 45.82122769, -0.80151501 45.82137516, -0.8015302 45.82146407, -0.80157533 45.82159458, -0.8016306 45.82170831, -0.8018011 45.82206586, -0.79926918 45.82221664, -0.79926938 45.8222179, -0.79645311 45.82238877, -0.79647499 45.8222478)))",
+    "crew_id": null
+   },
+   {
+    "id": "473e80af-0e68-5e04-83ea-0018bff09b3c",
+    "intervention_id": "dfa8c884-0906-55f4-a173-947b375c390b",
+    "role": "tool",
+    "ref_type": "equipment",
+    "ref_id": "346dd328-6e1c-582c-b052-e6051dae0bce",
+    "quantity": null,
+    "unit": null,
+    "attrs": null,
+    "working_zone": null,
+    "crew_id": null
+   },
+   {
+    "id": "5422ade6-7b7b-532e-94c0-9b2109ea93b7",
+    "intervention_id": "dfa8c884-0906-55f4-a173-947b375c390b",
+    "role": "target",
+    "ref_type": "land_parcel",
+    "ref_id": "2cc5575d-779f-5cea-b22f-03ad7cf89149",
+    "quantity": 55511.0,
+    "unit": "square_meter",
+    "attrs": null,
+    "working_zone": "SRID=4326;MULTIPOLYGON (((-0.74663839 45.83807477, -0.74726483 45.83832948, -0.74783735 45.83866945, -0.74802517 45.83879679, -0.74704017 45.83959391, -0.74717503 45.83968096, -0.74528586 45.84138948, -0.74453728 45.84112116, -0.74408869 45.84085181, -0.74378871 45.84064044, -0.74637307 45.83796172, -0.74663839 45.83807477)))",
+    "crew_id": null
+   },
+   {
+    "id": "59a1272b-378c-52a4-a1cc-b650be9ce0f3",
+    "intervention_id": "6f62196f-14c5-50f8-b7ad-b128c3d4ae08",
+    "role": "tool",
+    "ref_type": "equipment",
+    "ref_id": "ce8fdab7-777c-5320-a0fe-6dd93680987e",
+    "quantity": null,
+    "unit": null,
+    "attrs": null,
+    "working_zone": null,
+    "crew_id": null
+   },
+   {
+    "id": "60bad845-85a0-5d7f-a205-eed291aa8919",
+    "intervention_id": "7bfbe095-ce41-5cdb-a4f9-7034abf10585",
+    "role": "target",
+    "ref_type": "land_parcel",
+    "ref_id": "b9f5c806-df07-5751-bb02-492e07fd015f",
+    "quantity": 42519.3,
+    "unit": "square_meter",
+    "attrs": null,
+    "working_zone": "SRID=4326;MULTIPOLYGON (((-0.7963777 45.82573111, -0.79570327 45.82586909, -0.79534427 45.8259289, -0.7951012 45.82541961, -0.79486318 45.82495408, -0.79461932 45.82452275, -0.7953089 45.82439734, -0.79646283 45.824178, -0.79673557 45.82412767, -0.7968295 45.82426078, -0.79706661 45.82463563, -0.79725066 45.82493114, -0.79735085 45.8251082, -0.79744189 45.82522434, -0.79758341 45.82538438, -0.79773246 45.82554909, -0.79788594 45.82570937, -0.79796235 45.82581513, -0.79800885 45.8258757, -0.79806158 45.82599675, -0.7980766 45.82610744, -0.7980703 45.82624793, -0.79803377 45.82635211, -0.79791774 45.82650083, -0.79777659 45.8266042, -0.79762895 45.8266804, -0.79743893 45.8267518, -0.79711083 45.82683715, -0.79684193 45.82687581, -0.79678616 45.82685002, -0.79675752 45.82672143, -0.79671038 45.82645364, -0.79666853 45.82621817, -0.79652942 45.82579233, -0.79651637 45.82575578, -0.79647899 45.82572616, -0.7963777 45.82573111)))",
+    "crew_id": null
+   },
+   {
+    "id": "6150fa81-cc21-5d7f-a04a-ea638382d105",
+    "intervention_id": "6f62196f-14c5-50f8-b7ad-b128c3d4ae08",
+    "role": "input",
+    "ref_type": "article",
+    "ref_id": "6de0e146-5846-52e1-9897-cfe257c322a7",
+    "quantity": 0.8,
+    "unit": "liter_per_hectare",
+    "attrs": null,
+    "working_zone": null,
+    "crew_id": null
+   },
+   {
+    "id": "6311753d-2b60-5197-b7bc-735b723a7e65",
+    "intervention_id": "56be0fb6-9b1c-5729-a1f5-4f29e7a72d6f",
+    "role": "input",
+    "ref_type": "article",
+    "ref_id": "dd42d63f-1a67-5f0e-b830-2a0ebb9c352b",
+    "quantity": 150.0,
+    "unit": "kilogram_per_hectare",
+    "attrs": null,
+    "working_zone": null,
+    "crew_id": null
+   },
+   {
+    "id": "67b18fd6-f219-5406-a37f-7c5bf380a546",
+    "intervention_id": "0680f144-4b82-5d15-978b-f9b7be0be0e5",
+    "role": "target",
+    "ref_type": "land_parcel",
+    "ref_id": "fe499320-5a06-5f4e-b741-f255029e40b9",
+    "quantity": 81256.1,
+    "unit": "square_meter",
+    "attrs": null,
+    "working_zone": "SRID=4326;MULTIPOLYGON (((-0.8335457 45.81449792, -0.83316738 45.81444053, -0.83286123 45.81434113, -0.83259212 45.81415368, -0.83231312 45.81394889, -0.83206952 45.81360472, -0.83288016 45.81300743, -0.83414394 45.81205491, -0.83545346 45.81101328, -0.8367007 45.81146134, -0.83742469 45.8118796, -0.83571465 45.81358371, -0.83421497 45.81459062, -0.83391896 45.81447759, -0.8335457 45.81449792)))",
+    "crew_id": null
+   },
+   {
+    "id": "6b041f6e-7431-557a-84a3-ab1e19d43a40",
+    "intervention_id": "68eac4d0-6a73-5b67-8c04-2bddfd16c5ed",
+    "role": "target",
+    "ref_type": "land_parcel",
+    "ref_id": "33a5966b-1dd7-5cd5-99b4-9d3db5af85a9",
+    "quantity": 57386.1,
+    "unit": "square_meter",
+    "attrs": null,
+    "working_zone": "SRID=4326;MULTIPOLYGON (((-0.73809276 45.83881929, -0.73850766 45.83859684, -0.73819392 45.83837348, -0.73830626 45.83844489, -0.7379426 45.83818979, -0.73793068 45.83819018, -0.73794147 45.83817313, -0.74008126 45.83679157, -0.74023116 45.83688008, -0.74086182 45.83648055, -0.74109973 45.83656107, -0.74176217 45.83691949, -0.74247525 45.83763959, -0.74045636 45.83915181, -0.73979031 45.83895039, -0.73941092 45.83884548, -0.73913859 45.83880267, -0.73872278 45.83879165, -0.73809276 45.83881929)))",
+    "crew_id": null
+   },
+   {
+    "id": "6c139bb8-98fb-5b94-b3d5-86a8c62c5ff5",
+    "intervention_id": "7bfbe095-ce41-5cdb-a4f9-7034abf10585",
+    "role": "tool",
+    "ref_type": "equipment",
+    "ref_id": "bbcdbcd7-d08b-5db1-b57d-fd01c83a3ebc",
+    "quantity": null,
+    "unit": null,
+    "attrs": null,
+    "working_zone": null,
+    "crew_id": null
+   },
+   {
+    "id": "6ca8b722-3d5d-5b94-9795-23ac976bcf18",
+    "intervention_id": "68eac4d0-6a73-5b67-8c04-2bddfd16c5ed",
+    "role": "tool",
+    "ref_type": "equipment",
+    "ref_id": "346dd328-6e1c-582c-b052-e6051dae0bce",
+    "quantity": null,
+    "unit": null,
+    "attrs": null,
+    "working_zone": null,
+    "crew_id": null
+   },
+   {
+    "id": "7625c4f7-ebca-5b32-80fc-98df6d56084f",
+    "intervention_id": "dfa8c884-0906-55f4-a173-947b375c390b",
+    "role": "target",
+    "ref_type": "land_parcel",
+    "ref_id": "0ef5190d-08cc-5ae1-9b75-e3e1c0f6b8eb",
+    "quantity": 49483.7,
+    "unit": "square_meter",
+    "attrs": null,
+    "working_zone": "SRID=4326;MULTIPOLYGON (((-0.79647499 45.8222478, -0.79651558 45.82203472, -0.79658643 45.82187388, -0.79672371 45.82167265, -0.79680195 45.8215946, -0.7969287 45.82149607, -0.79706846 45.82141029, -0.79720933 45.8213354, -0.79736558 45.82125213, -0.7974697 45.82116299, -0.79762567 45.82102997, -0.79765716 45.82101606, -0.79794684 45.82109322, -0.79825052 45.82114695, -0.79854535 45.82117897, -0.7987198 45.82118338, -0.79891483 45.82117681, -0.79910017 45.82115022, -0.79944737 45.82105931, -0.79988575 45.82098492, -0.80034115 45.82090995, -0.80066703 45.82088616, -0.80107861 45.82084112, -0.80154175 45.8208147, -0.80158111 45.82081954, -0.80157563 45.82084963, -0.80154058 45.82099861, -0.80151689 45.82111865, -0.80150302 45.82122769, -0.80151501 45.82137516, -0.8015302 45.82146407, -0.80157533 45.82159458, -0.8016306 45.82170831, -0.8018011 45.82206586, -0.79926918 45.82221664, -0.79926938 45.8222179, -0.79645311 45.82238877, -0.79647499 45.8222478)))",
+    "crew_id": null
+   },
+   {
+    "id": "7a937acf-e2eb-5a21-82e9-7fe078b5929e",
+    "intervention_id": "59e30a94-e88f-58fa-ac4d-154eaa2ede31",
+    "role": "tool",
+    "ref_type": "equipment",
+    "ref_id": "dcb710c6-cfc2-5a89-963b-d2a07713b4da",
+    "quantity": null,
+    "unit": null,
+    "attrs": null,
+    "working_zone": null,
+    "crew_id": null
+   },
+   {
+    "id": "9563b6c4-4ced-59f4-ad56-37a6c6d9bcc7",
+    "intervention_id": "dfa8c884-0906-55f4-a173-947b375c390b",
+    "role": "input",
+    "ref_type": "article",
+    "ref_id": "4a60edef-daaf-51c7-a4b2-e5b7796d01f8",
+    "quantity": 25.0,
+    "unit": "ton_per_hectare",
+    "attrs": null,
+    "working_zone": null,
+    "crew_id": null
+   },
+   {
+    "id": "9635a676-b099-539d-b3ce-22ec8a2df30b",
+    "intervention_id": "bb27f99c-233e-5c68-bc90-9c36affe6344",
+    "role": "target",
+    "ref_type": "land_parcel",
+    "ref_id": "33a5966b-1dd7-5cd5-99b4-9d3db5af85a9",
+    "quantity": 57386.1,
+    "unit": "square_meter",
+    "attrs": null,
+    "working_zone": "SRID=4326;MULTIPOLYGON (((-0.73809276 45.83881929, -0.73850766 45.83859684, -0.73819392 45.83837348, -0.73830626 45.83844489, -0.7379426 45.83818979, -0.73793068 45.83819018, -0.73794147 45.83817313, -0.74008126 45.83679157, -0.74023116 45.83688008, -0.74086182 45.83648055, -0.74109973 45.83656107, -0.74176217 45.83691949, -0.74247525 45.83763959, -0.74045636 45.83915181, -0.73979031 45.83895039, -0.73941092 45.83884548, -0.73913859 45.83880267, -0.73872278 45.83879165, -0.73809276 45.83881929)))",
+    "crew_id": null
+   },
+   {
+    "id": "98a3e475-250b-5b6b-8176-8493a7d0f8c9",
+    "intervention_id": "6f62196f-14c5-50f8-b7ad-b128c3d4ae08",
+    "role": "doer",
+    "ref_type": "person",
+    "ref_id": "1e6ba3c6-3ac6-5325-9bc6-8366ee2c10dd",
+    "quantity": null,
+    "unit": null,
+    "attrs": null,
+    "working_zone": null,
+    "crew_id": null
+   },
+   {
+    "id": "99da119b-df17-5864-819a-7da1ec8477d5",
+    "intervention_id": "59e30a94-e88f-58fa-ac4d-154eaa2ede31",
+    "role": "doer",
+    "ref_type": "person",
+    "ref_id": "4e49fabd-2f96-56d6-b9ec-24f0a6b1bbc3",
+    "quantity": null,
+    "unit": null,
+    "attrs": null,
+    "working_zone": null,
+    "crew_id": null
+   },
+   {
+    "id": "9b3461c6-fd7d-52e5-a548-e59c4c6ee0a7",
+    "intervention_id": "0680f144-4b82-5d15-978b-f9b7be0be0e5",
+    "role": "doer",
+    "ref_type": "person",
+    "ref_id": "1e6ba3c6-3ac6-5325-9bc6-8366ee2c10dd",
+    "quantity": null,
+    "unit": null,
+    "attrs": null,
+    "working_zone": null,
+    "crew_id": null
+   },
+   {
+    "id": "a4b23e81-1b1d-587f-bc94-d94ae1567add",
+    "intervention_id": "ce0019a1-a627-5582-899e-0496dd6db107",
+    "role": "target",
+    "ref_type": "land_parcel",
+    "ref_id": "1ebb540f-cbd0-5151-9cd4-0378709e52f3",
+    "quantity": 97290.5,
+    "unit": "square_meter",
+    "attrs": null,
+    "working_zone": "SRID=4326;MULTIPOLYGON (((-0.79628541 45.82058299, -0.79645123 45.82059759, -0.79663918 45.82064312, -0.7967808 45.82067845, -0.79697239 45.82074003, -0.79720338 45.82083136, -0.79751033 45.82095753, -0.79750818 45.82098471, -0.7974212 45.82108113, -0.79733913 45.82115096, -0.7971773 45.82125383, -0.79698102 45.82137106, -0.79688461 45.82143429, -0.79674162 45.82153888, -0.79666756 45.82160789, -0.79660968 45.82167428, -0.79650671 45.82183662, -0.79644864 45.82194688, -0.7964208 45.82201941, -0.79637998 45.8221798, -0.7963541 45.82235981, -0.79628181 45.82278338, -0.7962055 45.82318128, -0.79619831 45.82326945, -0.79620411 45.82337032, -0.79622646 45.82346347, -0.79628881 45.82356652, -0.79637694 45.82368077, -0.79658788 45.82394022, -0.79673528 45.82411397, -0.79642777 45.82417032, -0.79536163 45.82436843, -0.79461053 45.82450922, -0.79456494 45.82448286, -0.79428958 45.82394041, -0.79381211 45.82316197, -0.79363031 45.82288113, -0.79343333 45.82254328, -0.79323501 45.82212302, -0.79304632 45.82174123, -0.79282155 45.82131113, -0.79268953 45.82108911, -0.79322992 45.82086864, -0.79337622 45.82084096, -0.79347608 45.82082164, -0.79369972 45.82076473, -0.79388307 45.82071806, -0.79408564 45.82067757, -0.79428149 45.8206579, -0.79445802 45.8206476, -0.79513098 45.8206245, -0.79581361 45.82059579, -0.79603997 45.82058283, -0.79628541 45.82058299)))",
+    "crew_id": null
+   },
+   {
+    "id": "a9c875f4-683f-552e-8720-9edfb315149e",
+    "intervention_id": "0680f144-4b82-5d15-978b-f9b7be0be0e5",
+    "role": "tool",
+    "ref_type": "equipment",
+    "ref_id": "81aa7389-44ae-5385-b116-7cf56a20ade2",
+    "quantity": null,
+    "unit": null,
+    "attrs": null,
+    "working_zone": null,
+    "crew_id": null
+   },
+   {
+    "id": "b31d93a4-4c63-54ee-9275-e2fa300caa2e",
+    "intervention_id": "56be0fb6-9b1c-5729-a1f5-4f29e7a72d6f",
+    "role": "target",
+    "ref_type": "land_parcel",
+    "ref_id": "fe499320-5a06-5f4e-b741-f255029e40b9",
+    "quantity": 81256.1,
+    "unit": "square_meter",
+    "attrs": null,
+    "working_zone": "SRID=4326;MULTIPOLYGON (((-0.8335457 45.81449792, -0.83316738 45.81444053, -0.83286123 45.81434113, -0.83259212 45.81415368, -0.83231312 45.81394889, -0.83206952 45.81360472, -0.83288016 45.81300743, -0.83414394 45.81205491, -0.83545346 45.81101328, -0.8367007 45.81146134, -0.83742469 45.8118796, -0.83571465 45.81358371, -0.83421497 45.81459062, -0.83391896 45.81447759, -0.8335457 45.81449792)))",
+    "crew_id": null
+   },
+   {
+    "id": "bed3cf98-385b-527f-957a-a48cfabf58df",
+    "intervention_id": "7bfbe095-ce41-5cdb-a4f9-7034abf10585",
+    "role": "target",
+    "ref_type": "land_parcel",
+    "ref_id": "769a2a50-a673-5942-8ec8-d3542454348c",
+    "quantity": 2091.1,
+    "unit": "square_meter",
+    "attrs": null,
+    "working_zone": "SRID=4326;MULTIPOLYGON (((-0.76454434 45.83073663, -0.76421177 45.83099944, -0.76401945 45.83116714, -0.76370953 45.83094764, -0.76422532 45.83052873, -0.76454434 45.83073663)))",
+    "crew_id": null
+   },
+   {
+    "id": "c260901f-b9b5-5b07-be2f-e527eea7406d",
+    "intervention_id": "59e30a94-e88f-58fa-ac4d-154eaa2ede31",
+    "role": "target",
+    "ref_type": "land_parcel",
+    "ref_id": "78338f87-de2c-5697-9169-5210abcffe9e",
+    "quantity": 38045.9,
+    "unit": "square_meter",
+    "attrs": null,
+    "working_zone": "SRID=4326;MULTIPOLYGON (((-0.83332647 45.8103982, -0.83445231 45.81065624, -0.83539716 45.81096597, -0.83410994 45.81194453, -0.83385783 45.81186588, -0.83071164 45.811123, -0.83176486 45.81043939, -0.83207692 45.81019391, -0.83332647 45.8103982)))",
+    "crew_id": null
+   },
+   {
+    "id": "c346cd1f-b653-50a0-89cc-34f625ebdc86",
+    "intervention_id": "56be0fb6-9b1c-5729-a1f5-4f29e7a72d6f",
+    "role": "doer",
+    "ref_type": "person",
+    "ref_id": "4e49fabd-2f96-56d6-b9ec-24f0a6b1bbc3",
+    "quantity": null,
+    "unit": null,
+    "attrs": null,
+    "working_zone": null,
+    "crew_id": null
+   },
+   {
+    "id": "c4ce3c0f-595d-53e7-8d58-88ecf9a96f68",
+    "intervention_id": "ce0019a1-a627-5582-899e-0496dd6db107",
+    "role": "tool",
+    "ref_type": "equipment",
+    "ref_id": "beb967be-5e42-53c8-82ec-926b386c35a0",
+    "quantity": null,
+    "unit": null,
+    "attrs": null,
+    "working_zone": null,
+    "crew_id": null
+   },
+   {
+    "id": "c7da3892-8f74-5391-848e-c135f6951874",
+    "intervention_id": "56be0fb6-9b1c-5729-a1f5-4f29e7a72d6f",
+    "role": "tool",
+    "ref_type": "equipment",
+    "ref_id": "7d5c7c65-a69c-5ff2-af3a-ac05ed2d693c",
+    "quantity": null,
+    "unit": null,
+    "attrs": null,
+    "working_zone": null,
+    "crew_id": null
+   },
+   {
+    "id": "c9bcfd85-fe16-53a1-891e-a8ca4cd45d82",
+    "intervention_id": "dfa8c884-0906-55f4-a173-947b375c390b",
+    "role": "target",
+    "ref_type": "land_parcel",
+    "ref_id": "b67ca540-46aa-5898-b8c4-f4cfd2325a59",
+    "quantity": 12081.7,
+    "unit": "square_meter",
+    "attrs": null,
+    "working_zone": "SRID=4326;MULTIPOLYGON (((-0.79265386 45.81927368, -0.79304083 45.81985452, -0.79327231 45.82020325, -0.79354203 45.82062648, -0.79359154 45.8206975, -0.79353406 45.8207181, -0.79345319 45.8207371, -0.79337279 45.82074315, -0.79328654 45.82074366, -0.79313908 45.8207498, -0.79297276 45.82071246, -0.79291732 45.82070001, -0.79280382 45.82063704, -0.79273863 45.82058198, -0.79267278 45.82051741, -0.79247585 45.82020057, -0.79226815 45.81989174, -0.79202676 45.81955637, -0.79181293 45.81922484, -0.79178875 45.81915484, -0.79179153 45.81911724, -0.79181846 45.81907977, -0.79189819 45.81902291, -0.79213034 45.81891906, -0.79234066 45.81884182, -0.79265386 45.81927368)))",
+    "crew_id": null
+   },
+   {
+    "id": "cf28d4a8-b25c-554f-adb9-97bd3fdaefd8",
+    "intervention_id": "dfa8c884-0906-55f4-a173-947b375c390b",
+    "role": "doer",
+    "ref_type": "person",
+    "ref_id": "9469ffd9-baa7-5220-b58a-bfbd63b16345",
+    "quantity": null,
+    "unit": null,
+    "attrs": null,
+    "working_zone": null,
+    "crew_id": null
+   },
+   {
+    "id": "d37e76b6-749b-5b7c-9fc4-05890d266735",
+    "intervention_id": "7bfbe095-ce41-5cdb-a4f9-7034abf10585",
+    "role": "target",
+    "ref_type": "land_parcel",
+    "ref_id": "f6bbe763-1336-5dbb-8532-1e1382074d5c",
+    "quantity": 50076.1,
+    "unit": "square_meter",
+    "attrs": null,
+    "working_zone": "SRID=4326;MULTIPOLYGON (((-0.77000433 45.80433289, -0.76989123 45.80421232, -0.76986448 45.80416402, -0.76983132 45.80402294, -0.76982302 45.8039577, -0.76981533 45.80383666, -0.76980966 45.80372034, -0.76981659 45.80366617, -0.76984295 45.8036134, -0.76989768 45.80351349, -0.77005027 45.80335097, -0.77011149 45.80334843, -0.77063 45.80350304, -0.77104886 45.80356251, -0.7712148 45.80330912, -0.77142105 45.80315007, -0.77154212 45.80303735, -0.77161457 45.80289186, -0.77175985 45.80269039, -0.77185605 45.80262263, -0.77203721 45.80259274, -0.7722372 45.80258903, -0.77260071 45.80260913, -0.77273076 45.80262853, -0.77281953 45.80267181, -0.77289702 45.80273298, -0.77300589 45.80294202, -0.77306 45.80304067, -0.77311493 45.80310507, -0.7731889 45.80314786, -0.77329014 45.80322741, -0.77335028 45.8033472, -0.77339853 45.80349673, -0.77342037 45.80361956, -0.77339958 45.80374794, -0.77336658 45.80395213, -0.77327234 45.8042267, -0.77313834 45.80444597, -0.77296899 45.80465002, -0.77284856 45.80471379, -0.77278586 45.80472917, -0.77234799 45.80461388, -0.77201882 45.80452064, -0.77193551 45.80452581, -0.77186851 45.80456984, -0.77181912 45.80464671, -0.77180299 45.80484206, -0.7718119 45.80495036, -0.77177624 45.8050243, -0.77173964 45.80506243, -0.77166778 45.8050701, -0.77152184 45.80507498, -0.77135533 45.80506579, -0.77112022 45.80503332, -0.77095698 45.80500246, -0.77084953 45.80496974, -0.77065907 45.80489294, -0.77052691 45.8048176, -0.77044012 45.80475225, -0.77031064 45.80464233, -0.77018273 45.80451055, -0.77000433 45.80433289)))",
+    "crew_id": null
+   },
+   {
+    "id": "d9c39aef-ead0-589d-8599-3e0012ce31b0",
+    "intervention_id": "68eac4d0-6a73-5b67-8c04-2bddfd16c5ed",
+    "role": "tool",
+    "ref_type": "equipment",
+    "ref_id": "dcb710c6-cfc2-5a89-963b-d2a07713b4da",
+    "quantity": null,
+    "unit": null,
+    "attrs": null,
+    "working_zone": null,
+    "crew_id": null
+   },
+   {
+    "id": "e017da9d-4e28-53cf-a51e-032a97553647",
+    "intervention_id": "dfa8c884-0906-55f4-a173-947b375c390b",
+    "role": "target",
+    "ref_type": "land_parcel",
+    "ref_id": "f6bbe763-1336-5dbb-8532-1e1382074d5c",
+    "quantity": 50076.1,
+    "unit": "square_meter",
+    "attrs": null,
+    "working_zone": "SRID=4326;MULTIPOLYGON (((-0.77000433 45.80433289, -0.76989123 45.80421232, -0.76986448 45.80416402, -0.76983132 45.80402294, -0.76982302 45.8039577, -0.76981533 45.80383666, -0.76980966 45.80372034, -0.76981659 45.80366617, -0.76984295 45.8036134, -0.76989768 45.80351349, -0.77005027 45.80335097, -0.77011149 45.80334843, -0.77063 45.80350304, -0.77104886 45.80356251, -0.7712148 45.80330912, -0.77142105 45.80315007, -0.77154212 45.80303735, -0.77161457 45.80289186, -0.77175985 45.80269039, -0.77185605 45.80262263, -0.77203721 45.80259274, -0.7722372 45.80258903, -0.77260071 45.80260913, -0.77273076 45.80262853, -0.77281953 45.80267181, -0.77289702 45.80273298, -0.77300589 45.80294202, -0.77306 45.80304067, -0.77311493 45.80310507, -0.7731889 45.80314786, -0.77329014 45.80322741, -0.77335028 45.8033472, -0.77339853 45.80349673, -0.77342037 45.80361956, -0.77339958 45.80374794, -0.77336658 45.80395213, -0.77327234 45.8042267, -0.77313834 45.80444597, -0.77296899 45.80465002, -0.77284856 45.80471379, -0.77278586 45.80472917, -0.77234799 45.80461388, -0.77201882 45.80452064, -0.77193551 45.80452581, -0.77186851 45.80456984, -0.77181912 45.80464671, -0.77180299 45.80484206, -0.7718119 45.80495036, -0.77177624 45.8050243, -0.77173964 45.80506243, -0.77166778 45.8050701, -0.77152184 45.80507498, -0.77135533 45.80506579, -0.77112022 45.80503332, -0.77095698 45.80500246, -0.77084953 45.80496974, -0.77065907 45.80489294, -0.77052691 45.8048176, -0.77044012 45.80475225, -0.77031064 45.80464233, -0.77018273 45.80451055, -0.77000433 45.80433289)))",
+    "crew_id": null
+   },
+   {
+    "id": "e0dab9b0-29d7-5a83-aa88-4ef3ce7c38f1",
+    "intervention_id": "56be0fb6-9b1c-5729-a1f5-4f29e7a72d6f",
+    "role": "tool",
+    "ref_type": "equipment",
+    "ref_id": "dcb710c6-cfc2-5a89-963b-d2a07713b4da",
+    "quantity": null,
+    "unit": null,
+    "attrs": null,
+    "working_zone": null,
+    "crew_id": null
+   },
+   {
+    "id": "e30d1219-e4ca-55b7-91eb-6d708cd61768",
+    "intervention_id": "bb27f99c-233e-5c68-bc90-9c36affe6344",
+    "role": "output",
+    "ref_type": "article",
+    "ref_id": "ccf5a387-eccc-5710-a364-1df3e632063e",
+    "quantity": 46.8,
+    "unit": "quintal_per_hectare",
+    "attrs": null,
+    "working_zone": null,
+    "crew_id": null
+   },
+   {
+    "id": "e4349215-f35d-59f6-85f6-c8c4e429a6c7",
+    "intervention_id": "52df8312-fd6c-516f-a7e8-a1da47505e77",
+    "role": "target",
+    "ref_type": "land_parcel",
+    "ref_id": "33a5966b-1dd7-5cd5-99b4-9d3db5af85a9",
+    "quantity": 57386.1,
+    "unit": "square_meter",
+    "attrs": null,
+    "working_zone": "SRID=4326;MULTIPOLYGON (((-0.73809276 45.83881929, -0.73850766 45.83859684, -0.73819392 45.83837348, -0.73830626 45.83844489, -0.7379426 45.83818979, -0.73793068 45.83819018, -0.73794147 45.83817313, -0.74008126 45.83679157, -0.74023116 45.83688008, -0.74086182 45.83648055, -0.74109973 45.83656107, -0.74176217 45.83691949, -0.74247525 45.83763959, -0.74045636 45.83915181, -0.73979031 45.83895039, -0.73941092 45.83884548, -0.73913859 45.83880267, -0.73872278 45.83879165, -0.73809276 45.83881929)))",
+    "crew_id": null
+   },
+   {
+    "id": "e579a411-cbf9-5c2f-af52-3e3f79af75f4",
+    "intervention_id": "7bfbe095-ce41-5cdb-a4f9-7034abf10585",
+    "role": "target",
+    "ref_type": "land_parcel",
+    "ref_id": "2cc5575d-779f-5cea-b22f-03ad7cf89149",
+    "quantity": 55511.0,
+    "unit": "square_meter",
+    "attrs": null,
+    "working_zone": "SRID=4326;MULTIPOLYGON (((-0.74663839 45.83807477, -0.74726483 45.83832948, -0.74783735 45.83866945, -0.74802517 45.83879679, -0.74704017 45.83959391, -0.74717503 45.83968096, -0.74528586 45.84138948, -0.74453728 45.84112116, -0.74408869 45.84085181, -0.74378871 45.84064044, -0.74637307 45.83796172, -0.74663839 45.83807477)))",
+    "crew_id": null
+   },
+   {
+    "id": "e5fc1b49-f39d-5192-ac9f-3a0afcbcc340",
+    "intervention_id": "68eac4d0-6a73-5b67-8c04-2bddfd16c5ed",
+    "role": "doer",
+    "ref_type": "person",
+    "ref_id": "9469ffd9-baa7-5220-b58a-bfbd63b16345",
+    "quantity": null,
+    "unit": null,
+    "attrs": null,
+    "working_zone": null,
+    "crew_id": null
+   },
+   {
+    "id": "e6bc5b24-655e-5625-bd5a-2851420fb464",
+    "intervention_id": "bb27f99c-233e-5c68-bc90-9c36affe6344",
+    "role": "tool",
+    "ref_type": "equipment",
+    "ref_id": "cacd6f66-3630-54a7-8327-325d60bd20c1",
+    "quantity": null,
+    "unit": null,
+    "attrs": null,
+    "working_zone": null,
+    "crew_id": null
+   },
+   {
+    "id": "e7069f60-e416-5f25-affe-09cf6e48a15f",
+    "intervention_id": "52df8312-fd6c-516f-a7e8-a1da47505e77",
+    "role": "doer",
+    "ref_type": "person",
+    "ref_id": "4e49fabd-2f96-56d6-b9ec-24f0a6b1bbc3",
+    "quantity": null,
+    "unit": null,
+    "attrs": null,
+    "working_zone": null,
+    "crew_id": null
+   },
+   {
+    "id": "ec0878e6-c93f-5956-9613-1265fb2b5ae5",
+    "intervention_id": "ce0019a1-a627-5582-899e-0496dd6db107",
+    "role": "doer",
+    "ref_type": "person",
+    "ref_id": "1e6ba3c6-3ac6-5325-9bc6-8366ee2c10dd",
+    "quantity": null,
+    "unit": null,
+    "attrs": null,
+    "working_zone": null,
+    "crew_id": null
+   },
+   {
+    "id": "ec55d74f-a44a-5f30-bae4-93995ada68e0",
+    "intervention_id": "6f62196f-14c5-50f8-b7ad-b128c3d4ae08",
+    "role": "tool",
+    "ref_type": "equipment",
+    "ref_id": "dcb710c6-cfc2-5a89-963b-d2a07713b4da",
+    "quantity": null,
+    "unit": null,
+    "attrs": null,
+    "working_zone": null,
+    "crew_id": null
+   },
+   {
+    "id": "f3ac812d-1ec2-5dc8-8ddb-983c719d6e76",
+    "intervention_id": "dfa8c884-0906-55f4-a173-947b375c390b",
+    "role": "tool",
+    "ref_type": "equipment",
+    "ref_id": "dcb710c6-cfc2-5a89-963b-d2a07713b4da",
+    "quantity": null,
+    "unit": null,
+    "attrs": null,
+    "working_zone": null,
+    "crew_id": null
+   },
+   {
+    "id": "f3c929bc-7730-59bc-9d55-ba955bd7d6db",
+    "intervention_id": "dfa8c884-0906-55f4-a173-947b375c390b",
+    "role": "target",
+    "ref_type": "land_parcel",
+    "ref_id": "769a2a50-a673-5942-8ec8-d3542454348c",
+    "quantity": 2091.1,
+    "unit": "square_meter",
+    "attrs": null,
+    "working_zone": "SRID=4326;MULTIPOLYGON (((-0.76454434 45.83073663, -0.76421177 45.83099944, -0.76401945 45.83116714, -0.76370953 45.83094764, -0.76422532 45.83052873, -0.76454434 45.83073663)))",
+    "crew_id": null
+   }
+  ],
+  "stock_movements": [
+   {
+    "id": "30c4c27f-f862-59d0-9afd-1cf0399077b2",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "lot_id": "5d4e92bc-92f2-57a6-9f17-93226f27693d",
+    "place_id": "c18f2b13-fb9c-5538-a32b-6cc8481973bd",
+    "container_id": null,
+    "quantity": -86.079,
+    "unit": "Tonne",
+    "cause": "intervention",
+    "intervention_id": "68eac4d0-6a73-5b67-8c04-2bddfd16c5ed",
+    "occurred_at": "2026-02-16T08:00:00+01:00",
+    "created_at": "2026-02-16T08:00:00+01:00"
+   },
+   {
+    "id": "78cdd999-28e3-5134-9889-b4183ae8b611",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "lot_id": "eb25b34e-d2ec-529f-8bfd-0ca7cd567556",
+    "place_id": "c18f2b13-fb9c-5538-a32b-6cc8481973bd",
+    "container_id": null,
+    "quantity": 6.5,
+    "unit": "Litre",
+    "cause": "purchase",
+    "intervention_id": null,
+    "occurred_at": "2026-04-14T08:00:00+02:00",
+    "created_at": "2026-04-14T08:00:00+02:00"
+   },
+   {
+    "id": "81bc30fb-4445-5b4c-82d4-a165c892bf53",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "lot_id": "eb25b34e-d2ec-529f-8bfd-0ca7cd567556",
+    "place_id": "c18f2b13-fb9c-5538-a32b-6cc8481973bd",
+    "container_id": null,
+    "quantity": -6.5,
+    "unit": "Litre",
+    "cause": "intervention",
+    "intervention_id": "6f62196f-14c5-50f8-b7ad-b128c3d4ae08",
+    "occurred_at": "2026-04-24T08:00:00+02:00",
+    "created_at": "2026-04-24T08:00:00+02:00"
+   },
+   {
+    "id": "917c6afc-8cda-5187-9d90-64f8a60958bc",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "lot_id": "e487f80c-8f13-5fba-8bff-eb4c94b78a64",
+    "place_id": "c18f2b13-fb9c-5538-a32b-6cc8481973bd",
+    "container_id": null,
+    "quantity": 268.37,
+    "unit": "Quintal",
+    "cause": "intervention",
+    "intervention_id": "bb27f99c-233e-5c68-bc90-9c36affe6344",
+    "occurred_at": "2026-07-03T11:30:00+02:00",
+    "created_at": "2026-07-03T11:30:00+02:00"
+   },
+   {
+    "id": "a32fc218-34af-502a-b9db-140a665a16a3",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "lot_id": "639b71f5-d347-544c-a634-b1098fc2b7bb",
+    "place_id": "c18f2b13-fb9c-5538-a32b-6cc8481973bd",
+    "container_id": null,
+    "quantity": -1218.841,
+    "unit": "Kilogramme",
+    "cause": "intervention",
+    "intervention_id": "56be0fb6-9b1c-5729-a1f5-4f29e7a72d6f",
+    "occurred_at": "2026-04-10T08:00:00+02:00",
+    "created_at": "2026-04-10T08:00:00+02:00"
+   },
+   {
+    "id": "c97b5c56-4406-5bd2-ba56-25bb175addd8",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "lot_id": "5d4e92bc-92f2-57a6-9f17-93226f27693d",
+    "place_id": "c18f2b13-fb9c-5538-a32b-6cc8481973bd",
+    "container_id": null,
+    "quantity": -529.407,
+    "unit": "Tonne",
+    "cause": "intervention",
+    "intervention_id": "dfa8c884-0906-55f4-a173-947b375c390b",
+    "occurred_at": "2026-03-04T08:00:00+01:00",
+    "created_at": "2026-03-04T08:00:00+01:00"
+   },
+   {
+    "id": "eeb572ce-8f47-5393-b316-9b94f42ba2c6",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "lot_id": "639b71f5-d347-544c-a634-b1098fc2b7bb",
+    "place_id": "c18f2b13-fb9c-5538-a32b-6cc8481973bd",
+    "container_id": null,
+    "quantity": 1218.841,
+    "unit": "Kilogramme",
+    "cause": "purchase",
+    "intervention_id": null,
+    "occurred_at": "2026-03-31T08:00:00+02:00",
+    "created_at": "2026-03-31T08:00:00+02:00"
+   }
+  ],
+  "tracker_bindings": [
+   {
+    "id": "0a29b681-b3df-5614-9c2d-41044dcc833e",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "equipment_id": "dcb710c6-cfc2-5a89-963b-d2a07713b4da",
+    "source": "traccar",
+    "device_id": "demo-trac_745",
+    "valid": "[\"2022-12-31 23:00:00+00\",)"
+   },
+   {
+    "id": "60ff135e-a8c3-5f81-a50e-0e162fb1a98e",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "equipment_id": "57fdcc39-7f77-576d-afe4-56540bac10e8",
+    "source": "traccar",
+    "device_id": "demo-claas_98_sl",
+    "valid": "[\"2022-12-31 23:00:00+00\",)"
+   },
+   {
+    "id": "cd5eb8c3-3b2a-5df1-a000-87c543d85714",
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "equipment_id": "5d6bd4c6-d813-5c3b-b4de-460236873fd7",
+    "source": "traccar",
+    "device_id": "demo-trac_r110",
+    "valid": "[\"2022-12-31 23:00:00+00\",)"
+   }
+  ]
+ }
+}

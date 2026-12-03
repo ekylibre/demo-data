@@ -1,0 +1,73 @@
+# Hypothèses chiffrées de la campagne en cours (exercice N = année de
+# référence) pour Lyvre, en plus des CSV d'alamano. Montants HT en euros.
+
+milk:
+  # Ventes mensuelles de lait (alamano/sales.csv) : les mois absents de
+  # l'année de référence sont complétés sur le modèle du dernier mois présent.
+  entity: TERRILACTI
+  account: "7012"
+  vat_rate: "5.5"
+  payment_days: 0          # payé le jour de la facture (compte courant coopérative)
+
+grain_sales:
+  # Ventes des récoltes de la campagne (part `sold` de articles.yml) :
+  # facture 20 jours après la fin de la récolte, réglée à 30 jours. Chaque jour de
+  # récolte part chez l'acheteur sur un bon de livraison sans prix (module Livraisons
+  # de Lyvre) ; la facture regroupe les bons, au prix du catalogue.
+  account: "7011"
+  vat_rate: "5.5"
+  invoice_after_days: 20
+  payment_days: 30
+
+input_purchases:
+  # Achats d'intrants : une facture par fournisseur et par mois de livraison
+  # (livraison 10 jours avant le premier usage), réglée à 45 jours.
+  accounts: {seed: "60112", fertilizer: "60111", phyto: "60113"}
+  vat_rate: "10"
+  payment_days: 45
+
+purchases_accounts:
+  # Comptes des achats d'alamano/purchases.csv par variante.
+  electricite: "60613"
+  frais_bancaires: "6278"
+  frais_reparation: "6155"
+  ass_rc: "6161"
+  ass_mat: "6161"
+  ass_bat: "6161"
+  abonnement_internet: "626"
+  loc_tank_lait: "6132"
+  milk_taxe: "6378"
+
+investment:
+  # Un investissement de l'année, pour montrer un amortissement en cours.
+  - {date: "2026-03-12", entity: DELTI SUD, invoice: "2026-0312-BIN", label: "Bineuse 6 rangs à guidage caméra",
+     untaxed: 14500.00, vat_rate: "20", account: "2154", duration_years: 7, in_service: "2026-04-01"}
+
+rents:
+  # Fermages de l'année, sans TVA, payés à la Saint-Martin.
+  - {date: "2026-11-11", entity: SCI Chênes verts, invoice: "FERMAGE-2026", label: "Fermage annuel", untaxed: 9850.00,
+     account: "6131", vat_rate: "0", payment_days: 0}
+
+msa:
+  # Cotisations sociales des exploitants (appels trimestriels).
+  entity: MSA 17
+  quarters: [{date: "2026-01-15", amount: 4850.00}, {date: "2026-04-15", amount: 4850.00},
+             {date: "2026-07-15", amount: 4850.00}, {date: "2026-10-15", amount: 4850.00}]
+
+aids:
+  # Aides PAC de l'année (ASP) : avance en octobre, solde en décembre. `scheme` : dispositif de Lyvre
+  # (data/aids/schemes.yml), qui fixe la nature et le compte du dossier.
+  entity: ASP
+  campaign_label: "PAC"
+  items:
+    - {label: "Aide de base au revenu (ABR)", scheme: basic_income, amount: 19800.00, paid_on: "2026-10-16", account: "745"}
+    - {label: "Paiement redistributif", scheme: redistributive, amount: 4300.00, paid_on: "2026-10-16", account: "745"}
+    - {label: "Écorégime (niveau supérieur)", scheme: eco_scheme, amount: 7400.00, paid_on: "2026-12-15", account: "745"}
+    - {label: "Aide aux vaches laitières", scheme: coupled_animal, amount: 5600.00, paid_on: "2026-12-15", account: "743"}
+
+herd:
+  # Cheptel laitier au 1er janvier de l'année de référence (D-7 : seulement dans Lyvre).
+  - {label: "Vaches laitières", quantity: 62, unit: tête, unit_value: 1350.00, account: "3112"}
+  - {label: "Génisses de plus de 2 ans", quantity: 18, unit: tête, unit_value: 1100.00, account: "3112"}
+  - {label: "Génisses de 1 à 2 ans", quantity: 20, unit: tête, unit_value: 750.00, account: "3112"}
+  - {label: "Veaux de moins d'un an", quantity: 24, unit: tête, unit_value: 260.00, account: "3113"}

@@ -1,0 +1,29 @@
+[
+ {
+  "id": "ad8b6bde-f105-5c6e-82c6-46a8660d7fb3",
+  "article": "ART-PROD-BLE",
+  "name": "Blé tendre",
+  "unit": "q",
+  "unit_price": "21.00",
+  "vat_rate": "5.5",
+  "account": "7011"
+ },
+ {
+  "id": "670597c4-0bad-58a1-ac42-b73ba5813574",
+  "article": "ART-PROD-SOJA",
+  "name": "Soja",
+  "unit": "q",
+  "unit_price": "42.00",
+  "vat_rate": "5.5",
+  "account": "7011"
+ },
+ {
+  "id": "58205b1f-188d-55db-8216-3be20b01eba3",
+  "article": "ART-PROD-TOURNESOL",
+  "name": "Tournesol",
+  "unit": "q",
+  "unit_price": "44.00",
+  "vat_rate": "5.5",
+  "account": "7011"
+ }
+]

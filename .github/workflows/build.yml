@@ -1,0 +1,47 @@
+# Contrôle du jeu de démo unifié (W1.8) : tests, régénération à l'identique, validation.
+# Secret DEMO_FORBIDDEN_NAMES : noms qui ne doivent jamais apparaître dans les fichiers publiés
+# (une valeur par ligne ou séparées par « ; ») ; le journal n'affiche que leur numéro.
+name: build
+
+on:
+  push:
+    branches: [master, main, "feature/**"]
+    tags: ["*"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+      - name: Dépendances
+        run: uv sync --frozen
+      - name: Tests
+        run: uv run pytest -q
+      - name: Régénération
+        run: uv run bin/build.py
+      - name: Fichiers générés à jour
+        run: |
+          if [ -n "$(git status --porcelain -- ref lyvre fourmy aiffel demo-data.yml)" ]; then
+            git status --short -- ref lyvre fourmy aiffel demo-data.yml
+            echo "::error::Les fichiers générés diffèrent : lancer « uv run bin/build.py » et committer."
+            exit 1
+          fi
+      - name: Validation
+        env:
+          DEMO_FORBIDDEN_NAMES: ${{ secrets.DEMO_FORBIDDEN_NAMES }}
+        run: uv run bin/validate.py
+      - name: Étiquette = version du manifeste
+        if: startsWith(github.ref, 'refs/tags/')
+        run: |
+          version="$(sed -n 's/^version: *//p' demo-data.yml)"
+          if [ "$version" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::Étiquette $GITHUB_REF_NAME, mais demo-data.yml dit $version : les démos vérifient la version chargée."
+            exit 1
+          fi

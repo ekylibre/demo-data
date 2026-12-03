@@ -1,0 +1,31 @@
+# Catalogue des articles de la démo : intrants (repris des codes produit
+# d'alamano/matters.csv) et récoltes. Codes AMM et références Lexicon publics
+# (registre E-Phy). Prix HT en euros par unité d'achat ou de vente.
+#
+# kind : seed, fertilizer, phyto, harvest, other (natures d'articles de Fourmy).
+# purchase : unité et prix d'achat, pour les factures d'achat de Lyvre.
+inputs:
+  WHEAT_SEED_RUBISKO:   {name: Semence de blé tendre Rubisko, kind: seed, unit: kilogram, price: 0.62, supplier: CHARENTES ELLIANCE}
+  ZEA_SEED_SHANNON:     {name: Semence de maïs Shannon (dose 50 000 grains), kind: seed, unit: kilogram, price: 9.80, supplier: CHARENTES ELLIANCE}
+  SOY_SEED:             {name: Semence de soja, kind: seed, unit: kilogram, price: 1.35, supplier: CHARENTES ELLIANCE}
+  SUNFLOWER_01:         {name: Semence de tournesol, kind: seed, unit: kilogram, price: 21.00, supplier: CHARENTES ELLIANCE}
+  LUCERNE_SEED:         {name: Semence de luzerne Neovia, kind: seed, unit: kilogram, price: 7.50, supplier: CHARENTES ELLIANCE}
+  PRAIRIE_SEED:         {name: Semence de prairie RGA trèfle blanc, kind: seed, unit: kilogram, price: 6.20, supplier: CHARENTES ELLIANCE}
+  METEIL_SEED:          {name: Semence de méteil triticale pois, kind: seed, unit: kilogram, price: 0.78, supplier: CHARENTES ELLIANCE}
+  AMMO_33:              {name: "Ammonitrate 33,5", kind: fertilizer, unit: kilogram, price: 0.42, lexicon_ref: ammonitrate_33, supplier: CHARENTES ELLIANCE}
+  NP_18_46:             {name: Phosphate d'ammoniaque 18-46, kind: fertilizer, unit: kilogram, price: 0.71, supplier: CHARENTES ELLIANCE}
+  FUMIER:               {name: Fumier de bovins de l'exploitation, kind: fertilizer, unit: ton, price: null, lexicon_ref: cowshed_cattle_manure}
+  MEXTRA:               {name: Mextra, kind: phyto, unit: liter, price: 38.50, amm: "9700173", lexicon_ref: 9700173_mextra, supplier: CHARENTES ELLIANCE}
+  ATLANTIS_WG:          {name: Atlantis WG, kind: phyto, unit: kilogram, price: 92.00, amm: "2010419", lexicon_ref: 2010419_atlantis_wg, supplier: CHARENTES ELLIANCE}
+  AVIATOR_XPRO:         {name: Aviator Xpro, kind: phyto, unit: liter, price: 61.00, amm: "2110178", lexicon_ref: 2110178_aviator_xpro, supplier: CHARENTES ELLIANCE}
+  CALLISTO:             {name: Callisto, kind: phyto, unit: liter, price: 45.80, amm: "9900047", lexicon_ref: 9900047_callisto, supplier: CHARENTES ELLIANCE}
+  BROMOTRIL_225:        {name: Bromotril 225, kind: phyto, unit: liter, price: 55.00, amm: "8700012", lexicon_ref: 8700012_bromotril_225, supplier: CHARENTES ELLIANCE}
+  AXIAL_PRATIC:         {name: Axial Pratic, kind: phyto, unit: liter, price: 23.30, amm: "2100138", lexicon_ref: 2100138_axial_pratic, supplier: CHARENTES ELLIANCE}
+harvests:
+  PROD-BLE:             {name: Blé tendre, kind: harvest, unit: quintal, sale_price: 21.00, buyer: CHARENTES ELLIANCE, sold: 0.85}
+  PROD-SOJA:            {name: Soja, kind: harvest, unit: quintal, sale_price: 42.00, buyer: CHARENTES ELLIANCE, sold: 1.0}
+  PROD-TOURNESOL:       {name: Tournesol, kind: harvest, unit: quintal, sale_price: 44.00, buyer: CHARENTES ELLIANCE, sold: 1.0}
+  PROD-MAIS-ENSILAGE:   {name: Maïs ensilage, kind: harvest, unit: ton, sale_price: null}
+  PROD-FOIN-LUZERNE:    {name: Foin de luzerne, kind: harvest, unit: ton, sale_price: null}
+  PROD-FOIN-PRAIRIE:    {name: Foin de prairie, kind: harvest, unit: ton, sale_price: null}
+  PROD-METEIL:          {name: Méteil grain, kind: harvest, unit: quintal, sale_price: null}

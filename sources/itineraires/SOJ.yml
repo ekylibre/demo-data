@@ -1,0 +1,23 @@
+crop: SOJ
+name: Soja
+species: glycine_max
+nature: field_crop
+phyto_crop: "58001"
+steps:
+  - {procedure: superficial_plowing, label: Faux semis, window: [04-01, 04-20], hours_per_ha: 0.5, tools: [TRAC_745, PLOW_03], doers: [AJ]}
+  - procedure: sowing
+    label: Semis soja 550 000 grains/ha
+    window: [05-01, 05-20]
+    hours_per_ha: 0.6
+    tools: [TRAC_533, SEM_01]
+    doers: [DJ]
+    inputs: [{article: SOY_SEED, dose: 80, unit: kilogram_per_hectare}]
+  - {procedure: hoeing, label: Binage, window: [06-01, 06-15], hours_per_ha: 0.6, tools: [TRAC_745, PLOW_07], doers: [AJ]}
+  - {procedure: hoeing, label: Second binage, window: [06-20, 07-05], hours_per_ha: 0.6, tools: [TRAC_745, PLOW_07], doers: [AJ], share: 0.6}
+  - procedure: harvesting
+    label: Récolte soja
+    window: [09-25, 10-15]
+    hours_per_ha: 0.6
+    tools: [CLAAS_98_SL, REM_18]
+    doers: [DJ]
+    outputs: [{article: PROD-SOJA, yield: 30, unit: quintal_per_hectare, spread: 0.15}]

@@ -1,0 +1,90 @@
+[
+ {
+  "name": "année de référence : rien ne bouge",
+  "today": "2026-12-02",
+  "source": "2026-07-15",
+  "delta": 0,
+  "expected": "2026-07-15",
+  "future": false
+ },
+ {
+  "name": "un an plus tard",
+  "today": "2027-03-15",
+  "source": "2026-07-15",
+  "delta": 1,
+  "expected": "2027-07-15",
+  "future": true
+ },
+ {
+  "name": "passé lointain décalé",
+  "today": "2027-03-15",
+  "source": "2024-01-31",
+  "delta": 1,
+  "expected": "2025-01-31",
+  "future": false
+ },
+ {
+  "name": "année antérieure (rechargement d'une démo figée)",
+  "today": "2025-06-01",
+  "source": "2026-03-01",
+  "delta": -1,
+  "expected": "2025-03-01",
+  "future": false
+ },
+ {
+  "name": "29 février vers une année non bissextile",
+  "today": "2025-06-01",
+  "source": "2024-02-29",
+  "delta": -1,
+  "expected": "2023-02-28",
+  "future": false
+ },
+ {
+  "name": "29 février vers une année bissextile",
+  "today": "2030-06-01",
+  "source": "2024-02-29",
+  "delta": 4,
+  "expected": "2028-02-29",
+  "future": false
+ },
+ {
+  "name": "veille du jour du chargement",
+  "today": "2027-03-15",
+  "source": "2026-03-14",
+  "delta": 1,
+  "expected": "2027-03-14",
+  "future": false
+ },
+ {
+  "name": "jour du chargement : pas dans le futur",
+  "today": "2027-03-15",
+  "source": "2026-03-15",
+  "delta": 1,
+  "expected": "2027-03-15",
+  "future": false
+ },
+ {
+  "name": "lendemain du chargement",
+  "today": "2027-03-15",
+  "source": "2026-03-16",
+  "delta": 1,
+  "expected": "2027-03-16",
+  "future": true
+ },
+ {
+  "name": "passage d'année",
+  "today": "2027-01-02",
+  "source": "2025-12-31",
+  "delta": 1,
+  "expected": "2026-12-31",
+  "future": false
+ },
+ {
+  "name": "horodatage, heure conservée",
+  "today": "2027-03-15",
+  "source": "2026-03-10T08:30:00+01:00",
+  "delta": 1,
+  "expected": "2027-03-10T08:30:00+01:00",
+  "future": false
+ }
+]

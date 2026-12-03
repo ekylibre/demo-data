@@ -1,0 +1,50 @@
+code: GAEC-JOULIN
+name: GAEC JOULIN
+legal_form: GAEC
+siret: '32627372900011'
+siren: '326273729'
+vat_number: FR19326273729
+activity_code: 0111Z
+pacage: 017168772
+address:
+  line: 8 rue du bouil bleu
+  postal_code: '17250'
+  city: SAINT-PORCHAIRE
+  country: FR
+bank:
+  iban: FR7630001007941234567890185
+  bic: BDFEFRPPCCT
+  note: IBAN fictif (exemple de la Banque de France)
+associates:
+- first_name: Christian
+  last_name: JOULIN
+- first_name: Laurent
+  last_name: JOULIN
+- first_name: Dominique
+  last_name: JOULIN
+reference_year: 2026
+campaigns:
+- 2024
+- 2025
+- 2026
+fiscal_year:
+  start: 01-01
+  end: 12-31
+accounts:
+- email: demo@ekylibre.org
+  name: Visiteur de la démo
+  role: owner
+  password: demo-gaec-joulin
+  use: 'visiteurs (Lyvre : utilisateur ; Fourmy : propriétaire)'
+- email: ouvrier@ekylibre.org
+  name: Ouvrier de la démo
+  role: worker
+  password: demo-gaec-joulin
+  use: vue terrain de Fourmy (F5)
+- email: duke@demo.ekylibre.org
+  name: Duke (assistant d'Aiffel)
+  role: service
+  password: null
+  use: compte de service d'Aiffel, clé d'API lue dans Infisical (P-10)
+license: CC-BY-SA-4.0
+attribution: Jeu de démonstration GAEC JOULIN, Ekylibre (github.com/ekylibre/demo-data), CC-BY-SA 4.0

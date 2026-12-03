@@ -1,0 +1,54 @@
+version: 2026.12.0
+reference_year: 2026
+campaigns:
+- 2024
+- 2025
+- 2026
+farm:
+  code: GAEC-JOULIN
+  name: GAEC JOULIN
+license: CC-BY-SA-4.0
+date_shift: delta = année civile du jour (Europe/Paris) - reference_year ; ref/date-shift-cases.json
+contents:
+  ref:
+    path: ref/
+    format: demo-ref/1
+    sha256:
+      date-shift-cases.json: 377ca475924afc971f928807fbbc0d9732888095db8531f08e756ee93099b3d6
+      farm.yml: fe2a079414379b487991bd4e8b942817dab1004ec1475d46bd8e73ccd524e148
+      ids.csv: 2a702637a6d8fb376780b0e7472f9bcbc4ee527133384ac68002533090d45efa
+  lyvre:
+    path: lyvre/
+    format: lyvre-demo/1
+    sha256:
+      expected.json: 7d2dc7f2ff0d0937f0244f52b19da4f59e975deee362420639a702d088c5b150
+      fec/FEC20241231.txt: dcefab7a48d158a3b7d60fd3db04ee1d806c557a82007e139feee5e5f362b226
+      fec/FEC20251231.txt: 89019b6f21999a27ef8d4d147b129e62e55b6899d17c2a82a7eafdb24c1bd2ea
+      n/aids.json: 4ad77f253801d232484660168c22e31030a5aff1de30eb5557ed29a54583d9b8
+      n/assets.json: 6ce0c45a31e9402f964c11ba9d1337fc090515696d1ebd31bfd0015380667b28
+      n/deliveries.json: 96034063b63c1539778f2f6cca8ea53c87f3eaff08e4897e0dbd14f7cf3eff35
+      n/entities.json: 2974b7f282dd1f95513dc6af7afbf30a799d5834a3e9a7be38ee2d808c3dcf3c
+      n/entries.json: 0ef74cdefe02d59af7795000581abdbae45f89de3a68b7e7dc37aa073d93fdee
+      n/products.json: c67328a5b720057d80421f1616ff9fe5e2a192a9fbbd7160a5558908fc34164c
+      n/purchases.json: 3c7d32c8611d9a20f016c3844fdb4b7747ae405124f6a132fcfac919840263ce
+      n/sales.json: 07fff347c1a188817246c39a36361af2b5dc8f48502480e223f7cc45e84e4974
+      n/stock.json: 40e94a5e537e1bc9be528b6327363bc93bdd77cb39fd503116faafcca4ec8e1c
+      profile.json: 856f028744f23b5b9bf380a4b702faaee82cdd39a963f90bc64eecd9071ceb12
+  fourmy:
+    path: fourmy/
+    format: fourmy-fixture/1
+    sha256:
+      gaec-joulin.json: dcd1d665ef0e0ca2bd1c7a2f4f25badd5ac693df8deb34c3784846c884ef3e57
+      mini/gaec-joulin.json: e43f8dced61c720fc3fd716cc7cfc26d596f6af3734ae57a41cf685053958b35
+      mini/positions.csv: 70bb7f95b467ceb31fc330a9c68f180644cf55815ed58824bfe96615c0c9e914
+      positions.csv: f6cd0e92f6938e5655deebfd8dd0bc85af2171949e0447137b978a591af0421a
+  aiffel:
+    path: aiffel/
+    format: aiffel-demo/1
+    sha256:
+      farm.yml: 5867135596c994d09a0a2ae06b4c5835e6be07b6db4666ae49f6b0e4954a8e7e
+expected:
+  parcels: 28
+  hectares: 112.1
+  interventions: 167
+  positions: 62964
