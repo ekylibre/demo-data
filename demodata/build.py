@@ -44,9 +44,9 @@ def generate(root: Path = ROOT) -> dict[str, str]:
     fixture, positions = emit_fourmy.build(agro, src, reg)
     files["fourmy/gaec-joulin.json"] = to_json(fixture)
     files[f"fourmy/{emit_fourmy.POSITIONS_FILE}"] = to_csv(positions, emit_fourmy.POSITION_COLUMNS)
-    mini, _ = emit_fourmy.build(agro, src, Registry(), mini=True)
+    mini, mini_positions = emit_fourmy.build(agro, src, Registry(), mini=True)
     files["fourmy/mini/gaec-joulin.json"] = to_json(mini)
-    files["fourmy/mini/positions.csv"] = to_csv([], emit_fourmy.POSITION_COLUMNS)
+    files["fourmy/mini/positions.csv"] = to_csv(mini_positions, emit_fourmy.POSITION_COLUMNS)
 
     for name, content in emit_lyvre.build(agro, src, reg).items():
         files[f"lyvre/{name}"] = content

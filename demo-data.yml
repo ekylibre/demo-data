@@ -37,8 +37,8 @@ contents:
     format: fourmy-fixture/1
     sha256:
       gaec-joulin.json: dcd1d665ef0e0ca2bd1c7a2f4f25badd5ac693df8deb34c3784846c884ef3e57
-      mini/gaec-joulin.json: 180bf18de46d985fd67bd0b56b46f3f2b7f8527e4dcbe936d37e7981458bbaba
-      mini/positions.csv: fdec3ad08539e05084f718b944e050198cc8d06e481197a0d12eacf8dc83d208
+      mini/gaec-joulin.json: e43f8dced61c720fc3fd716cc7cfc26d596f6af3734ae57a41cf685053958b35
+      mini/positions.csv: 70bb7f95b467ceb31fc330a9c68f180644cf55815ed58824bfe96615c0c9e914
       positions.csv: f6cd0e92f6938e5655deebfd8dd0bc85af2171949e0447137b978a591af0421a
   aiffel:
     path: aiffel/

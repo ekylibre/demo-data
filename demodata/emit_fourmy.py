@@ -31,6 +31,7 @@ REF_TYPES = {"target": "land_parcel", "input": "article", "output": "article", "
 STORE = "S05_D06"  # Aire de stockage fourrage et matériel : lieu des mouvements de stock
 TRACKED_CAMPAIGN = CAMPAIGNS[-1]
 POSITIONS_FILE = "positions.csv"
+MINI_POSITIONS = 300
 POSITION_COLUMNS = ["binding_id", "time", "lon", "lat", "speed", "heading", "working"]
 
 DATE_COLUMNS = {
@@ -79,10 +80,14 @@ def build(agro: Agronomy, src: Sources, reg: Registry, mini: bool = False) -> tu
     farm_id = reg.add("ferme", FARM_CODE, FARM_NAME)
     base = {"farm_id": farm_id, "created_at": CREATED, "updated_at": CREATED}
     t: dict[str, list[dict]] = {}
-    parcels = dict(list(agro.parcels.items())[:5]) if mini else agro.parcels
-    interventions = [i for i in agro.interventions if set(i.targets()) <= parcels.keys()]
     if mini:
-        interventions = interventions[:10]
+        # Dix chantiers de la campagne en cours (traces GPS, et selon la date du chargement, à venir) et leurs parcelles.
+        current = [i for i in agro.interventions if i.campaign == CAMPAIGNS[-1]]
+        interventions = current[::max(1, len(current) // 10)][:10]
+        codes = {c for i in interventions for c in i.targets()}
+        parcels = {k: v for k, v in agro.parcels.items() if k in codes}
+    else:
+        parcels, interventions = agro.parcels, agro.interventions
 
     company = src.manifest["company"]
     naf = str(company["activity_code"])
@@ -194,8 +199,9 @@ def build(agro: Agronomy, src: Sources, reg: Registry, mini: bool = False) -> tu
     t["stock_movements"] += _purchases(agro, farm_id, store, interventions)
 
     t["tracker_bindings"], positions = [], []
-    if not mini:
-        positions = _tracks(agro, src, farm_id, interventions, known_equipment, t)
+    positions = _tracks(agro, src, farm_id, interventions, known_equipment, t)
+    if mini:
+        positions = positions[:MINI_POSITIONS]
 
     t = {k: sorted(v, key=_sort_key(k)) for k, v in t.items()}
     return {
