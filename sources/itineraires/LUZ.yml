@@ -3,6 +3,7 @@ name: Luzerne
 species: medicago_sativa
 nature: grassland
 phyto_crop: "54501"
+lexicon_production: alfalfa            # production de référence Lexicon (IFT de Fourmy)
 steps:
   - {procedure: superficial_plowing, label: Préparation du sol, year: -1, window: [08-01, 08-20], hours_per_ha: 0.5, tools: [TRAC_745, PLOW_03], doers: [AJ], when: first_year}
   - procedure: sowing

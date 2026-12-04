@@ -11,6 +11,11 @@ address:
   postal_code: '17250'
   city: SAINT-PORCHAIRE
   country: FR
+  insee_code: '17387'
+  location:
+    lat: 45.827801
+    lon: -0.783794
+    source: BAN, housenumber, score 0,946 (04/12/2026)
 bank:
   iban: FR7630001007941234567890185
   bic: BDFEFRPPCCT

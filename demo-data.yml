@@ -1,4 +1,4 @@
-version: 2026.12.0
+version: 2026.12.1
 reference_year: 2026
 campaigns:
 - 2024
@@ -15,7 +15,7 @@ contents:
     format: demo-ref/1
     sha256:
       date-shift-cases.json: 377ca475924afc971f928807fbbc0d9732888095db8531f08e756ee93099b3d6
-      farm.yml: fe2a079414379b487991bd4e8b942817dab1004ec1475d46bd8e73ccd524e148
+      farm.yml: 75d6ebda495b065ae24560526d072935022544e83de26600409fb201b76d164e
       ids.csv: 2a702637a6d8fb376780b0e7472f9bcbc4ee527133384ac68002533090d45efa
   lyvre:
     path: lyvre/
@@ -38,8 +38,8 @@ contents:
     path: fourmy/
     format: fourmy-fixture/1
     sha256:
-      gaec-joulin.json: dcd1d665ef0e0ca2bd1c7a2f4f25badd5ac693df8deb34c3784846c884ef3e57
-      mini/gaec-joulin.json: e43f8dced61c720fc3fd716cc7cfc26d596f6af3734ae57a41cf685053958b35
+      gaec-joulin.json: b6e164ac02302fb33db956c4955c136a24ee46b4dded73383350d2cdfbbf2a85
+      mini/gaec-joulin.json: b522bbd1ff8be8c19ab2d48f57ca70b56cdb92bbb7ee99a49a70b9d93cc7680d
       mini/positions.csv: 70bb7f95b467ceb31fc330a9c68f180644cf55815ed58824bfe96615c0c9e914
       positions.csv: f6cd0e92f6938e5655deebfd8dd0bc85af2171949e0447137b978a591af0421a
   aiffel:

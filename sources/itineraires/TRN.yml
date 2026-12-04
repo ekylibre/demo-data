@@ -3,6 +3,7 @@ name: Tournesol
 species: helianthus_annuus
 nature: field_crop
 phyto_crop: "59001"
+lexicon_production: sunflower            # production de référence Lexicon (IFT de Fourmy)
 steps:
   - {procedure: plowing, label: Labour, window: [02-20, 03-10], hours_per_ha: 1.2, tools: [TRAC_R110, PLOW_02], doers: [AJ]}
   - {procedure: seedbed_preparing, label: Préparation du lit de semence, window: [03-15, 04-01], hours_per_ha: 0.5, tools: [TRAC_745, PLOW_05], doers: [CJ]}

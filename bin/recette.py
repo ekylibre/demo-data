@@ -10,6 +10,10 @@ Aucun appel au modèle d'IA : la réponse de Duke elle-même se juge avec `pytho
 
 Adresses : `LYVRE_DEMO_URL`, `FOURMY_DEMO_URL`, `AIFFEL_DEMO_URL` (défaut `https://demo.<outil>.org`). Versions
 chargées (US-4) : avec `LYVRE_DEMO_ADMIN_TOKEN` et `AIFFEL_DEMO_ADMIN_TOKEN`, sinon non vérifiées pour ces deux.
+Compléments de Fourmy (retours de test du 04/12/2026, « RT ») : avec `FOURMY_DEMO_ADMIN_TOKEN`, lus dans l'état
+du dernier chargement (`GET /api/v1/admin/demo/status` : comptes chargés, étapes d'après chargement) ; l'état est
+en mémoire du serveur, vide après un redémarrage (contrôles alors « non vérifié »). Sols, IFT et TVA de Fourmy ne
+sont exposés ni par le MCP ni par cet état : « non vérifié » tant que Fourmy ne les publie pas.
 Code de sortie 1 si un contrôle échoue ; les écarts connus (`écart`) ne font pas échouer.
 """
 from __future__ import annotations
@@ -287,6 +291,60 @@ def run(today: date, env: dict[str, str]) -> list[Check]:
             return "échec", detail
         return "ok", detail + (f" ; {name}" if name else "")
     check("US-7", f"La campagne N est l'année du jour ({n})", window)
+
+    # --- RT : compléments de Fourmy (retours de test de demo.fourmy.org) ---------------------------------
+    fixture = json.loads((ROOT / "fourmy" / "gaec-joulin.json").read_text("utf-8"))
+    state: dict = {}
+
+    def fourmy_state() -> dict:
+        if not state and env.get("FOURMY_DEMO_ADMIN_TOKEN"):
+            code, raw = _get((env.get("FOURMY_DEMO_URL") or "https://demo.fourmy.org").rstrip("/")
+                             + "/api/v1/admin/demo/status", {"Authorization": f"Bearer {env['FOURMY_DEMO_ADMIN_TOKEN']}"})
+            state.update(json.loads(raw) if code == 200 else {"state": f"HTTP {code}"})
+        return state
+
+    def loaded() -> tuple[str, str] | None:
+        """None si l'état du dernier chargement est lisible, sinon le résultat « non vérifié » à rendre."""
+        if not env.get("FOURMY_DEMO_ADMIN_TOKEN"):
+            return "non vérifié", "FOURMY_DEMO_ADMIN_TOKEN absent"
+        st = fourmy_state()
+        if st.get("state") != "done" or not st.get("result"):
+            return "non vérifié", f"état du dernier chargement : {st.get('state')} (vide après un redémarrage)"
+        return None
+
+    def photos():
+        if (skip := loaded()) is not None:
+            return skip
+        got = (state["result"].get("counts") or {}).get("person_photos")
+        want = fixture["meta"]["expected"]["counts"].get("person_photos", 0)
+        return ("ok" if got == want else "échec"), f"{got} photos chargées (attendu {want})"
+    check("RT", "Fourmy : photos de l'équipe", photos)
+
+    def headquarters():
+        if (skip := loaded()) is not None:
+            return skip
+        after = state.get("after") or {}
+        # La tâche IGN part du siège : Fourmy la refuse tant que le siège n'est pas placé.
+        if after.get("ignJob"):
+            return "ok", f"siège placé, préchargement IGN lancé (tâche {after['ignJob'][:8]})"
+        return "échec", "aucune tâche IGN après le chargement : siège non placé ? " + "; ".join(after.get("errors") or [])
+    check("RT", "Fourmy : siège placé et préchargement IGN", headquarters)
+
+    def copernicus():
+        if (skip := loaded()) is not None:
+            return skip
+        after = state.get("after") or {}
+        value = after.get("copernicus")
+        if value is None:
+            return "échec", "intégration non posée : FOURMY_DEMO_COPERNICUS_CLIENT_ID/SECRET absents de la stack"
+        return ("ok" if value else "échec"), "intégration posée" if value else "; ".join(after.get("errors") or [])
+    check("RT", "Fourmy : intégration Copernicus", copernicus)
+
+    soils = fixture["meta"].get("upserts", {}).get("parcel_soils", {}).get("count")
+    for label, why in ((f"Fourmy : types de sol ({soils} parcelles)", "fiches sol non exposées (MCP, état de démo)"),
+                       ("Fourmy : IFT des traitements calculés", "IFT non exposé (MCP, état de démo)"),
+                       ("Fourmy : TVA = ref/farm.yml et Lyvre", "TVA non exposée (MCP Fourmy ; Lyvre ne donne que le SIREN)")):
+        check("RT", label, lambda why=why: ("non vérifié", why))
     return checks
 
 

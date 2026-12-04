@@ -3,6 +3,7 @@ name: Soja
 species: glycine_max
 nature: field_crop
 phyto_crop: "58001"
+lexicon_production: soy            # production de référence Lexicon (IFT de Fourmy)
 steps:
   - {procedure: superficial_plowing, label: Faux semis, window: [04-01, 04-20], hours_per_ha: 0.5, tools: [TRAC_745, PLOW_03], doers: [AJ]}
   - procedure: sowing

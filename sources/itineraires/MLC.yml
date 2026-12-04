@@ -3,6 +3,7 @@ name: Méteil (triticale et pois)
 species: x_triticosecale
 nature: field_crop
 phyto_crop: "51004"
+lexicon_production: winter_triticale            # production de référence Lexicon (IFT de Fourmy)
 steps:
   - {procedure: plowing, label: Labour, year: -1, window: [10-01, 10-20], hours_per_ha: 1.2, tools: [TRAC_R110, PLOW_02], doers: [AJ]}
   - procedure: sowing

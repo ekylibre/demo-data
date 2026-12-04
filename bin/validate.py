@@ -6,6 +6,9 @@
 - manifeste : sommes SHA-256 de chaque fichier listé, aucun fichier généré oublié ;
 - ref : identifiants uniques, UUID v5 recalculables depuis le code ;
 - Fourmy : identifiants uniques, références résolues, comptes attendus, géométries valides, dates dans la fenêtre ;
+  compléments (retours de test) : une fiche sol du référentiel par parcelle, production de référence connue pour
+  chaque activité, photos JPEG < 2 Mio sans EXIF et licence présente, avatars conformes, siège placé,
+  TVA conforme au SIREN et identique dans ref/, Lyvre et Fourmy ;
 - Lyvre : FEC lisibles (18 colonnes), écritures équilibrées, agrégats égaux à expected.json, pièces de N cohérentes ;
 - confidentialité : aucun IBAN autre que celui de démo ; aucun des noms interdits (variable DEMO_FORBIDDEN_NAMES,
   une valeur par ligne ou séparées par « ; », fournie par un secret de la CI) dans les fichiers publiés.
@@ -30,12 +33,27 @@ import yaml  # noqa: E402
 from shapely import wkt  # noqa: E402
 
 from demodata import CAMPAIGNS, REFERENCE_YEAR  # noqa: E402
-from demodata.emit_ref import DEMO_IBAN  # noqa: E402
+from demodata.emit_ref import DEMO_IBAN, fr_vat_number  # noqa: E402
 from demodata.ids import uid  # noqa: E402
 
 GENERATED = ("ref", "lyvre", "fourmy", "aiffel")
 IBAN = re.compile(r"\bFR\d{2}[ ]?(?:\d{4}[ ]?){5}\d{3}\b")
 errors: list[str] = []
+
+# Référentiel des types de sol de Fourmy (@fourmy/fertilization-refs, NA_SOIL_TYPES, annexe 7 Nouvelle-Aquitaine).
+NA_SOIL_TYPES = {"argilo_calcaire", "sableux", "fond_vallee_terres_noires", "marais_argileux_sodiques", "limoneux",
+                 "terrasses_vallees", "sur_granite", "argileux_sablo_argileux"}
+# Productions de référence Lexicon admises pour les activités : présentes dans lexicon_production_ift de Fourmy
+# (relevé sur la démo le 04/12/2026). En ajouter une ici après l'avoir vérifiée dans ce référentiel.
+LEXICON_PRODUCTIONS = {"silage_corn", "winter_common_wheat", "meadow", "winter_triticale", "sunflower", "soy", "alfalfa"}
+# Contrat avatarWrite de Fourmy (packages/contracts/src/equipments.ts).
+AVATAR_TEMPLATES = {"tractor", "self_propelled", "sower", "rotary_harrow", "plough", "mounted_sprayer",
+                    "fertilizer_spreader", "disc_harrow", "roller", "mounted_tool", "trailed_tool", "trailed_sprayer",
+                    "trailer", "box"}
+AVATAR_METERS = {"lengthM", "widthM", "heightM", "wheelbaseM", "frontWheelDiameterM", "rearWheelDiameterM",
+                 "workingWidthM", "hitchOffsetM"}
+HEX_COLOR = re.compile(r"^#[0-9A-Fa-f]{6}$")
+MAX_PHOTO_BYTES = 2 * 1024 * 1024
 
 
 def check(cond: bool, message: str) -> None:
@@ -104,10 +122,55 @@ def fourmy(data: dict) -> None:
             key = (p["binding_id"], p["time"])
             check(p["binding_id"] in bindings and key not in seen, f"{name} : position {key} orpheline ou en double")
             seen.add(key)
+        fourmy_complements(name, fx)
     expected = data["expected"]
     fx = json.loads((ROOT / "fourmy" / "gaec-joulin.json").read_text(encoding="utf-8"))
     check(len(fx["tables"]["land_parcels"]) == expected["parcels"], "manifeste : nombre de parcelles")
     check(len(fx["tables"]["interventions"]) == expected["interventions"], "manifeste : nombre d'interventions")
+
+
+def fourmy_complements(name: str, fx: dict) -> None:
+    """Compléments des retours de test de demo.fourmy.org (04/12/2026)."""
+    tables, upserts, meta = fx["tables"], fx.get("upserts", {}), fx["meta"]
+    for table, info in meta.get("upserts", {}).items():
+        check(len(upserts.get(table, [])) == info["count"], f"{name} : upserts.{table} ≠ meta.upserts")
+    parcels = {p["id"] for p in tables["land_parcels"]}
+    soils = upserts.get("parcel_soils", [])
+    check({s["land_parcel_id"] for s in soils} == parcels and len(soils) == len(parcels),
+          f"{name} : une fiche sol par parcelle attendue ({len(soils)} pour {len(parcels)})")
+    for s in soils:
+        check(s["soil_type"] in NA_SOIL_TYPES and s["soil_type_region"] == "nouvelle-aquitaine",
+              f"{name} : type de sol {s['soil_type']!r} hors référentiel Nouvelle-Aquitaine")
+    for a in tables["activities"]:
+        check(a["reference"] in LEXICON_PRODUCTIONS, f"{name} : activité {a['name']} : référence {a['reference']!r} inconnue")
+    hq = upserts.get("farm_sites", [])
+    check(len(hq) == 1 and hq[0]["is_headquarters"], f"{name} : un siège attendu")
+    for site in hq:
+        point = wkt.loads(site["location"].split(";", 1)[1])
+        check(-5.5 < point.x < 10 and 41 < point.y < 51.5, f"{name} : siège hors de France ({point.x}, {point.y})")
+    photos = {p["id"]: p for p in tables.get("person_photos", [])}
+    for p in photos.values():
+        data = bytes.fromhex(p["bytes"][2:]) if p["bytes"].startswith("\\x") else b""
+        check(data[:3] == b"\xff\xd8\xff" and p["media_type"] == "image/jpeg", f"{name} : photo {p['id']} : JPEG attendu")
+        check(len(data) == p["size"] <= MAX_PHOTO_BYTES, f"{name} : photo {p['id']} : taille ({p['size']})")
+        check(hashlib.sha256(data).hexdigest() == p["sha256"], f"{name} : photo {p['id']} : sha256")
+        check(b"Exif\x00\x00" not in data, f"{name} : photo {p['id']} : métadonnées EXIF présentes")
+    check(not photos or (ROOT / "sources" / "photos" / "LICENSE.md").exists(), "sources/photos/LICENSE.md absent")
+    for e in tables["equipments"]:
+        av = e.get("avatar")
+        if not av:
+            continue
+        check(av.get("template") in AVATAR_TEMPLATES, f"{name} : avatar de {e['name']} : gabarit inconnu")
+        check(all(0 < av[k] <= 60 for k in AVATAR_METERS if av.get(k) is not None)
+              and set(av) <= AVATAR_METERS | {"template", "colors", "logo"},
+              f"{name} : avatar de {e['name']} : champs ou dimensions hors contrat avatarWrite")
+        check(all(HEX_COLOR.match(c) for c in (av.get("colors") or {}).values()),
+              f"{name} : avatar de {e['name']} : couleur invalide")
+    farm = tables["farms"][0]
+    ref = yaml.safe_load((ROOT / "ref" / "farm.yml").read_text(encoding="utf-8"))
+    lyvre_vat = json.loads((ROOT / "lyvre" / "profile.json").read_text(encoding="utf-8"))["organization"]["vat_number"]
+    check(farm["vat_number"] == fr_vat_number(farm["siret"][:9]) == ref["vat_number"] == lyvre_vat,
+          f"{name} : TVA {farm['vat_number']} ≠ clé du SIREN, ref/farm.yml ou Lyvre ({lyvre_vat})")
 
 
 def lyvre() -> None:
