@@ -3,6 +3,7 @@ name: Prairie temporaire
 species: lolium_perenne
 nature: grassland
 phyto_crop: "57001"
+lexicon_production: meadow            # production de référence Lexicon (IFT de Fourmy)
 steps:
   - procedure: organic_fertilizing
     label: Épandage de fumier

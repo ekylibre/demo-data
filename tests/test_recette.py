@@ -28,3 +28,32 @@ def test_report_marks_each_status():
               recette.Check("US-3", "c", "échec")]
     text = recette.report(date(2026, 12, 3), checks)
     assert "✅ ok" in text and "⚠️ écart" in text and "❌ échec" in text and "03/12/2026" in text
+
+
+def _rt(monkeypatch, env, status):
+    """Contrôles « RT » de la recette, réseau simulé : les outils répondent 500, l'état admin vaut `status`."""
+    import json
+
+    monkeypatch.setattr(recette, "_post", lambda *a, **k: (500, b"{}"))
+    monkeypatch.setattr(recette, "_get", lambda url, *a, **k: (200, json.dumps(status).encode())
+                        if url.endswith("/admin/demo/status") else (404, b"{}"))
+    checks = recette.run(date(2026, 12, 4), {"LYVRE_DEMO_SERVICE_KEY": "x", "FOURMY_DEMO_API_KEY": "x", **env})
+    return {c.label: c for c in checks if c.story == "RT"}
+
+
+def test_rt_sans_jeton_admin_non_verifie(monkeypatch):
+    rt = _rt(monkeypatch, {}, {})
+    assert rt and all(c.status == "non vérifié" for c in rt.values())
+
+
+def test_rt_lit_l_etat_du_dernier_chargement(monkeypatch):
+    import json
+
+    counts = json.loads((Path(__file__).parents[1] / "fourmy" / "gaec-joulin.json").read_text("utf-8"))["meta"]["expected"]["counts"]
+    status = {"state": "done", "result": {"counts": counts},
+              "after": {"copernicus": None, "ignJob": "0123456789abcdef", "errors": []}}
+    rt = _rt(monkeypatch, {"FOURMY_DEMO_ADMIN_TOKEN": "x"}, status)
+    assert rt["Fourmy : photos de l'équipe"].status == "ok"
+    assert rt["Fourmy : siège placé et préchargement IGN"].status == "ok"
+    assert rt["Fourmy : intégration Copernicus"].status == "échec"
+    assert any(c.status == "non vérifié" for c in rt.values())

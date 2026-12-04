@@ -1,0 +1,40 @@
+# Compléments propres à Fourmy (retours de test de demo.fourmy.org, 04/12/2026).
+
+# Types de sol des parcelles (onglet Sol, référentiel de fertilisation Nouvelle-Aquitaine, annexe 7) :
+# nature de sol d'Ekylibre (alamano/cultivable_zones.csv, colonne « Soil nature », par code de zone)
+# → type du référentiel. silty_clay_soil (argile limoneuse) → argilo-calcaire : décision du 04/12/2026.
+soil_region: nouvelle-aquitaine
+soil_types:
+  clay_limestone_soil: argilo_calcaire
+  silty_clay_soil: argilo_calcaire
+  sandy_clay_soil: argileux_sablo_argileux
+  silt_soil: limoneux
+
+# Avatars 3D des tracteurs (contrat `avatarWrite` de Fourmy), d'après les photos
+# demo/alamano/equipments/pictures : rouge IH, roues crème. Le gabarit `tractor` dessine
+# toujours une cabine : le 533, à arceau, en a une aussi (écart accepté). `cab` teinte les vitres.
+# Dimensions approchées (fiches constructeur des International 533 et 745), en mètres.
+avatars:
+  TRAC_533:
+    template: tractor
+    lengthM: 3.4
+    widthM: 1.7
+    heightM: 2.4
+    frontWheelDiameterM: 0.7
+    rearWheelDiameterM: 1.3
+    colors: {body: "#C8302A", cab: "#2B3A42", wheels: "#E8E0C8", accent: "#2B2B2B"}
+  TRAC_745: &ih745
+    template: tractor
+    lengthM: 3.9
+    widthM: 2.0
+    heightM: 2.7
+    frontWheelDiameterM: 0.85
+    rearWheelDiameterM: 1.5
+    colors: {body: "#C8302A", cab: "#2B3A42", wheels: "#E8E0C8", accent: "#2B2B2B"}
+  TRAC_745D: *ih745
+
+# Photos de l'équipe (sources/photos, métadonnées EXIF retirées), par code de personne d'alamano.
+photos:
+  CJ: CJ.jpg
+  DJ: DJ.jpg
+  AJ: AJ.jpg

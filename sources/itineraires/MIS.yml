@@ -3,6 +3,7 @@ name: Maïs ensilage
 species: zea_mays
 nature: field_crop
 phyto_crop: "55501"
+lexicon_production: silage_corn            # production de référence Lexicon (IFT de Fourmy)
 steps:
   - procedure: organic_fertilizing
     label: Épandage de fumier

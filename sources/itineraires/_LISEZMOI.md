@@ -5,6 +5,10 @@ partir des agrégats de `bin/analyse_itineraires.py` sur les tenants de
 démonstration `demo-mais-innovation` et `demo-innovation` (procédures,
 calendriers, doses) : aucune ligne d'une sauvegarde n'est recopiée (J13).
 
+En-tête du fichier : `crop` (code PAC), `name`, `species` (taxonomie), `nature`, `phyto_crop`
+(culture du référentiel phyto de Fourmy) et `lexicon_production` (production de référence Lexicon de
+l'activité : Fourmy en tire la culture du référentiel IFT ; liste fermée contrôlée par `bin/validate.py`).
+
 Champs d'une étape :
 
 | Champ | Sens |

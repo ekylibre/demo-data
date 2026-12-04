@@ -3,6 +3,7 @@ name: Blé tendre d'hiver
 species: triticum_aestivum
 nature: field_crop
 phyto_crop: "51002"
+lexicon_production: winter_common_wheat            # production de référence Lexicon (IFT de Fourmy)
 steps:
   - {procedure: superficial_plowing, label: Déchaumage, year: -1, window: [08-20, 09-10], hours_per_ha: 0.5, tools: [TRAC_745, PLOW_04], doers: [AJ]}
   - {procedure: plowing, label: Labour, year: -1, window: [10-01, 10-15], hours_per_ha: 1.2, tools: [TRAC_R110, PLOW_02], doers: [AJ], share: 0.5}

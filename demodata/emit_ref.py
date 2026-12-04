@@ -26,6 +26,13 @@ ACCOUNTS = [
 ]
 
 
+# Position du siège (8 rue du Bouil Bleu, 17250 Saint-Porchaire), géocodée une fois le 04/12/2026 par la
+# Base Adresse Nationale (api-adresse.data.gouv.fr) : résultat « housenumber », score 0,946. Fixée ici :
+# les chargeurs ne géocodent pas.
+HQ_INSEE = "17387"
+HQ_LOCATION = {"lat": 45.827801, "lon": -0.783794, "source": "BAN, housenumber, score 0,946 (04/12/2026)"}
+
+
 def fr_vat_number(siren: str) -> str:
     """N° de TVA intracommunautaire français, clé calculée depuis le SIREN : celui du manifeste d'alamano
     (FR17…) a une clé fausse, que les logiciels refusent."""
@@ -47,7 +54,8 @@ def farm(src: Sources) -> str:
         "activity_code": company["activity_code"],
         "pacage": statement.pacage,
         "address": {"line": mail["line_4"].capitalize(), "postal_code": mail["line_6"].split()[0],
-                    "city": " ".join(mail["line_6"].split()[1:]), "country": "FR"},
+                    "city": " ".join(mail["line_6"].split()[1:]), "country": "FR", "insee_code": HQ_INSEE,
+                    "location": HQ_LOCATION},
         "bank": {"iban": DEMO_IBAN, "bic": DEMO_BIC, "note": "IBAN fictif (exemple de la Banque de France)"},
         "associates": [{"first_name": a["first_name"], "last_name": a["last_name"]} for a in associates],
         "reference_year": REFERENCE_YEAR,
