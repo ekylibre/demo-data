@@ -1,4 +1,4 @@
-version: 2026.12.1
+version: 2026.12.2
 reference_year: 2026
 campaigns:
 - 2024
@@ -38,8 +38,8 @@ contents:
     path: fourmy/
     format: fourmy-fixture/1
     sha256:
-      gaec-joulin.json: b6e164ac02302fb33db956c4955c136a24ee46b4dded73383350d2cdfbbf2a85
-      mini/gaec-joulin.json: b522bbd1ff8be8c19ab2d48f57ca70b56cdb92bbb7ee99a49a70b9d93cc7680d
+      gaec-joulin.json: 3d53d594cf70d2614ebaacdcbefce9c2a61d0bffc4425e58d3112db6833d7126
+      mini/gaec-joulin.json: 937b5a39f04b55ca340825375677032707304950a6c5d6dc7355721a4be2bb08
       mini/positions.csv: 70bb7f95b467ceb31fc330a9c68f180644cf55815ed58824bfe96615c0c9e914
       positions.csv: f6cd0e92f6938e5655deebfd8dd0bc85af2171949e0447137b978a591af0421a
   aiffel:

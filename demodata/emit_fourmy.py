@@ -134,10 +134,13 @@ def build(agro: Agronomy, src: Sources, reg: Registry, mini: bool = False) -> tu
                                           "pac_islet": f"{p.islet}", "viti": None, "valid": tstzrange(first)})
         for y in CAMPAIGNS:
             it = agro.crops[p.crops[y]]
+            # Productions réelles (declared false) : pour Fourmy, « déclarée » veut dire culture passée sans
+            # intervention, écartée de la culture en place (fourmy_production_at) ; l'IFT des traitements ne
+            # trouvait alors aucune culture (retours de test, 04/12/2026).
             t["productions"].append({"id": reg.add("production", f"CULT-{p.code}-{y}", f"{it['name']} {y} {p.name}"),
                                      "campaign_id": uid(f"CAMP-{y}"), "land_parcel_id": pid, "nature": it["nature"],
                                      "species": it["species"], "cultivation": it["species"],
-                                     "activity_id": uid(f"ACT-{p.crops[y]}"), "declared": True,
+                                     "activity_id": uid(f"ACT-{p.crops[y]}"), "declared": False,
                                      "cultivation_mode": "open_field", **base})
 
     t["places"], t["place_versions"] = [], []
