@@ -1,13 +1,15 @@
-"""Émetteur Lyvre (format `lyvre-demo/1`, conception §6.1).
+"""Émetteur Lyvre (format `lyvre-demo/2`, conception §6.1 ; N-1 saisi depuis demo-data 2026.12.3, M-6).
 
 - `profile.json` : forme, régimes, associés, exercices (même forme que `tests/fixtures/agri` de Lyvre) ;
-- `fec/FEC<année>.txt` : exercices N-2 et N-1, depuis l'export Istea (plan PCGA 1986 à 8 chiffres, que
-  l'import FEC de Lyvre rapproche du plan agricole). N-2 garde ses à-nouveaux (import « history ») ; N-1
-  les perd, Lyvre les génère à la clôture de N-2 ;
-- `n/*.json` : pièces de l'exercice N (année de référence), saisies par le chargeur de démo comme un
-  utilisateur : tiers, ventes, achats, immobilisations, aides, stocks d'ouverture, écritures diverses, et
-  module Livraisons : catalogue des produits vendus (`products.json`) et bons de livraison des récoltes
-  (`deliveries.json`, un bon par jour de récolte, sans prix, facturés ensemble par la vente qu'ils citent) ;
+- `fec/FEC<année>.txt` : exercice N-2, depuis l'export Istea (plan PCGA 1986 à 8 chiffres, que l'import FEC
+  de Lyvre rapproche du plan agricole), avec ses à-nouveaux (import « history ») et des libellés sans année ;
+- `n1/*.json` puis `n/*.json` (format 2, M-6) : pièces des exercices N-1 et N, saisies par le chargeur de démo
+  comme un utilisateur : ventes, achats, immobilisations, aides, stocks d'ouverture, écritures diverses, bons
+  de livraison des récoltes (`deliveries.json`, un bon par jour de récolte, sans prix, facturés ensemble par
+  la vente qu'ils citent). N-1 est saisi puis clos : à toute date, Lyvre montre un exercice clos complet et
+  distinct, même en janvier quand N vient de s'ouvrir. Le registre des immobilisations est dans `n1/` ; `n/`
+  ne porte que les acquisitions de N. Tiers (`n/entities.json`) et catalogue des produits vendus
+  (`n/products.json`) valent pour les deux exercices et se chargent une fois, avant `n1/` ;
 - `expected.json` : agrégats de contrôle des FEC (même forme que les fixtures agri) et comptes des pièces.
 
 Toutes les dates sont celles de l'année de référence ; le chargeur les décale et écarte les pièces futures.
@@ -40,8 +42,10 @@ def no_year(text: str) -> str:
     """« 2026INT » → « INT », « 2026-0312-BIN » → « 0312-BIN », « FERMAGE-2026 » → « FERMAGE »."""
     return re.sub(r"-{2,}", "-", _YEAR.sub("", text)).strip("- ")
 
-FORMAT = "lyvre-demo/1"
-FEC_YEARS = (REFERENCE_YEAR - 2, REFERENCE_YEAR - 1)
+FORMAT = "lyvre-demo/2"
+FEC_YEARS = (REFERENCE_YEAR - 2,)
+# Exercices saisis par le chargeur, dans l'ordre : dossier → année.
+ENTERED = {"n1": REFERENCE_YEAR - 1, "n": REFERENCE_YEAR}
 FEC_COLUMNS = ["JournalCode", "JournalLib", "EcritureNum", "EcritureDate", "CompteNum", "CompteLib", "CompAuxNum",
                "CompAuxLib", "PieceRef", "PieceDate", "EcritureLib", "Debit", "Credit", "EcritureLet", "DateLet",
                "ValidDate", "Montantdevise", "Idevise"]
@@ -99,7 +103,7 @@ def fec(lines: list[IsteaLine], labels: dict[str, str], keep_opening: bool) -> t
         day = on.strftime("%Y%m%d")
         for line in group:
             rows.append([code, label, num, day, line.account, labels.get(line.account) or MISSING_LABELS[line.account],
-                         "", "", entry, day, line.label, fr(line.debit), fr(line.credit), "", "", day, "", "EUR"])
+                         "", "", entry, day, no_year(line.label), fr(line.debit), fr(line.credit), "", "", day, "", "EUR"])
             debit += line.debit
             credit += line.credit
             by_class[line.account[0]] += line.debit - line.credit
@@ -140,16 +144,16 @@ def _complete_monthly(rows: list[dict], year: int) -> list[dict]:
     return rows
 
 
-def sales(agro: Agronomy, src: Sources, cfg: dict) -> list[dict]:
+def sales(agro: Agronomy, src: Sources, cfg: dict, year: int) -> list[dict]:
     milk = cfg["milk"]
     rows = []
     for r in src.csv("sales.csv"):
         on = iso_date(r["Date"])
-        if on.year == REFERENCE_YEAR:
+        if on.year == year:
             rows.append({"date": on, "ref": r["Reference"], "variant": r["variant_nomen"], "quantity": dec(r["quantité"]),
                          "price": dec(r["Prix unitaire HT"]), "vat": r["Taux TVA"].replace(",", ".")})
     out = []
-    for r in _complete_monthly(rows, REFERENCE_YEAR):
+    for r in _complete_monthly(rows, year):
         out.append(_piece("VENTE", f"LAIT-{r['ref']}", r["date"], milk["entity"],
                           [_line(f"Lait de vache, {MONTHS[r['date'].month - 1]}", r["quantity"], "L",
                                  r["price"], r["vat"], milk["account"])],
@@ -158,36 +162,41 @@ def sales(agro: Agronomy, src: Sources, cfg: dict) -> list[dict]:
     ends: dict[str, date] = {}
     for i in agro.interventions:
         for article in i.harvest:
-            if i.campaign == REFERENCE_YEAR:
+            if i.campaign == year:
                 ends[article] = max(ends.get(article, date.min), i.periods[-1][1].date())
-    days = harvest_days(agro)
+    days = harvest_days(agro, year)
+    factor = Decimal(str(grain.get("price_factor", 1)))
     for (campaign, code), qty in sorted(agro.harvest_totals().items()):
         a = agro.articles[code]
-        if campaign != REFERENCE_YEAR or not a.sale_price or not a.sold:
+        if campaign != year or not a.sale_price or not a.sold:
             continue
         on = ends[code] + timedelta(days=grain["invoice_after_days"])
         sold = round(qty * a.sold, 1)
         ref = f"{slug(a.name)}-{campaign}"
         out.append(_piece("VENTE", ref, on, a.buyer,
-                          [_line(f"{a.name}, récolte", sold, UNITS.get(a.unit, a.unit), a.sale_price,
+                          [_line(f"{a.name}, récolte", sold, UNITS.get(a.unit, a.unit),
+                                 money(Decimal(str(a.sale_price)) * factor),
                                  grain["vat_rate"], grain["account"], article=f"ART-{code}")],
                           payment_days=grain["payment_days"], document="invoice",
                           deliveries=[uid(f"BL-{ref}-{d.isoformat()}") for d in sorted(days[code])]))
     return sorted(out, key=lambda p: (p["date"], p["ref"]))
 
 
-def purchases(agro: Agronomy, src: Sources, cfg: dict) -> list[dict]:
+def purchases(agro: Agronomy, src: Sources, cfg: dict, year: int) -> list[dict]:
     accounts = cfg["purchases_accounts"]
     out = []
+    # Une pièce par facture (fournisseur, numéro) : les trois assurances de GROUPETTO sont trois lignes d'une même
+    # facture, et une pièce par ligne donnait trois fois le même identifiant.
+    grouped: dict[tuple[str, str], list[dict]] = defaultdict(list)
     for r in src.csv("purchases.csv"):
-        on = iso_date(r["Date"])
-        if on.year != REFERENCE_YEAR:
-            continue
-        variant = r["Variante Code/Nomen"]
-        out.append(_piece("ACHAT", f"{slug(r['Fournisseur'])}-{r['N°Facture']}", on, r["Fournisseur"],
-                          [_line(variant.replace("_", " ").capitalize(), dec(r["quantité"]), None,
-                                 dec(r["Prix unitaire HT"]), r["Taux TVA"].replace(",", "."), accounts[variant])],
-                          payment_days=30, invoice_number=no_year(r["N°Facture"])))
+        if iso_date(r["Date"]).year == year:
+            grouped[(r["Fournisseur"], r["N°Facture"])].append(r)
+    for (supplier, number), rows in grouped.items():
+        lines = [_line(r["Variante Code/Nomen"].replace("_", " ").capitalize(), dec(r["quantité"]), None,
+                       dec(r["Prix unitaire HT"]), r["Taux TVA"].replace(",", "."), accounts[r["Variante Code/Nomen"]])
+                 for r in rows]
+        out.append(_piece("ACHAT", f"{slug(supplier)}-{number}", min(iso_date(r["Date"]) for r in rows), supplier,
+                          lines, payment_days=30, invoice_number=no_year(number)))
     # Intrants : mêmes livraisons que les mouvements de stock « purchase » de Fourmy (10 jours avant le
     # premier usage du mois), une facture par fournisseur et par mois de livraison.
     cfg_in = cfg["input_purchases"]
@@ -204,7 +213,7 @@ def purchases(agro: Agronomy, src: Sources, cfg: dict) -> list[dict]:
     invoices: dict[tuple[str, int, int], list] = defaultdict(list)
     for (code, y, m), (qty, first) in sorted(need.items()):
         delivered = (first - timedelta(days=10)).date()
-        if delivered.year == REFERENCE_YEAR:
+        if delivered.year == year:
             a = agro.articles[code]
             invoices[(a.supplier, delivered.year, delivered.month)].append((delivered, a, round(qty, 1)))
     for (supplier, y, m), items in sorted(invoices.items()):
@@ -213,6 +222,14 @@ def purchases(agro: Agronomy, src: Sources, cfg: dict) -> list[dict]:
                        cfg_in["accounts"][a.kind], article=f"ART-{a.code}") for _, a, qty in items]
         out.append(_piece("ACHAT", f"{slug(supplier)}-INTRANTS-{y}{m:02d}", on, supplier, lines,
                           payment_days=cfg_in["payment_days"], invoice_number=f"APPRO-{m:02d}"))
+    # Pièces des premiers jours de janvier, chaque année (M-6) : l'exercice qui s'ouvre n'est pas vide le 5 janvier.
+    for r in cfg.get("early_year", []):
+        month, day = map(int, r["day"].split("-"))
+        on = date(year, month, day)
+        out.append(_piece("ACHAT", f"{slug(r['entity'])}-DEBUT-{year}{month:02d}{day:02d}", on, r["entity"],
+                          [_line(r["label"], r["quantity"], r.get("unit"), r["unit_price"], r["vat_rate"],
+                                 r["account"])],
+                          payment_days=r.get("payment_days", 30), invoice_number=f"{r['number']}-{month:02d}{day:02d}"))
     for r in cfg["rents"] + cfg["investment"]:
         on = iso_date(r["date"])
         out.append(_piece("ACHAT", f"{slug(r['entity'])}-{r['invoice']}", on, r["entity"],
@@ -221,11 +238,12 @@ def purchases(agro: Agronomy, src: Sources, cfg: dict) -> list[dict]:
     return sorted(out, key=lambda p: (p["date"], p["ref"]))
 
 
-def assets(agro: Agronomy, src: Sources, cfg: dict) -> list[dict]:
-    """Immobilisations : celles d'alamano avec les amortissements antérieurs au 1er janvier N, plus celles de N."""
-    opening = date(REFERENCE_YEAR, 1, 1)
+def assets(agro: Agronomy, src: Sources, cfg: dict, year: int, register: bool) -> list[dict]:
+    """Immobilisations : le registre d'alamano (`register`, premier exercice saisi) avec les amortissements
+    antérieurs au 1er janvier de `year`, plus les acquisitions de l'année."""
+    opening = date(year, 1, 1)
     out = []
-    for r in src.csv("fixed_assets.csv", sep=";"):
+    for r in src.csv("fixed_assets.csv", sep=";") if register else []:
         values = list(r.values())
         code, label, amount = values[1], values[2], money(dec(values[4]))
         in_service, rate = fr_date(values[7]), dec(values[9])
@@ -245,11 +263,11 @@ def assets(agro: Agronomy, src: Sources, cfg: dict) -> list[dict]:
     return out
 
 
-def harvest_days(agro: Agronomy) -> dict[str, dict[date, float]]:
-    """Quantités récoltées de la campagne N par article et par jour (fin du chantier)."""
+def harvest_days(agro: Agronomy, year: int) -> dict[str, dict[date, float]]:
+    """Quantités récoltées de la campagne `year` par article et par jour (fin du chantier)."""
     out: dict[str, dict[date, float]] = defaultdict(lambda: defaultdict(float))
     for i in agro.interventions:
-        if i.campaign == REFERENCE_YEAR:
+        if i.campaign == year:
             for article, qty in i.harvest.items():
                 out[article][i.periods[-1][1].date()] += qty
     return out
@@ -267,10 +285,10 @@ def products(agro: Agronomy, cfg: dict, sales_: list[dict]) -> list[dict]:
     return out
 
 
-def deliveries(agro: Agronomy, sales_: list[dict]) -> list[dict]:
+def deliveries(agro: Agronomy, sales_: list[dict], year: int) -> list[dict]:
     """Bons de livraison des récoltes vendues : un par jour de récolte, quantité au prorata de la part vendue
     (le dernier bon porte l'arrondi, la somme des bons = quantité facturée), sans prix."""
-    days = harvest_days(agro)
+    days = harvest_days(agro, year)
     out = []
     for sale in sales_:
         if not sale.get("deliveries"):
@@ -294,39 +312,39 @@ def deliveries(agro: Agronomy, sales_: list[dict]) -> list[dict]:
     return sorted(out, key=lambda n: (n["date"], n["id"]))
 
 
-def aids(cfg: dict) -> list[dict]:
+def aids(cfg: dict, year: int) -> list[dict]:
     a = cfg["aids"]
-    return [{"id": uid(f"AIDE-{slug(item['label'])}-{REFERENCE_YEAR}"), "entity": a["entity"],
-             "program": a["campaign_label"], "scheme": item["scheme"], "campaign": REFERENCE_YEAR,
+    return [{"id": uid(f"AIDE-{slug(item['label'])}-{year}"), "entity": a["entity"],
+             "program": a["campaign_label"], "scheme": item["scheme"], "campaign": year,
              "label": item["label"],
              "amount": f"{money(item['amount'])}", "account": item["account"], "paid_on": item["paid_on"]}
             for item in a["items"]]
 
 
-def stock(agro: Agronomy, cfg: dict) -> list[dict]:
-    """Stocks au 1er janvier N : cheptel laitier, récoltes de N-1 non vendues."""
-    at = date(REFERENCE_YEAR, 1, 1).isoformat()
-    out = [{"id": uid(f"STOCK-{slug(h['label'])}-{REFERENCE_YEAR}"), "date": at, "label": h["label"],
+def stock(agro: Agronomy, cfg: dict, year: int) -> list[dict]:
+    """Stocks au 1er janvier de `year` : cheptel laitier, récoltes de la campagne précédente non vendues."""
+    at = date(year, 1, 1).isoformat()
+    out = [{"id": uid(f"STOCK-{slug(h['label'])}-{year}"), "date": at, "label": h["label"],
             "quantity": h["quantity"], "unit": h["unit"], "unit_value": f"{money(h['unit_value'])}",
             "account": h["account"]} for h in cfg["herd"]]
     for (campaign, code), qty in sorted(agro.harvest_totals().items()):
         a = agro.articles[code]
-        if campaign == REFERENCE_YEAR - 1 and a.sale_price and a.sold and a.sold < 1:
-            out.append({"id": uid(f"STOCK-{code}-{REFERENCE_YEAR}"), "date": at, "label": f"{a.name}, récolte précédente",
+        if campaign == year - 1 and a.sale_price and a.sold and a.sold < 1:
+            out.append({"id": uid(f"STOCK-{code}-{year}"), "date": at, "label": f"{a.name}, récolte précédente",
                         "quantity": round(qty * (1 - a.sold), 1), "unit": UNITS.get(a.unit, a.unit),
                         "unit_value": f"{money(a.sale_price)}", "account": "3551", "article": f"ART-{code}"})
     return out
 
 
-def entries(src: Sources, cfg: dict) -> list[dict]:
+def entries(src: Sources, cfg: dict, year: int) -> list[dict]:
     """Écritures sans pièce commerciale : salaires (bulletins d'alamano, complétés jusqu'en décembre), MSA."""
     rows = []
     for r in src.csv("payslips.csv"):
         on = iso_date(r["Date fin"])
-        if on.year == REFERENCE_YEAR:
+        if on.year == year:
             rows.append({"date": on, "ref": r["Reference"], "who": r["Employé"], "net": money(dec(r["Montant"]))})
     out = []
-    for r in _complete_monthly(rows, REFERENCE_YEAR):
+    for r in _complete_monthly(rows, year):
         label = f"Salaire {r['who']}, {MONTHS[r['date'].month - 1]}"
         net = f"{r['net']}"
         out.append({"id": uid(f"OD-SALAIRE-{r['date'].isoformat()}"), "journal": "OD", "date": r["date"].isoformat(),
@@ -380,10 +398,25 @@ def profile(src: Sources) -> dict:
         "associates": max(len(associates), 2),
         "fiscal_years": [{"file": f"fec/FEC{y}1231.txt", "start": f"{y}-01-01", "end": f"{y}-12-31",
                           "first_entry": f"{y}-01-01"} for y in FEC_YEARS],
-        "current_year": {"start": f"{REFERENCE_YEAR}-01-01", "end": f"{REFERENCE_YEAR}-12-31"},
+        "entered_years": [{"dir": d, "start": f"{y}-01-01", "end": f"{y}-12-31"}
+                          for d, y in ENTERED.items() if d != "n"],
+        "current_year": {"dir": "n", "start": f"{REFERENCE_YEAR}-01-01", "end": f"{REFERENCE_YEAR}-12-31"},
         "campaigns": list(CAMPAIGNS),
         "organization": organization(src),
     }
+
+
+def year_config(cfg: dict, year: int) -> dict:
+    """Hypothèses de `year` : celles de complements.yml pour N, complétées par `previous_year` pour N-1."""
+    if year == REFERENCE_YEAR:
+        return cfg
+    if year == REFERENCE_YEAR - 1:
+        prev = cfg["previous_year"]
+        out = {**cfg, **{k: v for k, v in prev.items() if k not in ("grain_sales", "aids")}}
+        out["grain_sales"] = {**cfg["grain_sales"], **prev.get("grain_sales", {})}
+        out["aids"] = {**cfg["aids"], **prev["aids"]}
+        return out
+    raise ValueError(f"pas d'hypothèses pour {year}")
 
 
 def build(agro: Agronomy, src: Sources, reg: Registry) -> dict[str, str]:
@@ -398,22 +431,34 @@ def build(agro: Agronomy, src: Sources, reg: Registry) -> dict[str, str]:
         files[name] = text
         expected[name] = exp
 
-    n = {"sales": sales(agro, src, cfg), "purchases": purchases(agro, src, cfg), "assets": assets(agro, src, cfg),
-         "aids": aids(cfg), "stock": stock(agro, cfg), "entries": entries(src, cfg)}
-    n["products"] = products(agro, cfg, n["sales"])
-    n["deliveries"] = deliveries(agro, n["sales"])
-    names = {p["entity"] for kind in ("sales", "purchases", "aids") for p in n[kind]} | {cfg["msa"]["entity"]}
-    n["entities"] = entities(src, names)
-    for kind, rows in n.items():
-        files[f"n/{kind}.json"] = json.dumps(rows, ensure_ascii=False, indent=1) + "\n"
-    expected["n"] = {kind: len(rows) for kind, rows in sorted(n.items())}
-    expected["n_totals"] = {
-        "sales_untaxed": f"{sum(Decimal(p['untaxed']) for p in n['sales'])}",
-        "purchases_untaxed": f"{sum(Decimal(p['untaxed']) for p in n['purchases'])}",
-        "aids": f"{sum(Decimal(a['amount']) for a in n['aids'])}",
-    }
+    parts: dict[str, dict[str, list]] = {}
+    for k, (folder, year) in enumerate(ENTERED.items()):
+        c = year_config(cfg, year)
+        part = {"sales": sales(agro, src, c, year), "purchases": purchases(agro, src, c, year),
+                "assets": assets(agro, src, c, year, register=(k == 0)), "aids": aids(c, year),
+                "stock": stock(agro, c, year), "entries": entries(src, c, year)}
+        part["deliveries"] = deliveries(agro, part["sales"], year)
+        parts[folder] = part
+    all_sales = [p for part in parts.values() for p in part["sales"]]
+    parts["n"]["products"] = products(agro, cfg, all_sales)
+    names = ({p["entity"] for part in parts.values() for kind in ("sales", "purchases", "aids") for p in part[kind]}
+             | {cfg["msa"]["entity"]})
+    parts["n"]["entities"] = entities(src, names)
+    ids = [row["id"] for part in parts.values() for rows in part.values() for row in rows]
+    if len(ids) != len(set(ids)):
+        from collections import Counter
+        raise ValueError(f"identifiants en double entre n1/ et n/ : {[k for k, v in Counter(ids).items() if v > 1][:5]}")
+    for folder, part in parts.items():
+        for kind, rows in part.items():
+            files[f"{folder}/{kind}.json"] = json.dumps(rows, ensure_ascii=False, indent=1) + "\n"
+        expected[folder] = {kind: len(rows) for kind, rows in sorted(part.items())}
+        expected[f"{folder}_totals"] = {
+            "sales_untaxed": f"{sum(Decimal(p['untaxed']) for p in part['sales'])}",
+            "purchases_untaxed": f"{sum(Decimal(p['untaxed']) for p in part['purchases'])}",
+            "aids": f"{sum(Decimal(a['amount']) for a in part['aids'])}",
+        }
     files["profile.json"] = json.dumps(profile(src), ensure_ascii=False, indent=1) + "\n"
     files["expected.json"] = json.dumps(expected, ensure_ascii=False, indent=1) + "\n"
-    for row in n["entities"]:
+    for row in parts["n"]["entities"]:
         reg.add("tiers", f"TIERS-{slug(row['name'])}", row["name"])
     return files

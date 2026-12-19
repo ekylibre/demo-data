@@ -1,0 +1,499 @@
+[
+ {
+  "id": "959857f0-de80-5dc7-81bf-b87f7d92af3e",
+  "ref": "DIRECT-NRJ-DEBUT-20250103",
+  "date": "2025-01-03",
+  "entity": "DIRECT NRJ",
+  "lines": [
+   {
+    "label": "Gazole non routier, livraison",
+    "quantity": 4000.0,
+    "unit": "L",
+    "unit_price": "1.05",
+    "vat_rate": "20",
+    "account": "602"
+   }
+  ],
+  "untaxed": "4200.00",
+  "tax": "840.00",
+  "total": "5040.00",
+  "invoice_number": "GNR-0103",
+  "payment": {
+   "date": "2025-02-02",
+   "amount": "5040.00"
+  }
+ },
+ {
+  "id": "31f86864-3f13-5bc7-8592-2543e64b1d49",
+  "ref": "CETA-DE-GUYANNE-DEBUT-20250105",
+  "date": "2025-01-05",
+  "entity": "CETA DE GUYANNE",
+  "lines": [
+   {
+    "label": "Adhésion et appui technique",
+    "quantity": 1.0,
+    "unit": null,
+    "unit_price": "1450.00",
+    "vat_rate": "20",
+    "account": "628"
+   }
+  ],
+  "untaxed": "1450.00",
+  "tax": "290.00",
+  "total": "1740.00",
+  "invoice_number": "CETA-0105",
+  "payment": {
+   "date": "2025-02-04",
+   "amount": "1740.00"
+  }
+ },
+ {
+  "id": "8d36ec59-8b82-5775-85d7-5ebe09b2a6c7",
+  "ref": "CHARENTES-ELLIANCE-DEBUT-20250106",
+  "date": "2025-01-06",
+  "entity": "CHARENTES ELLIANCE",
+  "lines": [
+   {
+    "label": "Aliment minéral vaches laitières",
+    "quantity": 1800.0,
+    "unit": "kg",
+    "unit_price": "0.95",
+    "vat_rate": "10",
+    "account": "601"
+   }
+  ],
+  "untaxed": "1710.00",
+  "tax": "171.00",
+  "total": "1881.00",
+  "invoice_number": "MIN-0106",
+  "payment": {
+   "date": "2025-02-05",
+   "amount": "1881.00"
+  }
+ },
+ {
+  "id": "bc3093bb-60c7-5352-9c98-2e472fa84048",
+  "ref": "BLEU-2025INT",
+  "date": "2025-01-15",
+  "entity": "BLEU",
+  "lines": [
+   {
+    "label": "Abonnement internet",
+    "quantity": 1.0,
+    "unit": null,
+    "unit_price": "30.00",
+    "vat_rate": "20",
+    "account": "626"
+   }
+  ],
+  "untaxed": "30.00",
+  "tax": "6.00",
+  "total": "36.00",
+  "invoice_number": "INT",
+  "payment": {
+   "date": "2025-02-14",
+   "amount": "36.00"
+  }
+ },
+ {
+  "id": "bd8aeb50-0a2b-5435-94b9-ab2f43ad75c6",
+  "ref": "EDF-2025EDF",
+  "date": "2025-01-15",
+  "entity": "EDF",
+  "lines": [
+   {
+    "label": "Electricite",
+    "quantity": 1.0,
+    "unit": null,
+    "unit_price": "200.00",
+    "vat_rate": "20",
+    "account": "60613"
+   }
+  ],
+  "untaxed": "200.00",
+  "tax": "40.00",
+  "total": "240.00",
+  "invoice_number": "EDF",
+  "payment": {
+   "date": "2025-02-14",
+   "amount": "240.00"
+  }
+ },
+ {
+  "id": "3ad94a67-0540-5606-aea7-10bc465fc55a",
+  "ref": "CREDIT-QUI-BRICOLE-2025FB",
+  "date": "2025-01-25",
+  "entity": "CREDIT QUI BRICOLE",
+  "lines": [
+   {
+    "label": "Frais bancaires",
+    "quantity": 1.0,
+    "unit": null,
+    "unit_price": "50.00",
+    "vat_rate": "20",
+    "account": "6278"
+   }
+  ],
+  "untaxed": "50.00",
+  "tax": "10.00",
+  "total": "60.00",
+  "invoice_number": "FB",
+  "payment": {
+   "date": "2025-02-24",
+   "amount": "60.00"
+  }
+ },
+ {
+  "id": "511d4af5-e338-5b85-81ea-d4b4480bfdd1",
+  "ref": "CHARENTES-ELLIANCE-INTRANTS-202502",
+  "date": "2025-02-07",
+  "entity": "CHARENTES ELLIANCE",
+  "lines": [
+   {
+    "label": "Ammonitrate 33,5",
+    "quantity": 5110.0,
+    "unit": "kg",
+    "unit_price": "0.42",
+    "vat_rate": "10",
+    "account": "60111",
+    "article": "ART-AMMO_33"
+   },
+   {
+    "label": "Atlantis WG",
+    "quantity": 17.0,
+    "unit": "kg",
+    "unit_price": "92.00",
+    "vat_rate": "10",
+    "account": "60113",
+    "article": "ART-ATLANTIS_WG"
+   },
+   {
+    "label": "Mextra",
+    "quantity": 55.4,
+    "unit": "L",
+    "unit_price": "38.50",
+    "vat_rate": "10",
+    "account": "60113",
+    "article": "ART-MEXTRA"
+   }
+  ],
+  "untaxed": "5843.10",
+  "tax": "584.31",
+  "total": "6427.41",
+  "invoice_number": "APPRO-02",
+  "payment": {
+   "date": "2025-03-24",
+   "amount": "6427.41"
+  }
+ },
+ {
+  "id": "7d4a4d6a-502e-5b3c-bf27-18cf21bbcd49",
+  "ref": "DELTI-SUD-2025DT",
+  "date": "2025-02-15",
+  "entity": "DELTI SUD",
+  "lines": [
+   {
+    "label": "Frais reparation",
+    "quantity": 1.0,
+    "unit": null,
+    "unit_price": "1580.00",
+    "vat_rate": "20",
+    "account": "6155"
+   }
+  ],
+  "untaxed": "1580.00",
+  "tax": "316.00",
+  "total": "1896.00",
+  "invoice_number": "DT",
+  "payment": {
+   "date": "2025-03-17",
+   "amount": "1896.00"
+  }
+ },
+ {
+  "id": "5c20d666-0cb5-5649-b7a4-d32f5d9095f0",
+  "ref": "GROUPETTO-2025ASS",
+  "date": "2025-03-15",
+  "entity": "GROUPETTO",
+  "lines": [
+   {
+    "label": "Ass rc",
+    "quantity": 1.0,
+    "unit": null,
+    "unit_price": "2500.00",
+    "vat_rate": "20",
+    "account": "6161"
+   },
+   {
+    "label": "Ass mat",
+    "quantity": 1.0,
+    "unit": null,
+    "unit_price": "5400.00",
+    "vat_rate": "20",
+    "account": "6161"
+   },
+   {
+    "label": "Ass bat",
+    "quantity": 1.0,
+    "unit": null,
+    "unit_price": "1500.00",
+    "vat_rate": "20",
+    "account": "6161"
+   }
+  ],
+  "untaxed": "9400.00",
+  "tax": "1880.00",
+  "total": "11280.00",
+  "invoice_number": "ASS",
+  "payment": {
+   "date": "2025-04-14",
+   "amount": "11280.00"
+  }
+ },
+ {
+  "id": "34e92737-5626-5dc2-b536-741d3dc7fe13",
+  "ref": "CHARENTES-ELLIANCE-INTRANTS-202503",
+  "date": "2025-03-26",
+  "entity": "CHARENTES ELLIANCE",
+  "lines": [
+   {
+    "label": "Ammonitrate 33,5",
+    "quantity": 6387.5,
+    "unit": "kg",
+    "unit_price": "0.42",
+    "vat_rate": "10",
+    "account": "60111",
+    "article": "ART-AMMO_33"
+   },
+   {
+    "label": "Semence de tournesol",
+    "quantity": 36.5,
+    "unit": "kg",
+    "unit_price": "21.00",
+    "vat_rate": "10",
+    "account": "60112",
+    "article": "ART-SUNFLOWER_01"
+   }
+  ],
+  "untaxed": "3449.25",
+  "tax": "344.93",
+  "total": "3794.18",
+  "invoice_number": "APPRO-03",
+  "payment": {
+   "date": "2025-05-10",
+   "amount": "3794.18"
+  }
+ },
+ {
+  "id": "0f8b2bb1-d868-593c-b920-0ce7dddce54e",
+  "ref": "CHARENTES-ELLIANCE-INTRANTS-202504",
+  "date": "2025-04-13",
+  "entity": "CHARENTES ELLIANCE",
+  "lines": [
+   {
+    "label": "Aviator Xpro",
+    "quantity": 34.1,
+    "unit": "L",
+    "unit_price": "61.00",
+    "vat_rate": "10",
+    "account": "60113",
+    "article": "ART-AVIATOR_XPRO"
+   },
+   {
+    "label": "Phosphate d'ammoniaque 18-46",
+    "quantity": 3853.9,
+    "unit": "kg",
+    "unit_price": "0.71",
+    "vat_rate": "10",
+    "account": "60111",
+    "article": "ART-NP_18_46"
+   },
+   {
+    "label": "Phosphate d'ammoniaque 18-46",
+    "quantity": 1209.3,
+    "unit": "kg",
+    "unit_price": "0.71",
+    "vat_rate": "10",
+    "account": "60111",
+    "article": "ART-NP_18_46"
+   },
+   {
+    "label": "Semence de soja",
+    "quantity": 371.1,
+    "unit": "kg",
+    "unit_price": "1.35",
+    "vat_rate": "10",
+    "account": "60112",
+    "article": "ART-SOY_SEED"
+   },
+   {
+    "label": "Semence de maïs Shannon (dose 50 000 grains)",
+    "quantity": 963.5,
+    "unit": "kg",
+    "unit_price": "9.80",
+    "vat_rate": "10",
+    "account": "60112",
+    "article": "ART-ZEA_SEED_SHANNON"
+   },
+   {
+    "label": "Semence de maïs Shannon (dose 50 000 grains)",
+    "quantity": 302.3,
+    "unit": "kg",
+    "unit_price": "9.80",
+    "vat_rate": "10",
+    "account": "60112",
+    "article": "ART-ZEA_SEED_SHANNON"
+   }
+  ],
+  "untaxed": "18580.80",
+  "tax": "1858.08",
+  "total": "20438.88",
+  "invoice_number": "APPRO-04",
+  "payment": {
+   "date": "2025-05-28",
+   "amount": "20438.88"
+  }
+ },
+ {
+  "id": "3d37dcf1-28fe-5969-abf5-889ef226eb30",
+  "ref": "CHARENTES-ELLIANCE-INTRANTS-202505",
+  "date": "2025-05-17",
+  "entity": "CHARENTES ELLIANCE",
+  "lines": [
+   {
+    "label": "Bromotril 225",
+    "quantity": 25.3,
+    "unit": "L",
+    "unit_price": "55.00",
+    "vat_rate": "10",
+    "account": "60113",
+    "article": "ART-BROMOTRIL_225"
+   },
+   {
+    "label": "Callisto",
+    "quantity": 25.3,
+    "unit": "L",
+    "unit_price": "45.80",
+    "vat_rate": "10",
+    "account": "60113",
+    "article": "ART-CALLISTO"
+   }
+  ],
+  "untaxed": "2550.24",
+  "tax": "255.02",
+  "total": "2805.26",
+  "invoice_number": "APPRO-05",
+  "payment": {
+   "date": "2025-07-01",
+   "amount": "2805.26"
+  }
+ },
+ {
+  "id": "c09e1b03-d712-5279-bfac-450acdf0e555",
+  "ref": "CHARENTES-ELLIANCE-INTRANTS-202508",
+  "date": "2025-08-12",
+  "entity": "CHARENTES ELLIANCE",
+  "lines": [
+   {
+    "label": "Semence de luzerne Neovia",
+    "quantity": 95.1,
+    "unit": "kg",
+    "unit_price": "7.50",
+    "vat_rate": "10",
+    "account": "60112",
+    "article": "ART-LUCERNE_SEED"
+   }
+  ],
+  "untaxed": "713.25",
+  "tax": "71.33",
+  "total": "784.58",
+  "invoice_number": "APPRO-08",
+  "payment": {
+   "date": "2025-09-26",
+   "amount": "784.58"
+  }
+ },
+ {
+  "id": "1c62cc08-d0f9-54c8-9014-6d7dec65b41a",
+  "ref": "CHARENTES-ELLIANCE-INTRANTS-202510",
+  "date": "2025-10-14",
+  "entity": "CHARENTES ELLIANCE",
+  "lines": [
+   {
+    "label": "Semence de méteil triticale pois",
+    "quantity": 975.6,
+    "unit": "kg",
+    "unit_price": "0.78",
+    "vat_rate": "10",
+    "account": "60112",
+    "article": "ART-METEIL_SEED"
+   },
+   {
+    "label": "Semence de blé tendre Rubisko",
+    "quantity": 7349.3,
+    "unit": "kg",
+    "unit_price": "0.62",
+    "vat_rate": "10",
+    "account": "60112",
+    "article": "ART-WHEAT_SEED_RUBISKO"
+   }
+  ],
+  "untaxed": "5317.54",
+  "tax": "531.76",
+  "total": "5849.30",
+  "invoice_number": "APPRO-10",
+  "payment": {
+   "date": "2025-11-28",
+   "amount": "5849.30"
+  }
+ },
+ {
+  "id": "4d86c0bd-5fd3-5fc6-9047-6c3e67a3ae42",
+  "ref": "CHARENTES-ELLIANCE-INTRANTS-202511",
+  "date": "2025-11-02",
+  "entity": "CHARENTES ELLIANCE",
+  "lines": [
+   {
+    "label": "Défi",
+    "quantity": 152.1,
+    "unit": "L",
+    "unit_price": "11.80",
+    "vat_rate": "10",
+    "account": "60113",
+    "article": "ART-DEFI"
+   }
+  ],
+  "untaxed": "1794.78",
+  "tax": "179.48",
+  "total": "1974.26",
+  "invoice_number": "APPRO-11",
+  "payment": {
+   "date": "2025-12-17",
+   "amount": "1974.26"
+  }
+ },
+ {
+  "id": "97b1daa7-eb89-52a5-bee2-c5a8b26bb516",
+  "ref": "SCI-CHENES-VERTS-FERMAGE-2025",
+  "date": "2025-11-11",
+  "entity": "SCI Chênes verts",
+  "lines": [
+   {
+    "label": "Fermage annuel",
+    "quantity": 1.0,
+    "unit": null,
+    "unit_price": "9640.00",
+    "vat_rate": "0",
+    "account": "6131"
+   }
+  ],
+  "untaxed": "9640.00",
+  "tax": "0.00",
+  "total": "9640.00",
+  "invoice_number": "FERMAGE",
+  "payment": {
+   "date": "2025-11-11",
+   "amount": "9640.00"
+  }
+ }
+]

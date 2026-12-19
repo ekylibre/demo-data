@@ -40,23 +40,33 @@ def test_farm_name_is_normalised():
     assert "FR7611706410292993961500245" not in "".join(files.values())
 
 
-def test_lyvre_fec_balanced_and_pieces_in_reference_year():
+def test_lyvre_fec_n2_then_entered_years():
+    """Format 2 (M-6) : un FEC pour N-2, puis N-1 et N saisis, chacun dans son exercice, résultats distincts."""
+    from datetime import date
     from decimal import Decimal
 
     from demodata import REFERENCE_YEAR
 
     files = generate()
     profile = json.loads(files["lyvre/profile.json"])
-    assert [fy["start"][:4] for fy in profile["fiscal_years"]] == [str(REFERENCE_YEAR - 2), str(REFERENCE_YEAR - 1)]
-    for fy in profile["fiscal_years"]:
-        rows = [line.split("\t") for line in files[f"lyvre/{fy['file']}"].splitlines()[1:]]
-        assert sum(Decimal(r[11].replace(",", ".")) - Decimal(r[12].replace(",", ".")) for r in rows) == 0
-    # Seules les à-nouveaux du premier exercice sont dans le FEC ; ceux du suivant viennent de la clôture.
-    assert any(r.startswith("AN\t") for r in files["lyvre/fec/FEC20241231.txt"].splitlines())
-    assert not any(r.startswith("AN\t") for r in files["lyvre/fec/FEC20251231.txt"].splitlines())
-    for kind in ("sales", "purchases"):
-        for piece in json.loads(files[f"lyvre/n/{kind}.json"]):
-            assert piece["date"].startswith(str(REFERENCE_YEAR))
+    assert [fy["start"][:4] for fy in profile["fiscal_years"]] == [str(REFERENCE_YEAR - 2)]
+    assert [y["dir"] for y in profile["entered_years"]] == ["n1"] and profile["current_year"]["dir"] == "n"
+    rows = [line.split("\t") for line in files["lyvre/fec/FEC20241231.txt"].splitlines()[1:]]
+    assert sum(Decimal(r[11].replace(",", ".")) - Decimal(r[12].replace(",", ".")) for r in rows) == 0
+    assert any(r[0] == "AN" for r in rows)
+    assert "lyvre/fec/FEC20251231.txt" not in files
+    totals = {}
+    for folder, year in (("n1", REFERENCE_YEAR - 1), ("n", REFERENCE_YEAR)):
+        for kind in ("sales", "purchases"):
+            for piece in json.loads(files[f"lyvre/{folder}/{kind}.json"]):
+                assert piece["date"].startswith(str(year))
+        totals[folder] = json.loads(files["lyvre/expected.json"])[f"{folder}_totals"]["sales_untaxed"]
+    assert totals["n1"] != totals["n"]
+    # Le 5 janvier, l'exercice qui s'ouvre a déjà des pièces.
+    early = [p for p in json.loads(files["lyvre/n/purchases.json"]) if p["date"] <= f"{REFERENCE_YEAR}-01-05"]
+    assert len(early) >= 2 and all(date.fromisoformat(p["date"]).year == REFERENCE_YEAR for p in early)
+    # Le registre des immobilisations est repris en N-1 ; N ne porte que ses acquisitions.
+    assert len(json.loads(files["lyvre/n1/assets.json"])) > len(json.loads(files["lyvre/n/assets.json"])) >= 1
 
 
 def test_vat_number_key_is_computed_from_siren():

@@ -20,21 +20,27 @@ contents:
       ids.csv: 7f1f5945b40a6e5138a91ede80ee273982f92e75a5a774970d7cef9f0a864a87
   lyvre:
     path: lyvre/
-    format: lyvre-demo/1
+    format: lyvre-demo/2
     sha256:
-      expected.json: f8189a97cc0bded9c71faa0e3ad48be67e1eeb6cc0c4a33f9f2ad4410e537285
-      fec/FEC20241231.txt: dcefab7a48d158a3b7d60fd3db04ee1d806c557a82007e139feee5e5f362b226
-      fec/FEC20251231.txt: 89019b6f21999a27ef8d4d147b129e62e55b6899d17c2a82a7eafdb24c1bd2ea
+      expected.json: b4682d93d294c4fe0116e53467d0d20ec7f1f5a37bee651aab28eee67ed4021a
+      fec/FEC20241231.txt: 6bfaa959a874489a67e4a49e63bf09ace1703d7f765ab273e3c345dbb5cf2577
       n/aids.json: 4ad77f253801d232484660168c22e31030a5aff1de30eb5557ed29a54583d9b8
-      n/assets.json: 6ce0c45a31e9402f964c11ba9d1337fc090515696d1ebd31bfd0015380667b28
+      n/assets.json: b387f522dc4b33e45c98f35d554a551e7d7b52e943f4fd626df8badadfef084d
       n/deliveries.json: 96034063b63c1539778f2f6cca8ea53c87f3eaff08e4897e0dbd14f7cf3eff35
       n/entities.json: 2974b7f282dd1f95513dc6af7afbf30a799d5834a3e9a7be38ee2d808c3dcf3c
       n/entries.json: 0ef74cdefe02d59af7795000581abdbae45f89de3a68b7e7dc37aa073d93fdee
       n/products.json: c67328a5b720057d80421f1616ff9fe5e2a192a9fbbd7160a5558908fc34164c
-      n/purchases.json: 943a3ffa3c7c3f40a0099c8ac016c92ce5e0cb5d68000fdba7e1fe1bfdb96407
+      n/purchases.json: 39f50ecab0f318bb170b25efc2293b0f5c010f4396fffaf3ed82749f31e98044
       n/sales.json: 07fff347c1a188817246c39a36361af2b5dc8f48502480e223f7cc45e84e4974
       n/stock.json: 40e94a5e537e1bc9be528b6327363bc93bdd77cb39fd503116faafcca4ec8e1c
-      profile.json: 03d2a08099fbdc369184495543360d9bebbdad268b0b65b5696e656e0e5e6e2b
+      n1/aids.json: 3fc92e2f3c7f1a3ebd4e9dbd06a16f7aad3b57a8bf13ef3065e0a8fb1892be16
+      n1/assets.json: ae721c8b128775214b0f71a9dad70a54a279bfa8751c1e89f355167ce9e98a6e
+      n1/deliveries.json: 41687b1ab713df61fd8f0ca6169996e8c37384f1ddbc89cda94fbbc368e1474e
+      n1/entries.json: 3ca9a8f264092544ba7146370bad8e57e348ef4d0102a4b2bcad3cec51073ea4
+      n1/purchases.json: f64dcf8a7eba25f5fd0bf351ba20e202363799de198071c66f43150349327ed2
+      n1/sales.json: 386e101c6a4f53e579792502259c10d9c7533d99fd9f8823d6d6b3173ed89f4e
+      n1/stock.json: d612df5160ff6b771965a7460cfd3b72d02e7ec00edc17616a2815273a8188ea
+      profile.json: 18d54d79c69e13bab14700f59387b93de86e2986cefca3a056195fa5dc748b76
   fourmy:
     path: fourmy/
     format: fourmy-fixture/1

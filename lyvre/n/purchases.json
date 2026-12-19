@@ -1,5 +1,77 @@
 [
  {
+  "id": "c71db14a-6b66-5e62-bfac-560788498e3a",
+  "ref": "DIRECT-NRJ-DEBUT-20260103",
+  "date": "2026-01-03",
+  "entity": "DIRECT NRJ",
+  "lines": [
+   {
+    "label": "Gazole non routier, livraison",
+    "quantity": 4000.0,
+    "unit": "L",
+    "unit_price": "1.05",
+    "vat_rate": "20",
+    "account": "602"
+   }
+  ],
+  "untaxed": "4200.00",
+  "tax": "840.00",
+  "total": "5040.00",
+  "invoice_number": "GNR-0103",
+  "payment": {
+   "date": "2026-02-02",
+   "amount": "5040.00"
+  }
+ },
+ {
+  "id": "8e7b8ee4-7d16-5a9f-abb9-a436368fb792",
+  "ref": "CETA-DE-GUYANNE-DEBUT-20260105",
+  "date": "2026-01-05",
+  "entity": "CETA DE GUYANNE",
+  "lines": [
+   {
+    "label": "Adhésion et appui technique",
+    "quantity": 1.0,
+    "unit": null,
+    "unit_price": "1450.00",
+    "vat_rate": "20",
+    "account": "628"
+   }
+  ],
+  "untaxed": "1450.00",
+  "tax": "290.00",
+  "total": "1740.00",
+  "invoice_number": "CETA-0105",
+  "payment": {
+   "date": "2026-02-04",
+   "amount": "1740.00"
+  }
+ },
+ {
+  "id": "bb9badc3-0195-507b-bb3e-7dd3d890b6da",
+  "ref": "CHARENTES-ELLIANCE-DEBUT-20260106",
+  "date": "2026-01-06",
+  "entity": "CHARENTES ELLIANCE",
+  "lines": [
+   {
+    "label": "Aliment minéral vaches laitières",
+    "quantity": 1800.0,
+    "unit": "kg",
+    "unit_price": "0.95",
+    "vat_rate": "10",
+    "account": "601"
+   }
+  ],
+  "untaxed": "1710.00",
+  "tax": "171.00",
+  "total": "1881.00",
+  "invoice_number": "MIN-0106",
+  "payment": {
+   "date": "2026-02-05",
+   "amount": "1881.00"
+  }
+ },
+ {
   "id": "6579d9c8-3e46-578b-a3ec-0576a0428c64",
   "ref": "BLEU-2026INT",
   "date": "2026-01-15",
@@ -175,23 +247,7 @@
     "unit_price": "2500.00",
     "vat_rate": "20",
     "account": "6161"
-   }
-  ],
-  "untaxed": "2500.00",
-  "tax": "500.00",
-  "total": "3000.00",
-  "invoice_number": "ASS",
-  "payment": {
-   "date": "2026-04-14",
-   "amount": "3000.00"
-  }
- },
- {
-  "id": "8b31e972-9d71-551f-9d10-8b629f5e1ace",
-  "ref": "GROUPETTO-2026ASS",
-  "date": "2026-03-15",
-  "entity": "GROUPETTO",
-  "lines": [
+   },
    {
     "label": "Ass mat",
     "quantity": 1.0,
@@ -199,23 +255,7 @@
     "unit_price": "5400.00",
     "vat_rate": "20",
     "account": "6161"
-   }
-  ],
-  "untaxed": "5400.00",
-  "tax": "1080.00",
-  "total": "6480.00",
-  "invoice_number": "ASS",
-  "payment": {
-   "date": "2026-04-14",
-   "amount": "6480.00"
-  }
- },
- {
-  "id": "8b31e972-9d71-551f-9d10-8b629f5e1ace",
-  "ref": "GROUPETTO-2026ASS",
-  "date": "2026-03-15",
-  "entity": "GROUPETTO",
-  "lines": [
+   },
    {
     "label": "Ass bat",
     "quantity": 1.0,
@@ -225,13 +265,13 @@
     "account": "6161"
    }
   ],
-  "untaxed": "1500.00",
-  "tax": "300.00",
-  "total": "1800.00",
+  "untaxed": "9400.00",
+  "tax": "1880.00",
+  "total": "11280.00",
   "invoice_number": "ASS",
   "payment": {
    "date": "2026-04-14",
-   "amount": "1800.00"
+   "amount": "11280.00"
   }
  },
  {

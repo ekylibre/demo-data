@@ -152,7 +152,9 @@ def run(today: date, env: dict[str, str]) -> list[Check]:
     expected = json.loads((ROOT / "lyvre" / "expected.json").read_text("utf-8"))
     sales = json.loads((ROOT / "lyvre" / "n" / "sales.json").read_text("utf-8"))
     deliveries = json.loads((ROOT / "lyvre" / "n" / "deliveries.json").read_text("utf-8"))
-    assets = json.loads((ROOT / "lyvre" / "n" / "assets.json").read_text("utf-8"))
+    sales_prev = json.loads((ROOT / "lyvre" / "n1" / "sales.json").read_text("utf-8"))
+    # Registre repris en N-1 (n1/), acquisitions de N (n/) : format lyvre-demo/2.
+    assets = [a for folder in ("n1", "n") for a in json.loads((ROOT / "lyvre" / folder / "assets.json").read_text("utf-8"))]
     farm_name = (ROOT / "ref" / "farm.yml").read_text("utf-8").split("\nname: ", 1)[1].split("\n", 1)[0].strip()
     sales_past = [s for s in sales if s.get("document", "invoice") == "invoice" and clock.past(s["date"])]
 
@@ -168,11 +170,17 @@ def run(today: date, env: dict[str, str]) -> list[Check]:
         return "ok", f"{n - 2}, {prev} ({years[str(prev)]}), {n} ({years[str(n)]})"
     check("US-1", "Lyvre : exercices N-2 à N, N-1 arrêté, N ouvert", fiscal_years)
 
-    def result_prev():
-        got = money(lyvre.tool("get_balances", prefixes="6 7", fiscal_year=str(prev))["total_debit_minus_credit"])
-        want = -Decimal(expected["fec/FEC20251231.txt"]["result_cents"]) / 100
-        return ("ok" if got == want else "échec"), f"résultat N-1 {-got} € (attendu {-want} €)"
-    check("US-1", "Lyvre : résultat de N-1 = FEC du jeu", result_prev)
+    def result_fec():
+        got = money(lyvre.tool("get_balances", prefixes="6 7", fiscal_year=str(n - 2))["total_debit_minus_credit"])
+        want = -Decimal(expected[f"fec/FEC{REFERENCE_YEAR - 2}1231.txt"]["result_cents"]) / 100
+        return ("ok" if got == want else "échec"), f"résultat N-2 {-got} € (attendu {-want} €)"
+    check("US-1", "Lyvre : résultat de N-2 = FEC du jeu", result_fec)
+
+    def revenue_prev():
+        got = money(lyvre.tool("get_balances", prefixes="701", fiscal_year=str(prev))["total_debit_minus_credit"])
+        want = sum(Decimal(s["untaxed"]) for s in sales_prev if s.get("document", "invoice") == "invoice")
+        return ("ok" if -got == want else "échec"), f"ventes 701 de N-1 : {-got} € HT (attendu {want} €)"
+    check("US-1", "Lyvre : chiffre d'affaires de N-1 saisi = pièces du jeu (n1/)", revenue_prev)
 
     def sales_n():
         got = lyvre.tool("list_sales", date_from=f"{n}-01-01", date_to=f"{n}-12-31", limit=200)

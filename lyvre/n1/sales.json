@@ -1,0 +1,375 @@
+[
+ {
+  "id": "9304e3bb-fc01-5c0e-892c-3dbedb51349f",
+  "ref": "LAIT-202501",
+  "date": "2025-01-30",
+  "entity": "TERRILACTI",
+  "lines": [
+   {
+    "label": "Lait de vache, janvier",
+    "quantity": 7280.0,
+    "unit": "L",
+    "unit_price": "0.55",
+    "vat_rate": "5.5",
+    "account": "7012"
+   }
+  ],
+  "untaxed": "4004.00",
+  "tax": "220.22",
+  "total": "4224.22",
+  "document": "invoice",
+  "payment": {
+   "date": "2025-01-30",
+   "amount": "4224.22"
+  }
+ },
+ {
+  "id": "39444dbb-3aa9-5f7a-92ef-0b3795393b2f",
+  "ref": "LAIT-202502",
+  "date": "2025-02-27",
+  "entity": "TERRILACTI",
+  "lines": [
+   {
+    "label": "Lait de vache, février",
+    "quantity": 7280.0,
+    "unit": "L",
+    "unit_price": "0.55",
+    "vat_rate": "5.5",
+    "account": "7012"
+   }
+  ],
+  "untaxed": "4004.00",
+  "tax": "220.22",
+  "total": "4224.22",
+  "document": "invoice",
+  "payment": {
+   "date": "2025-02-27",
+   "amount": "4224.22"
+  }
+ },
+ {
+  "id": "dbbdfd2d-4331-57b9-9333-74d3a0b33088",
+  "ref": "LAIT-202503",
+  "date": "2025-03-31",
+  "entity": "TERRILACTI",
+  "lines": [
+   {
+    "label": "Lait de vache, mars",
+    "quantity": 7280.0,
+    "unit": "L",
+    "unit_price": "0.55",
+    "vat_rate": "5.5",
+    "account": "7012"
+   }
+  ],
+  "untaxed": "4004.00",
+  "tax": "220.22",
+  "total": "4224.22",
+  "document": "invoice",
+  "payment": {
+   "date": "2025-03-31",
+   "amount": "4224.22"
+  }
+ },
+ {
+  "id": "53efff5e-703a-5924-aba2-a858c67c1702",
+  "ref": "LAIT-202504",
+  "date": "2025-04-30",
+  "entity": "TERRILACTI",
+  "lines": [
+   {
+    "label": "Lait de vache, avril",
+    "quantity": 7280.0,
+    "unit": "L",
+    "unit_price": "0.55",
+    "vat_rate": "5.5",
+    "account": "7012"
+   }
+  ],
+  "untaxed": "4004.00",
+  "tax": "220.22",
+  "total": "4224.22",
+  "document": "invoice",
+  "payment": {
+   "date": "2025-04-30",
+   "amount": "4224.22"
+  }
+ },
+ {
+  "id": "ad370265-14e3-5171-8f22-e71ca2f3617b",
+  "ref": "LAIT-202505",
+  "date": "2025-05-30",
+  "entity": "TERRILACTI",
+  "lines": [
+   {
+    "label": "Lait de vache, mai",
+    "quantity": 7280.0,
+    "unit": "L",
+    "unit_price": "0.55",
+    "vat_rate": "5.5",
+    "account": "7012"
+   }
+  ],
+  "untaxed": "4004.00",
+  "tax": "220.22",
+  "total": "4224.22",
+  "document": "invoice",
+  "payment": {
+   "date": "2025-05-30",
+   "amount": "4224.22"
+  }
+ },
+ {
+  "id": "211f673d-933e-5d5c-b427-d37805b6bffc",
+  "ref": "LAIT-202506",
+  "date": "2025-06-30",
+  "entity": "TERRILACTI",
+  "lines": [
+   {
+    "label": "Lait de vache, juin",
+    "quantity": 7280.0,
+    "unit": "L",
+    "unit_price": "0.55",
+    "vat_rate": "5.5",
+    "account": "7012"
+   }
+  ],
+  "untaxed": "4004.00",
+  "tax": "220.22",
+  "total": "4224.22",
+  "document": "invoice",
+  "payment": {
+   "date": "2025-06-30",
+   "amount": "4224.22"
+  }
+ },
+ {
+  "id": "41ff5522-b219-54ef-be19-7e7dafb2ab4c",
+  "ref": "LAIT-202507",
+  "date": "2025-07-30",
+  "entity": "TERRILACTI",
+  "lines": [
+   {
+    "label": "Lait de vache, juillet",
+    "quantity": 7280.0,
+    "unit": "L",
+    "unit_price": "0.55",
+    "vat_rate": "5.5",
+    "account": "7012"
+   }
+  ],
+  "untaxed": "4004.00",
+  "tax": "220.22",
+  "total": "4224.22",
+  "document": "invoice",
+  "payment": {
+   "date": "2025-07-30",
+   "amount": "4224.22"
+  }
+ },
+ {
+  "id": "e41df661-60e7-56fb-a383-dcbc0d9df4ec",
+  "ref": "BLE-TENDRE-2025",
+  "date": "2025-08-04",
+  "entity": "CHARENTES ELLIANCE",
+  "lines": [
+   {
+    "label": "Blé tendre, récolte",
+    "quantity": 2659.6,
+    "unit": "q",
+    "unit_price": "19.32",
+    "vat_rate": "5.5",
+    "account": "7011",
+    "article": "ART-PROD-BLE"
+   }
+  ],
+  "untaxed": "51383.47",
+  "tax": "2826.09",
+  "total": "54209.56",
+  "document": "invoice",
+  "deliveries": [
+   "716ca640-14d4-5223-b9b9-98cec42667d0",
+   "1e8b5942-cd83-5acb-9f30-74797d939156"
+  ],
+  "payment": {
+   "date": "2025-09-03",
+   "amount": "54209.56"
+  }
+ },
+ {
+  "id": "ded23e7f-339b-5c7a-b28a-cbd604bc0423",
+  "ref": "LAIT-202508",
+  "date": "2025-08-30",
+  "entity": "TERRILACTI",
+  "lines": [
+   {
+    "label": "Lait de vache, août",
+    "quantity": 7280.0,
+    "unit": "L",
+    "unit_price": "0.55",
+    "vat_rate": "5.5",
+    "account": "7012"
+   }
+  ],
+  "untaxed": "4004.00",
+  "tax": "220.22",
+  "total": "4224.22",
+  "document": "invoice",
+  "payment": {
+   "date": "2025-08-30",
+   "amount": "4224.22"
+  }
+ },
+ {
+  "id": "08504a84-ee53-59c7-96c0-66c34b859f7c",
+  "ref": "LAIT-202509",
+  "date": "2025-09-30",
+  "entity": "TERRILACTI",
+  "lines": [
+   {
+    "label": "Lait de vache, septembre",
+    "quantity": 7280.0,
+    "unit": "L",
+    "unit_price": "0.55",
+    "vat_rate": "5.5",
+    "account": "7012"
+   }
+  ],
+  "untaxed": "4004.00",
+  "tax": "220.22",
+  "total": "4224.22",
+  "document": "invoice",
+  "payment": {
+   "date": "2025-09-30",
+   "amount": "4224.22"
+  }
+ },
+ {
+  "id": "583069c4-27c3-5463-a726-a5ef606adfa4",
+  "ref": "TOURNESOL-2025",
+  "date": "2025-10-09",
+  "entity": "CHARENTES ELLIANCE",
+  "lines": [
+   {
+    "label": "Tournesol, récolte",
+    "quantity": 177.6,
+    "unit": "q",
+    "unit_price": "40.48",
+    "vat_rate": "5.5",
+    "account": "7011",
+    "article": "ART-PROD-TOURNESOL"
+   }
+  ],
+  "untaxed": "7189.25",
+  "tax": "395.41",
+  "total": "7584.66",
+  "document": "invoice",
+  "deliveries": [
+   "36e0ff5a-3ef7-5e41-af1b-5a1e6b1fddd7"
+  ],
+  "payment": {
+   "date": "2025-11-08",
+   "amount": "7584.66"
+  }
+ },
+ {
+  "id": "f480f5ba-726e-56c5-bafe-2b1dc222cd4a",
+  "ref": "SOJA-2025",
+  "date": "2025-10-24",
+  "entity": "CHARENTES ELLIANCE",
+  "lines": [
+   {
+    "label": "Soja, récolte",
+    "quantity": 150.7,
+    "unit": "q",
+    "unit_price": "38.64",
+    "vat_rate": "5.5",
+    "account": "7011",
+    "article": "ART-PROD-SOJA"
+   }
+  ],
+  "untaxed": "5823.05",
+  "tax": "320.27",
+  "total": "6143.32",
+  "document": "invoice",
+  "deliveries": [
+   "3f7a6083-c9d6-50d8-9ce8-41ef01d8263e"
+  ],
+  "payment": {
+   "date": "2025-11-23",
+   "amount": "6143.32"
+  }
+ },
+ {
+  "id": "19245946-b198-5239-b202-d9346397faba",
+  "ref": "LAIT-202510",
+  "date": "2025-10-30",
+  "entity": "TERRILACTI",
+  "lines": [
+   {
+    "label": "Lait de vache, octobre",
+    "quantity": 7280.0,
+    "unit": "L",
+    "unit_price": "0.55",
+    "vat_rate": "5.5",
+    "account": "7012"
+   }
+  ],
+  "untaxed": "4004.00",
+  "tax": "220.22",
+  "total": "4224.22",
+  "document": "invoice",
+  "payment": {
+   "date": "2025-10-30",
+   "amount": "4224.22"
+  }
+ },
+ {
+  "id": "82c917c8-6225-59db-8f0e-298b269e99c1",
+  "ref": "LAIT-202511",
+  "date": "2025-11-30",
+  "entity": "TERRILACTI",
+  "lines": [
+   {
+    "label": "Lait de vache, novembre",
+    "quantity": 7280.0,
+    "unit": "L",
+    "unit_price": "0.55",
+    "vat_rate": "5.5",
+    "account": "7012"
+   }
+  ],
+  "untaxed": "4004.00",
+  "tax": "220.22",
+  "total": "4224.22",
+  "document": "invoice",
+  "payment": {
+   "date": "2025-11-30",
+   "amount": "4224.22"
+  }
+ },
+ {
+  "id": "6b832cc7-3506-5fee-a262-01392d3af807",
+  "ref": "LAIT-202512",
+  "date": "2025-12-30",
+  "entity": "TERRILACTI",
+  "lines": [
+   {
+    "label": "Lait de vache, décembre",
+    "quantity": 7280.0,
+    "unit": "L",
+    "unit_price": "0.55",
+    "vat_rate": "5.5",
+    "account": "7012"
+   }
+  ],
+  "untaxed": "4004.00",
+  "tax": "220.22",
+  "total": "4224.22",
+  "document": "invoice",
+  "payment": {
+   "date": "2025-12-30",
+   "amount": "4224.22"
+  }
+ }
+]

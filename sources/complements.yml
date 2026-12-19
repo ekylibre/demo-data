@@ -71,3 +71,41 @@ herd:
   - {label: "Génisses de plus de 2 ans", quantity: 18, unit: tête, unit_value: 1100.00, account: "3112"}
   - {label: "Génisses de 1 à 2 ans", quantity: 20, unit: tête, unit_value: 750.00, account: "3112"}
   - {label: "Veaux de moins d'un an", quantity: 24, unit: tête, unit_value: 260.00, account: "3113"}
+
+early_year:
+  # Achats des premiers jours de janvier, chaque année (M-6 : l'exercice en cours a des pièces dès le 5 janvier).
+  # `day` : MM-JJ dans l'année de l'exercice ; `account` : début de compte du plan agricole de Lyvre.
+  - {day: "01-03", entity: DIRECT NRJ, number: GNR, label: "Gazole non routier, livraison", quantity: 4000, unit: L,
+     unit_price: 1.05, vat_rate: "20", account: "602"}
+  - {day: "01-05", entity: CETA DE GUYANNE, number: CETA, label: "Adhésion et appui technique", quantity: 1,
+     unit_price: 1450.00, vat_rate: "20", account: "628"}
+  - {day: "01-06", entity: CHARENTES ELLIANCE, number: MIN, label: "Aliment minéral vaches laitières", quantity: 1800,
+     unit: kg, unit_price: 0.95, vat_rate: "10", account: "601"}
+
+previous_year:
+  # Exercice N-1 saisi comme N (M-6, format lyvre-demo/2) : mêmes règles, ces hypothèses remplacent celles de
+  # N. Ventes de lait, achats et salaires viennent des lignes de N-1 d'alamano ; récoltes et intrants de la
+  # campagne N-1 du générateur. Résultat distinct de N (D-2) : prix des céréales plus bas, aides et fermage
+  # de l'année.
+  grain_sales:
+    price_factor: 0.92     # prix de vente des récoltes N-1 = 92 % de ceux du catalogue (articles.yml)
+  investment: []           # aucun investissement en N-1 (le registre d'alamano est repris au 1er janvier)
+  rents:
+    - {date: "2025-11-11", entity: SCI Chênes verts, invoice: "FERMAGE-2025", label: "Fermage annuel", untaxed: 9640.00,
+       account: "6131", vat_rate: "0", payment_days: 0}
+  msa:
+    entity: MSA 17
+    quarters: [{date: "2025-01-15", amount: 4720.00}, {date: "2025-04-15", amount: 4720.00},
+               {date: "2025-07-15", amount: 4720.00}, {date: "2025-10-15", amount: 4720.00}]
+  aids:
+    items:
+      - {label: "Aide de base au revenu (ABR)", scheme: basic_income, amount: 20150.00, paid_on: "2025-10-16", account: "745"}
+      - {label: "Paiement redistributif", scheme: redistributive, amount: 4280.00, paid_on: "2025-10-16", account: "745"}
+      - {label: "Écorégime (niveau supérieur)", scheme: eco_scheme, amount: 7150.00, paid_on: "2025-12-15", account: "745"}
+      - {label: "Aide aux vaches laitières", scheme: coupled_animal, amount: 5480.00, paid_on: "2025-12-15", account: "743"}
+  herd:
+    # Cheptel laitier au 1er janvier N-1.
+    - {label: "Vaches laitières", quantity: 60, unit: tête, unit_value: 1320.00, account: "3112"}
+    - {label: "Génisses de plus de 2 ans", quantity: 17, unit: tête, unit_value: 1080.00, account: "3112"}
+    - {label: "Génisses de 1 à 2 ans", quantity: 21, unit: tête, unit_value: 740.00, account: "3112"}
+    - {label: "Veaux de moins d'un an", quantity: 23, unit: tête, unit_value: 255.00, account: "3113"}
