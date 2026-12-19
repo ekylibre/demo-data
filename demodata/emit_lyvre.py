@@ -8,7 +8,7 @@
   de livraison des récoltes (`deliveries.json`, un bon par jour de récolte, sans prix, facturés ensemble par
   la vente qu'ils citent). N-1 est saisi puis clos : à toute date, Lyvre montre un exercice clos complet et
   distinct, même en janvier quand N vient de s'ouvrir. Le registre des immobilisations est dans `n1/` ; `n/`
-  ne porte que les acquisitions de N. Tiers (`n/entities.json`) et catalogue des produits vendus
+  ne porte que les acquisitions de N. `n/stock.json` est l'inventaire de clôture de N-1 ; celui de N-2 est dans son FEC. Tiers (`n/entities.json`) et catalogue des produits vendus
   (`n/products.json`) valent pour les deux exercices et se chargent une fois, avant `n1/` ;
 - `expected.json` : agrégats de contrôle des FEC (même forme que les fixtures agri) et comptes des pièces.
 
@@ -437,7 +437,10 @@ def build(agro: Agronomy, src: Sources, reg: Registry) -> dict[str, str]:
         c = year_config(cfg, year)
         part = {"sales": sales(agro, src, c, year), "purchases": purchases(agro, src, c, year),
                 "assets": assets(agro, src, c, year, register=(k == 0)), "aids": aids(c, year),
-                "stock": stock(agro, c, year), "entries": entries(src, c, year)}
+                "entries": entries(src, c, year)}
+        if folder == "n":
+            # Inventaire de clôture de N-1 (= ouverture de N). Celui de N-2 est dans son FEC (comptes 3x).
+            part["stock"] = stock(agro, c, year)
         part["deliveries"] = deliveries(agro, part["sales"], year)
         parts[folder] = part
     all_sales = [p for part in parts.values() for p in part["sales"]]

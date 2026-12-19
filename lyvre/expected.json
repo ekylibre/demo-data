@@ -22,8 +22,7 @@
   "deliveries": 4,
   "entries": 28,
   "purchases": 16,
-  "sales": 15,
-  "stock": 5
+  "sales": 15
  },
  "n1_totals": {
   "sales_untaxed": "112443.77",

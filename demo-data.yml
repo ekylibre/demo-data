@@ -22,7 +22,7 @@ contents:
     path: lyvre/
     format: lyvre-demo/2
     sha256:
-      expected.json: b4682d93d294c4fe0116e53467d0d20ec7f1f5a37bee651aab28eee67ed4021a
+      expected.json: b5dfe7e2aedb4d14f8f816125dc91d21a5314d745ff2150e16ca703e2c4a86e8
       fec/FEC20241231.txt: 6bfaa959a874489a67e4a49e63bf09ace1703d7f765ab273e3c345dbb5cf2577
       n/aids.json: 4ad77f253801d232484660168c22e31030a5aff1de30eb5557ed29a54583d9b8
       n/assets.json: b387f522dc4b33e45c98f35d554a551e7d7b52e943f4fd626df8badadfef084d
@@ -39,7 +39,6 @@ contents:
       n1/entries.json: 3ca9a8f264092544ba7146370bad8e57e348ef4d0102a4b2bcad3cec51073ea4
       n1/purchases.json: f64dcf8a7eba25f5fd0bf351ba20e202363799de198071c66f43150349327ed2
       n1/sales.json: 386e101c6a4f53e579792502259c10d9c7533d99fd9f8823d6d6b3173ed89f4e
-      n1/stock.json: d612df5160ff6b771965a7460cfd3b72d02e7ec00edc17616a2815273a8188ea
       profile.json: 16b1483ef4cf4717fde10cbb0ce7426ab105611e1ba16eb05104d7aa6e6f635e
   fourmy:
     path: fourmy/
