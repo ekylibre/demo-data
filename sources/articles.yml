@@ -17,6 +17,7 @@ inputs:
   FUMIER:               {name: Fumier de bovins de l'exploitation, kind: fertilizer, unit: ton, price: null, lexicon_ref: cowshed_cattle_manure}
   MEXTRA:               {name: Mextra, kind: phyto, unit: liter, price: 38.50, amm: "9700173", lexicon_ref: 9700173_mextra, supplier: CHARENTES ELLIANCE}
   ATLANTIS_WG:          {name: Atlantis WG, kind: phyto, unit: kilogram, price: 92.00, amm: "2010419", lexicon_ref: 2010419_atlantis_wg, supplier: CHARENTES ELLIANCE}
+  DEFI:                 {name: Défi, kind: phyto, unit: liter, price: 11.80, amm: "8700462", lexicon_ref: 8700462_defi, supplier: CHARENTES ELLIANCE}
   AVIATOR_XPRO:         {name: Aviator Xpro, kind: phyto, unit: liter, price: 61.00, amm: "2110178", lexicon_ref: 2110178_aviator_xpro, supplier: CHARENTES ELLIANCE}
   CALLISTO:             {name: Callisto, kind: phyto, unit: liter, price: 45.80, amm: "9900047", lexicon_ref: 9900047_callisto, supplier: CHARENTES ELLIANCE}
   BROMOTRIL_225:        {name: Bromotril 225, kind: phyto, unit: liter, price: 55.00, amm: "8700012", lexicon_ref: 8700012_bromotril_225, supplier: CHARENTES ELLIANCE}

@@ -355,6 +355,49 @@
   }
  },
  {
+  "id": "e5f5a315-e325-5d43-99c8-63705854c36d",
+  "ref": "CHARENTES-ELLIANCE-INTRANTS-202610",
+  "date": "2026-10-09",
+  "entity": "CHARENTES ELLIANCE",
+  "lines": [
+   {
+    "label": "Défi",
+    "quantity": 152.0,
+    "unit": "L",
+    "unit_price": "11.80",
+    "vat_rate": "10",
+    "account": "60113",
+    "article": "ART-DEFI"
+   },
+   {
+    "label": "Semence de méteil triticale pois",
+    "quantity": 205.4,
+    "unit": "kg",
+    "unit_price": "0.78",
+    "vat_rate": "10",
+    "account": "60112",
+    "article": "ART-METEIL_SEED"
+   },
+   {
+    "label": "Semence de blé tendre Rubisko",
+    "quantity": 7346.4,
+    "unit": "kg",
+    "unit_price": "0.62",
+    "vat_rate": "10",
+    "account": "60112",
+    "article": "ART-WHEAT_SEED_RUBISKO"
+   }
+  ],
+  "untaxed": "6508.58",
+  "tax": "650.86",
+  "total": "7159.44",
+  "invoice_number": "APPRO-10",
+  "payment": {
+   "date": "2026-11-23",
+   "amount": "7159.44"
+  }
+ },
+ {
   "id": "7ba15ef2-d10d-56c3-b06d-fa6eb1404897",
   "ref": "SCI-CHENES-VERTS-FERMAGE-2026",
   "date": "2026-11-11",

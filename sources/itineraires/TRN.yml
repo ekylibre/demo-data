@@ -23,3 +23,12 @@ steps:
     tools: [CLAAS_98_SL, REM_18]
     doers: [DJ]
     outputs: [{article: PROD-TOURNESOL, yield: 27, unit: quintal_per_hectare, spread: 0.15}]
+  # Travaux d'hiver (J-1), ajoutés en fin de liste pour ne pas changer les tirages des étapes précédentes.
+  - {procedure: superficial_plowing, label: Destruction du couvert d'interculture, year: -1, window: [12-02, 12-20], hours_per_ha: 0.4, tools: [TRAC_745, PLOW_03], doers: [AJ]}
+  - procedure: organic_fertilizing
+    label: Épandage de fumier
+    window: [01-12, 02-05]
+    hours_per_ha: 0.8
+    tools: [TRAC_745, SPREADER_TRAILER]
+    doers: [YJ]
+    inputs: [{article: FUMIER, dose: 20, unit: ton_per_hectare}]

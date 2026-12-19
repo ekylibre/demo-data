@@ -9,6 +9,8 @@
   compléments (retours de test) : une fiche sol du référentiel par parcelle, production de référence connue pour
   chaque activité, photos JPEG < 2 Mio sans EXIF et licence présente, avatars conformes, siège placé,
   TVA conforme au SIREN et identique dans ref/, Lyvre et Fourmy ;
+- calendrier (J-1) : au 1er de chaque mois, après décalage des dates, au moins une intervention faite dans les
+  60 derniers jours et une prévue dans les 30 jours à venir ;
 - Lyvre : FEC lisibles (18 colonnes), écritures équilibrées, agrégats égaux à expected.json, pièces de N cohérentes ;
 - confidentialité : aucun IBAN autre que celui de démo ; aucun des noms interdits (variable DEMO_FORBIDDEN_NAMES,
   une valeur par ligne ou séparées par « ; », fournie par un secret de la CI) dans les fichiers publiés.
@@ -32,7 +34,10 @@ sys.path.insert(0, str(ROOT))
 import yaml  # noqa: E402
 from shapely import wkt  # noqa: E402
 
+from datetime import date, datetime, timedelta  # noqa: E402
+
 from demodata import CAMPAIGNS, REFERENCE_YEAR  # noqa: E402
+from demodata.dates import delta_for, shift_datetime  # noqa: E402
 from demodata.emit_ref import DEMO_IBAN, fr_vat_number  # noqa: E402
 from demodata.ids import uid  # noqa: E402
 
@@ -127,6 +132,20 @@ def fourmy(data: dict) -> None:
     fx = json.loads((ROOT / "fourmy" / "gaec-joulin.json").read_text(encoding="utf-8"))
     check(len(fx["tables"]["land_parcels"]) == expected["parcels"], "manifeste : nombre de parcelles")
     check(len(fx["tables"]["interventions"]) == expected["interventions"], "manifeste : nombre d'interventions")
+
+
+def calendar(years=(REFERENCE_YEAR, REFERENCE_YEAR + 1)) -> None:
+    """Critère d'acceptation des démos : à toute date, du fait récent et du prévu proche (Fourmy)."""
+    fx = json.loads((ROOT / "fourmy" / "gaec-joulin.json").read_text(encoding="utf-8"))
+    starts = [datetime.fromisoformat(i["started_at"]) for i in fx["tables"]["interventions"]]
+    for year in years:
+        for month in range(1, 13):
+            today = date(year, month, 1)
+            shifted = sorted(shift_datetime(s, delta_for(today)).date() for s in starts)
+            done = any(today - timedelta(days=60) <= d <= today for d in shifted)
+            planned = any(today < d <= today + timedelta(days=30) for d in shifted)
+            check(done, f"calendrier : aucune intervention faite dans les 60 jours avant le {today}")
+            check(planned, f"calendrier : aucune intervention prévue dans les 30 jours après le {today}")
 
 
 def fourmy_complements(name: str, fx: dict) -> None:
@@ -263,6 +282,7 @@ def main() -> int:
     data = manifest()
     ref()
     fourmy(data)
+    calendar()
     lyvre()
     confidentiality()
     if errors:

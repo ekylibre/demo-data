@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import yaml
 
-from . import CAMPAIGNS, FARM_CODE, FARM_NAME
+from . import FARM_CODE, FARM_NAME
 from .agronomy import Agronomy
 from .ids import Registry, uid
 from .sources import Sources
@@ -17,7 +17,6 @@ FORMAT = "aiffel-demo/1"
 
 
 def build(agro: Agronomy, src: Sources, reg: Registry) -> str:
-    last = CAMPAIGNS[-1]
     memory = []
     for p in agro.parcels.values():
         memory.append({"kind": "alias", "text": p.name, "ref": f"PARC-{p.code}", "uuid": uid(f"PARC-{p.code}"),
@@ -43,8 +42,8 @@ def build(agro: Agronomy, src: Sources, reg: Registry) -> str:
         "memory": memory,
         "welcome": (f"Bonjour, je suis Duke, l'assistant du {FARM_NAME} à Saint-Porchaire (Charente-Maritime) : "
                     f"élevage laitier et {hectares:.0f} ha de cultures (blé, maïs ensilage, soja, tournesol, luzerne). "
-                    f"Je lis le parcellaire et les interventions dans Fourmy, la comptabilité dans Lyvre. "
-                    f"Campagne en cours : {last}. Cette démo est partagée : vos questions sont visibles des autres "
+                    "Je lis le parcellaire et les interventions dans Fourmy, la comptabilité dans Lyvre. "
+                    "Cette démo est partagée : vos questions sont visibles des autres "
                     "visiteurs, conservées 12 mois pour améliorer l'assistant, et les données sont remises à zéro "
                     "chaque nuit."),
     }

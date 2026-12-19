@@ -22,7 +22,7 @@ import shapely
 import yaml
 from shapely.geometry import MultiPolygon, Polygon
 
-from . import CAMPAIGNS, FARM_CODE, FARM_NAME
+from . import CAMPAIGNS, FARM_CODE, FARM_NAME, REFERENCE_YEAR
 from .agronomy import PARIS, Agronomy
 from .emit_ref import HQ_INSEE, HQ_LOCATION, fr_vat_number
 from .ids import Registry, uid
@@ -38,7 +38,7 @@ MACHINERY = {"TRACTEUR", "MATERIEL DE PLANTATION", "TRAVAIL DU SOL", "EPANDAGE /
 VINE_ONLY = {"grape_reaper", "grape_trailer", "wine_press", "hand_drawn", "corker"}
 REF_TYPES = {"target": "land_parcel", "input": "article", "output": "article", "tool": "equipment", "doer": "person"}
 STORE = "S05_D06"  # Aire de stockage fourrage et matériel : lieu des mouvements de stock
-TRACKED_CAMPAIGN = CAMPAIGNS[-1]
+TRACKED_CAMPAIGN = REFERENCE_YEAR
 POSITIONS_FILE = "positions.csv"
 MINI_POSITIONS = 300
 POSITION_COLUMNS = ["binding_id", "time", "lon", "lat", "speed", "heading", "working"]
@@ -95,7 +95,7 @@ def build(agro: Agronomy, src: Sources, reg: Registry, mini: bool = False) -> tu
     t: dict[str, list[dict]] = {}
     if mini:
         # Dix chantiers de la campagne en cours (traces GPS, et selon la date du chargement, à venir) et leurs parcelles.
-        current = [i for i in agro.interventions if i.campaign == CAMPAIGNS[-1]]
+        current = [i for i in agro.interventions if i.campaign == REFERENCE_YEAR]
         interventions = current[::max(1, len(current) // 10)][:10]
         codes = {c for i in interventions for c in i.targets()}
         parcels = {k: v for k, v in agro.parcels.items() if k in codes}
@@ -108,7 +108,7 @@ def build(agro: Agronomy, src: Sources, reg: Registry, mini: bool = False) -> tu
     siret = str(company["siret"])
     # TVA de ref/farm.yml (clé calculée depuis le SIREN) : celle du manifeste d'alamano (FR17…) est fausse.
     t["farms"] = [{"id": farm_id, "name": FARM_NAME, "legal_name": FARM_NAME, "legal_form": "gaec",
-                   "siret": siret, "pacage": src.telepac(CAMPAIGNS[-1]).pacage,
+                   "siret": siret, "pacage": src.telepac(REFERENCE_YEAR).pacage,
                    "vat_number": fr_vat_number(siret[:9]), "naf_code": f"{naf[:2]}.{naf[2:]}",
                    "created_at": CREATED, "updated_at": CREATED}]
     t["campaigns"] = [{"id": reg.add("campagne", f"CAMP-{y}", f"Campagne {y}"), "year": y,
@@ -234,11 +234,11 @@ def build(agro: Agronomy, src: Sources, reg: Registry, mini: bool = False) -> tu
         "meta": {
             "label": "gaec-joulin",
             "description": "GAEC JOULIN, démo unifiée (ekylibre/demo-data, CC-BY-SA 4.0) : "
-                           f"campagnes {CAMPAIGNS[0]} à {CAMPAIGNS[-1]}, année de référence {CAMPAIGNS[-1]}",
+                           f"campagnes {CAMPAIGNS[0]} à {CAMPAIGNS[-1]}, année de référence {REFERENCE_YEAR}",
             "format": FORMAT,
             "exportedAt": CREATED,
             "farmId": farm_id,
-            "referenceYear": CAMPAIGNS[-1],
+            "referenceYear": REFERENCE_YEAR,
             "dateColumns": DATE_COLUMNS,
             "yearColumns": YEAR_COLUMNS,
             "positionsFile": POSITIONS_FILE,

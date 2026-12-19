@@ -37,3 +37,5 @@ steps:
     tools: [CLAAS_JAGUAR_870, REM_18, REM_11]
     doers: [DJ, AJ, YJ]
     outputs: [{article: PROD-MAIS-ENSILAGE, yield: 14, unit: ton_per_hectare, spread: 0.15}]
+  # Travaux d'hiver (J-1), ajoutés en fin de liste pour ne pas changer les tirages des étapes précédentes.
+  - {procedure: superficial_plowing, label: Destruction du couvert d'interculture, year: -1, window: [12-02, 12-20], hours_per_ha: 0.4, tools: [TRAC_745, PLOW_03], doers: [AJ]}

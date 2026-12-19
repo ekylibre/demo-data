@@ -39,13 +39,13 @@
   "entities": 18,
   "entries": 28,
   "products": 3,
-  "purchases": 13,
+  "purchases": 14,
   "sales": 15,
   "stock": 5
  },
  "n_totals": {
   "sales_untaxed": "151801.40",
-  "purchases_untaxed": "59242.65",
+  "purchases_untaxed": "65751.23",
   "aids": "37100.00"
  }
 }
