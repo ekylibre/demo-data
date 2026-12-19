@@ -18,7 +18,7 @@ Ekylibre, inchangée) et `sources/` (hypothèses écrites à la main) ; ils ne s
 | --- | --- | --- |
 | `ref/` | identité de la ferme, identifiants (UUID v5 par code), cas de décalage des dates | `demo-ref/1` |
 | `fourmy/` | fixture de la ferme (parcellaire, productions, matériel, intrants, interventions de 3 campagnes, stocks) et positions GPS (`positions.csv`) ; `mini/` : 5 parcelles pour les tests | `fourmy-fixture/1` |
-| `lyvre/` | profil, FEC des exercices N-2 et N-1 (`fec/`), pièces de l'exercice N (`n/` : ventes, achats, immobilisations, aides, stocks, écritures), agrégats de contrôle (`expected.json`) | `lyvre-demo/1` |
+| `lyvre/` | profil, FEC de l'exercice N-2 (`fec/`), pièces des exercices N-1 (`n1/`, saisi puis clos) et N (`n/` : ventes, achats, immobilisations, aides, stocks, écritures ; tiers et catalogue pour les deux), agrégats de contrôle (`expected.json`) | `lyvre-demo/2` |
 | `aiffel/` | ferme, agent Duke, connexions (noms des variables d'environnement, jamais de secret), alias de mémoire | `aiffel-demo/1` |
 | `demo-data.yml` | manifeste : version, campagnes, formats, SHA-256 de chaque fichier, comptes attendus | |
 
@@ -55,7 +55,7 @@ La génération est déterministe (aucune date du jour, aléa à graine fixe). C
 | l'assolement de chaque campagne | `sources/parcellaire.yml` |
 | un itinéraire technique (dates, doses, matériel, rendements) | `sources/itineraires/<culture>.yml` (voir `_LISEZMOI.md`) |
 | les intrants, prix et produits récoltés | `sources/articles.yml` |
-| les hypothèses comptables de l'exercice N (aides, fermage, MSA, cheptel, investissement) | `sources/complements.yml` |
+| les hypothèses comptables des exercices N et N-1 (`previous_year`) : aides, fermage, MSA, cheptel, investissement, pièces de début janvier | `sources/complements.yml` |
 
 Puis `uv run bin/build.py`, committer les fichiers générés avec la source. La CI (`.github/workflows/build.yml`)
 relance les tests, vérifie que la régénération ne change rien et lance `bin/validate.py`, avec le secret

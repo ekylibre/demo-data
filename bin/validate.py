@@ -9,7 +9,10 @@
   compléments (retours de test) : une fiche sol du référentiel par parcelle, production de référence connue pour
   chaque activité, photos JPEG < 2 Mio sans EXIF et licence présente, avatars conformes, siège placé,
   TVA conforme au SIREN et identique dans ref/, Lyvre et Fourmy ;
-- Lyvre : FEC lisibles (18 colonnes), écritures équilibrées, agrégats égaux à expected.json, pièces de N cohérentes ;
+- calendrier (J-1) : au 1er de chaque mois, après décalage des dates, au moins une intervention faite dans les
+  60 derniers jours et une prévue dans les 30 jours à venir ;
+- Lyvre : FEC lisibles (18 colonnes), écritures équilibrées, agrégats égaux à expected.json, libellés sans année ;
+  pièces de N-1 (n1/) et N (n/) cohérentes, dans leur exercice, sans identifiant partagé ;
 - confidentialité : aucun IBAN autre que celui de démo ; aucun des noms interdits (variable DEMO_FORBIDDEN_NAMES,
   une valeur par ligne ou séparées par « ; », fournie par un secret de la CI) dans les fichiers publiés.
 Code de sortie 1 au premier ensemble d'erreurs.
@@ -32,7 +35,10 @@ sys.path.insert(0, str(ROOT))
 import yaml  # noqa: E402
 from shapely import wkt  # noqa: E402
 
+from datetime import date, datetime, timedelta  # noqa: E402
+
 from demodata import CAMPAIGNS, REFERENCE_YEAR  # noqa: E402
+from demodata.dates import delta_for, shift_datetime  # noqa: E402
 from demodata.emit_ref import DEMO_IBAN, fr_vat_number  # noqa: E402
 from demodata.ids import uid  # noqa: E402
 
@@ -129,6 +135,20 @@ def fourmy(data: dict) -> None:
     check(len(fx["tables"]["interventions"]) == expected["interventions"], "manifeste : nombre d'interventions")
 
 
+def calendar(years=(REFERENCE_YEAR, REFERENCE_YEAR + 1)) -> None:
+    """Critère d'acceptation des démos : à toute date, du fait récent et du prévu proche (Fourmy)."""
+    fx = json.loads((ROOT / "fourmy" / "gaec-joulin.json").read_text(encoding="utf-8"))
+    starts = [datetime.fromisoformat(i["started_at"]) for i in fx["tables"]["interventions"]]
+    for year in years:
+        for month in range(1, 13):
+            today = date(year, month, 1)
+            shifted = sorted(shift_datetime(s, delta_for(today)).date() for s in starts)
+            done = any(today - timedelta(days=60) <= d <= today for d in shifted)
+            planned = any(today < d <= today + timedelta(days=30) for d in shifted)
+            check(done, f"calendrier : aucune intervention faite dans les 60 jours avant le {today}")
+            check(planned, f"calendrier : aucune intervention prévue dans les 30 jours après le {today}")
+
+
 def fourmy_complements(name: str, fx: dict) -> None:
     """Compléments des retours de test de demo.fourmy.org (04/12/2026)."""
     tables, upserts, meta = fx["tables"], fx.get("upserts", {}), fx["meta"]
@@ -196,50 +216,72 @@ def lyvre() -> None:
         check(exp["lines"] == len(rows) and exp["total_debit_cents"] == int(debit * 100)
               and exp["total_credit_cents"] == int(credit * 100), f"lyvre/{name} : totaux ≠ expected.json")
         check(exp["result_cents"] == -int((by_class["6"] + by_class["7"]) * 100), f"lyvre/{name} : résultat ≠ expected.json")
-    n = {k: json.loads((base / "n" / f"{k}.json").read_text(encoding="utf-8")) for k in expected["n"]}
+    shared = {k: json.loads((base / "n" / f"{k}.json").read_text(encoding="utf-8")) for k in ("entities", "products")}
+    names = {e["name"] for e in shared["entities"]}
+    articles = {p["article"] for p in shared["products"]}
+    all_ids: list[str] = []
+    # Exercices saisis (format 2) : N-1 dans n1/, N dans n/ ; tiers et catalogue dans n/, pour les deux.
+    for folder, fy_year in (("n1", REFERENCE_YEAR - 1), ("n", REFERENCE_YEAR)):
+        n = {k: json.loads((base / folder / f"{k}.json").read_text(encoding="utf-8")) for k in expected[folder]}
+        lyvre_pieces(folder, fy_year, n, expected[folder], names, articles)
+        all_ids += [row["id"] for rows in n.values() for row in rows]
+    dup = [k for k, v in Counter(all_ids).items() if v > 1]
+    check(not dup, f"lyvre : identifiants en double entre n1/ et n/ {dup[:3]}")
+    profile = json.loads((base / "profile.json").read_text(encoding="utf-8"))
+    check([y["dir"] for y in profile.get("entered_years", [])] + [profile["current_year"].get("dir")] == ["n1", "n"],
+          "lyvre/profile.json : exercices saisis attendus n1 puis n")
+    # J-2 : pas d'année dans les libellés des FEC non plus (seules les dates sont décalées au chargement).
+    year = re.compile(r"(?<!\d)20\d{2}(?!\d)")
+    for fy in profile["fiscal_years"]:
+        with open(base / fy["file"], encoding="utf-8") as f:
+            for r in list(csv.reader(f, delimiter="\t"))[1:]:
+                check(not year.search(r[10]), f"lyvre/{fy['file']} : année dans le libellé « {r[10]} »")
+
+
+def lyvre_pieces(folder: str, fy_year: int, n: dict, expected_counts: dict, names: set, articles: set) -> None:
+    where = f"lyvre/{folder}"
     for k, rows in n.items():
-        check(len(rows) == expected["n"][k], f"lyvre/n/{k}.json : {len(rows)} lignes, attendu {expected['n'][k]}")
-    names = {e["name"] for e in n["entities"]}
+        check(len(rows) == expected_counts[k], f"{where}/{k}.json : {len(rows)} lignes, attendu {expected_counts[k]}")
     for kind in ("sales", "purchases"):
         for p in n[kind]:
-            check(p["date"].startswith(str(REFERENCE_YEAR)), f"lyvre/n/{kind} {p['ref']} : date hors année de référence")
-            check(p["entity"] in names, f"lyvre/n/{kind} {p['ref']} : tiers {p['entity']} absent de entities.json")
-            check(Decimal(p["untaxed"]) + Decimal(p["tax"]) == Decimal(p["total"]), f"lyvre/n/{kind} {p['ref']} : HT + TVA ≠ TTC")
+            check(p["date"].startswith(str(fy_year)), f"{where}/{kind} {p['ref']} : date hors exercice {fy_year}")
+            check(p["entity"] in names, f"{where}/{kind} {p['ref']} : tiers {p['entity']} absent de n/entities.json")
+            check(Decimal(p["untaxed"]) + Decimal(p["tax"]) == Decimal(p["total"]), f"{where}/{kind} {p['ref']} : HT + TVA ≠ TTC")
     for e in n["entries"]:
-        check(sum(Decimal(l["debit"]) - Decimal(l["credit"]) for l in e["lines"]) == 0, f"lyvre/n/entries {e['id']} déséquilibrée")
+        check(e["date"].startswith(str(fy_year)), f"{where}/entries {e['id']} : date hors exercice {fy_year}")
+        check(sum(Decimal(l["debit"]) - Decimal(l["credit"]) for l in e["lines"]) == 0, f"{where}/entries {e['id']} déséquilibrée")
     for a in n["assets"]:
-        check(Decimal(a["prior_depreciation"]) <= Decimal(a["amount"]), f"lyvre/n/assets {a['code']} : amortissements > valeur")
+        check(Decimal(a["prior_depreciation"]) <= Decimal(a["amount"]), f"{where}/assets {a['code']} : amortissements > valeur")
     # Livraisons : chaque bon cite une vente qui le cite, chez le même client ; les bons d'une vente portent sa
     # quantité ; chaque article livré est au catalogue.
     sales = {s["id"]: s for s in n["sales"]}
-    articles = {p["article"] for p in n["products"]}
     for note in n["deliveries"]:
         sale = sales.get(note["sale"])
         check(sale is not None and note["id"] in sale.get("deliveries", []) and sale["entity"] == note["entity"],
-              f"lyvre/n/deliveries {note['id']} : vente absente ou d'un autre client")
-        check(note["date"].startswith(str(REFERENCE_YEAR)), f"lyvre/n/deliveries {note['id']} : date hors année de référence")
-        check(all(l["article"] in articles for l in note["lines"]), f"lyvre/n/deliveries {note['id']} : article hors catalogue")
+              f"{where}/deliveries {note['id']} : vente absente ou d'un autre client")
+        check(note["date"].startswith(str(fy_year)), f"{where}/deliveries {note['id']} : date hors exercice {fy_year}")
+        check(all(l["article"] in articles for l in note["lines"]), f"{where}/deliveries {note['id']} : article hors catalogue")
     for sale in sales.values():
         if sale.get("deliveries"):
             notes = [d for d in n["deliveries"] if d["sale"] == sale["id"]]
-            check(sorted(d["id"] for d in notes) == sorted(sale["deliveries"]), f"lyvre/n/sales {sale['ref']} : bons ≠ deliveries.json")
+            check(sorted(d["id"] for d in notes) == sorted(sale["deliveries"]), f"{where}/sales {sale['ref']} : bons ≠ deliveries.json")
             delivered = sum(Decimal(str(l["quantity"])) for d in notes for l in d["lines"])
-            check(delivered == Decimal(str(sale["lines"][0]["quantity"])), f"lyvre/n/sales {sale['ref']} : quantité livrée ≠ facturée")
+            check(delivered == Decimal(str(sale["lines"][0]["quantity"])), f"{where}/sales {sale['ref']} : quantité livrée ≠ facturée")
     # Aucun texte visible avec une année : les chargeurs décalent les dates, pas les libellés ni les numéros.
     year = re.compile(r"(?<!\d)20\d{2}(?!\d)")
     visible = ("label", "name", "program", "invoice_number", "description", "notes")
 
-    def walk(node, where):
+    def walk(node, path):
         if isinstance(node, dict):
             for key, value in node.items():
                 if key in visible and isinstance(value, str):
-                    check(not year.search(value), f"{where} : année dans « {value} » (non décalée au chargement)")
-                walk(value, where)
+                    check(not year.search(value), f"{path} : année dans « {value} » (non décalée au chargement)")
+                walk(value, path)
         elif isinstance(node, list):
             for value in node:
-                walk(value, where)
+                walk(value, path)
     for name, data in n.items():
-        walk(data, f"lyvre/n/{name}.json")
+        walk(data, f"{where}/{name}.json")
 
 
 def confidentiality() -> None:
@@ -263,6 +305,7 @@ def main() -> int:
     data = manifest()
     ref()
     fourmy(data)
+    calendar()
     lyvre()
     confidentiality()
     if errors:

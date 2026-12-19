@@ -1,0 +1,46 @@
+[
+ {
+  "id": "dc037ec4-6109-5bfc-9ad4-e7ad3b78a353",
+  "entity": "ASP",
+  "program": "PAC",
+  "scheme": "basic_income",
+  "campaign": 2025,
+  "label": "Aide de base au revenu (ABR)",
+  "amount": "20150.00",
+  "account": "745",
+  "paid_on": "2025-10-16"
+ },
+ {
+  "id": "041574ba-be2c-52df-90d5-dd22908c8378",
+  "entity": "ASP",
+  "program": "PAC",
+  "scheme": "redistributive",
+  "campaign": 2025,
+  "label": "Paiement redistributif",
+  "amount": "4280.00",
+  "account": "745",
+  "paid_on": "2025-10-16"
+ },
+ {
+  "id": "c98ef703-def9-5613-9f6e-fff4d8e780ae",
+  "entity": "ASP",
+  "program": "PAC",
+  "scheme": "eco_scheme",
+  "campaign": 2025,
+  "label": "Écorégime (niveau supérieur)",
+  "amount": "7150.00",
+  "account": "745",
+  "paid_on": "2025-12-15"
+ },
+ {
+  "id": "1e818661-c306-5a2d-889b-2cedc90ead71",
+  "entity": "ASP",
+  "program": "PAC",
+  "scheme": "coupled_animal",
+  "campaign": 2025,
+  "label": "Aide aux vaches laitières",
+  "amount": "5480.00",
+  "account": "743",
+  "paid_on": "2025-12-15"
+ }
+]

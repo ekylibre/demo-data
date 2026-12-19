@@ -205,7 +205,7 @@ memory:
   text: David JOULIN
   ref: PERS-DJ
   uuid: 1e6ba3c6-3ac6-5325-9bc6-8366ee2c10dd
-  note: manager
+  note: permanent_worker
 - kind: alias
   text: Yvan JOULIN
   ref: PERS-YJ
@@ -216,7 +216,17 @@ memory:
   ref: PERS-JY
   uuid: 708c9a82-a252-55fa-be21-e60564d759e2
   note: inseminator
+- kind: alias
+  text: Laurent JOULIN
+  ref: PERS-LJ
+  uuid: 037a46df-0e46-5d3c-b16d-ef8ffa42cf22
+  note: associate
+- kind: alias
+  text: Dominique JOULIN
+  ref: PERS-DOJ
+  uuid: 8f2ef2d6-1264-5326-a111-8cdba90c8d1f
+  note: associate
 welcome: 'Bonjour, je suis Duke, l''assistant du GAEC JOULIN à Saint-Porchaire (Charente-Maritime) : élevage laitier et 112
   ha de cultures (blé, maïs ensilage, soja, tournesol, luzerne). Je lis le parcellaire et les interventions dans Fourmy, la
-  comptabilité dans Lyvre. Campagne en cours : 2026. Cette démo est partagée : vos questions sont visibles des autres visiteurs,
-  conservées 12 mois pour améliorer l''assistant, et les données sont remises à zéro chaque nuit.'
+  comptabilité dans Lyvre. Cette démo est partagée : vos questions sont visibles des autres visiteurs, conservées 12 mois
+  pour améliorer l''assistant, et les données sont remises à zéro chaque nuit.'

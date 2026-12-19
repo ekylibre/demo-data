@@ -1,0 +1,58 @@
+[
+ {
+  "id": "716ca640-14d4-5223-b9b9-98cec42667d0",
+  "date": "2025-07-12",
+  "entity": "CHARENTES ELLIANCE",
+  "sale": "e41df661-60e7-56fb-a383-dcbc0d9df4ec",
+  "lines": [
+   {
+    "article": "ART-PROD-BLE",
+    "label": "Blé tendre, récolte",
+    "quantity": 1517.4,
+    "unit": "q"
+   }
+  ]
+ },
+ {
+  "id": "1e8b5942-cd83-5acb-9f30-74797d939156",
+  "date": "2025-07-15",
+  "entity": "CHARENTES ELLIANCE",
+  "sale": "e41df661-60e7-56fb-a383-dcbc0d9df4ec",
+  "lines": [
+   {
+    "article": "ART-PROD-BLE",
+    "label": "Blé tendre, récolte",
+    "quantity": 1142.2,
+    "unit": "q"
+   }
+  ]
+ },
+ {
+  "id": "36e0ff5a-3ef7-5e41-af1b-5a1e6b1fddd7",
+  "date": "2025-09-19",
+  "entity": "CHARENTES ELLIANCE",
+  "sale": "583069c4-27c3-5463-a726-a5ef606adfa4",
+  "lines": [
+   {
+    "article": "ART-PROD-TOURNESOL",
+    "label": "Tournesol, récolte",
+    "quantity": 177.6,
+    "unit": "q"
+   }
+  ]
+ },
+ {
+  "id": "3f7a6083-c9d6-50d8-9ce8-41ef01d8263e",
+  "date": "2025-10-04",
+  "entity": "CHARENTES ELLIANCE",
+  "sale": "f480f5ba-726e-56c5-bafe-2b1dc222cd4a",
+  "lines": [
+   {
+    "article": "ART-PROD-SOJA",
+    "label": "Soja, récolte",
+    "quantity": 150.7,
+    "unit": "q"
+   }
+  ]
+ }
+]

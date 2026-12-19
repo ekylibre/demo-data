@@ -53,3 +53,14 @@ steps:
     tools: [CLAAS_98_SL, REM_18]
     doers: [DJ, AJ]
     outputs: [{article: PROD-BLE, yield: 72, unit: quintal_per_hectare, spread: 0.12}]
+  # Désherbage d'automne (J-1), ajouté en fin de liste pour ne pas changer les tirages des étapes précédentes.
+  # Défi (prosulfocarbe, AMM 8700462) : 3 L/ha sur blé, une application (E-Phy).
+  - procedure: spraying
+    label: Désherbage d'automne
+    year: -1
+    window: [11-03, 11-25]
+    hours_per_ha: 0.25
+    tools: [TRAC_745, PULVE_01]
+    doers: [DJ]
+    purposes: [herbicide]
+    inputs: [{article: DEFI, dose: 3, unit: liter_per_hectare}]

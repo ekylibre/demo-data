@@ -17,7 +17,7 @@ from pyproj import Geod
 from shapely.geometry import MultiPolygon, Polygon
 from shapely.geometry.base import BaseGeometry
 
-from . import CAMPAIGNS, SEED
+from . import CAMPAIGNS, FARM_NAME, SEED
 from .ids import slug
 from .sources import Sources
 
@@ -177,6 +177,25 @@ def build(src: Sources, sources_dir: Path) -> Agronomy:
     people = {w["code"]: Person(code=w["code"], name=w["name"], first_name=w["first_name"],
                                 last_name=w["last_name"], role=w["kind"], email=w["email"])
               for w in src.workers}
+    # J-3 : les associés sont ceux de ref/farm.yml (tiers d'alamano liés à la ferme, confirmés par David le
+    # 19/12/2026 : Christian, Laurent et Dominique JOULIN). Une personne d'alamano du même nom devient associée ;
+    # les autres associés sont ajoutés, code = initiales (complétées par le prénom si le code est pris).
+    for a in associates(src):
+        same = [p for p in people.values() if (p.first_name, p.last_name) == (a["first_name"], a["last_name"])]
+        if same:
+            same[0].role = "associate"
+            continue
+        code, k = a["first_name"][0] + a["last_name"][0], 1
+        while code in people:
+            k += 1
+            code = a["first_name"][:k].upper() + a["last_name"][0]
+        people[code] = Person(code=code, name=f"{a['first_name']} {a['last_name']}", first_name=a["first_name"],
+                              last_name=a["last_name"], role="associate", email=None)
+    # Aucun autre associé ni gérant : le gérant d'alamano reste dans l'équipe comme salarié.
+    for p in people.values():
+        if p.role in ("associate", "manager") and (p.first_name, p.last_name) not in {
+                (a["first_name"], a["last_name"]) for a in associates(src)}:
+            p.role = "permanent_worker"
 
     articles = {}
     for group in ("inputs", "harvests"):
@@ -193,6 +212,12 @@ def build(src: Sources, sources_dir: Path) -> Agronomy:
     _check_references(agro)
     agro.interventions = _interventions(agro)
     return agro
+
+
+def associates(src: Sources) -> list[dict]:
+    """Associés du GAEC : tiers personnes d'alamano liés à la ferme par un lien de gestion (ref/farm.yml)."""
+    return [{"first_name": e["first_name"], "last_name": e["last_name"]} for e in src.entities
+            if e["linked_to"] == FARM_NAME and e["link"] == "management"]
 
 
 def _check_references(agro: Agronomy) -> None:
