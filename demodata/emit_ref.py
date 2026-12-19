@@ -43,7 +43,8 @@ def farm(src: Sources) -> str:
     company = src.manifest["company"]
     statement = src.telepac(REFERENCE_YEAR)
     mail = company["addresses"]["mail"]
-    associates = [e for e in src.entities if e["linked_to"] == FARM_NAME and e["link"] == "management"]
+    from .agronomy import associates as farm_associates
+    associates = farm_associates(src)
     data = {
         "code": FARM_CODE,
         "name": FARM_NAME,

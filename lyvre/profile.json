@@ -7,7 +7,7 @@
  "chart": "agri",
  "slug": "gaec-joulin",
  "description": "Polyculture-élevage laitier en Charente-Maritime (démo unifiée Lyvre, Fourmy, Aiffel)",
- "associates": 2,
+ "associates": 3,
  "fiscal_years": [
   {
    "file": "fec/FEC20241231.txt",

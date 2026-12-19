@@ -390,12 +390,13 @@ def organization(src: Sources) -> dict:
 
 
 def profile(src: Sources) -> dict:
-    associates = [w for w in src.workers if w["kind"] in ("associate", "manager")]
+    from .agronomy import associates as farm_associates
+    associates = farm_associates(src)   # J-3 : ceux de ref/farm.yml
     return {
         "label": FARM_NAME, "legal_form_code": "GAEC", "income_tax": "IR", "ba_regime": "simplified",
         "vat_regime": "rsa_installments", "chart": "agri", "slug": "gaec-joulin",
         "description": "Polyculture-élevage laitier en Charente-Maritime (démo unifiée Lyvre, Fourmy, Aiffel)",
-        "associates": max(len(associates), 2),
+        "associates": len(associates),
         "fiscal_years": [{"file": f"fec/FEC{y}1231.txt", "start": f"{y}-01-01", "end": f"{y}-12-31",
                           "first_entry": f"{y}-01-01"} for y in FEC_YEARS],
         "entered_years": [{"dir": d, "start": f"{y}-01-01", "end": f"{y}-12-31"}

@@ -99,7 +99,7 @@
     "lots": 45,
     "lot_lineage": 0,
     "person_photos": 3,
-    "people": 5,
+    "people": 7,
     "interventions": 256,
     "intervention_periods": 346,
     "intervention_parameters": 1870,
@@ -4517,6 +4517,21 @@
   ],
   "people": [
    {
+    "id": "037a46df-0e46-5d3c-b16d-ef8ffa42cf22",
+    "name": "Laurent JOULIN",
+    "first_name": "Laurent",
+    "last_name": "JOULIN",
+    "active": true,
+    "user_id": null,
+    "external_ids": {
+     "ekylibre": "LJ"
+    },
+    "photo_id": null,
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
     "id": "1e6ba3c6-3ac6-5325-9bc6-8366ee2c10dd",
     "name": "David JOULIN",
     "first_name": "David",
@@ -4570,6 +4585,21 @@
     "user_id": null,
     "external_ids": {
      "ekylibre": "JY"
+    },
+    "photo_id": null,
+    "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",
+    "created_at": "2026-01-01T00:00:00+01:00",
+    "updated_at": "2026-01-01T00:00:00+01:00"
+   },
+   {
+    "id": "8f2ef2d6-1264-5326-a111-8cdba90c8d1f",
+    "name": "Dominique JOULIN",
+    "first_name": "Dominique",
+    "last_name": "JOULIN",
+    "active": true,
+    "user_id": null,
+    "external_ids": {
+     "ekylibre": "DOJ"
     },
     "photo_id": null,
     "farm_id": "29832a23-fa8f-587b-b515-88f7ec54e898",

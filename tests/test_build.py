@@ -113,3 +113,19 @@ def test_fourmy_retours_de_test():
     avatars = {e["name"]: e["avatar"] for e in t["equipments"] if e["avatar"]}
     assert set(avatars) == {"Tracteur CASE-IH 533", "Tracteur CASE-IH 745", "Tracteur CASE-IH 745 Desilleuse fourche"}
     assert all(a["template"] == "tractor" and a["colors"]["body"] == "#C8302A" for a in avatars.values())
+
+
+def test_associates_single_source():
+    """J-3 : mêmes associés partout (ref/farm.yml, profil Lyvre, personnes de Fourmy et d'Aiffel)."""
+    import yaml
+
+    files = generate()
+    ref = yaml.safe_load(files["ref/farm.yml"])
+    names = {f"{a['first_name']} {a['last_name']}" for a in ref["associates"]}
+    assert names == {"Christian JOULIN", "Laurent JOULIN", "Dominique JOULIN"}
+    assert json.loads(files["lyvre/profile.json"])["associates"] == 3
+    people = {p["name"] for p in json.loads(files["fourmy/gaec-joulin.json"])["tables"]["people"]}
+    assert names <= people
+    memory = yaml.safe_load(files["aiffel/farm.yml"])
+    roles = {m["text"]: m["note"] for m in memory["memory"] if m["ref"].startswith("PERS-")}
+    assert {n for n, r in roles.items() if r in ("associate", "manager")} == names

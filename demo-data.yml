@@ -17,7 +17,7 @@ contents:
     sha256:
       date-shift-cases.json: 377ca475924afc971f928807fbbc0d9732888095db8531f08e756ee93099b3d6
       farm.yml: d4987bcb27a83302d7ddb0089af437cd5f435c8253bf3e6d1b05416d468cda9e
-      ids.csv: 7f1f5945b40a6e5138a91ede80ee273982f92e75a5a774970d7cef9f0a864a87
+      ids.csv: 0705122c2081b52451e6bdb2deb2edc4a30c09c96d66a58edc055568ee6005ed
   lyvre:
     path: lyvre/
     format: lyvre-demo/2
@@ -40,20 +40,20 @@ contents:
       n1/purchases.json: f64dcf8a7eba25f5fd0bf351ba20e202363799de198071c66f43150349327ed2
       n1/sales.json: 386e101c6a4f53e579792502259c10d9c7533d99fd9f8823d6d6b3173ed89f4e
       n1/stock.json: d612df5160ff6b771965a7460cfd3b72d02e7ec00edc17616a2815273a8188ea
-      profile.json: 18d54d79c69e13bab14700f59387b93de86e2986cefca3a056195fa5dc748b76
+      profile.json: 16b1483ef4cf4717fde10cbb0ce7426ab105611e1ba16eb05104d7aa6e6f635e
   fourmy:
     path: fourmy/
     format: fourmy-fixture/1
     sha256:
-      gaec-joulin.json: a8640aee2968a0df25f306976c6d813a24174ad767193324d89552f5bcc406f3
-      mini/gaec-joulin.json: a0d030b58639ec4b237d73c736a118445040bb503e58c3872e74e37b91ede981
+      gaec-joulin.json: 785383c03a1cd3d5b33dbd6c0fd24c67c68b5bf8d8b500d67a93d1f25638704d
+      mini/gaec-joulin.json: 8abe80b1af05eb6463b86e0e291bcb9f65b5245b7772b2826b5b2e558d757fd0
       mini/positions.csv: 70bb7f95b467ceb31fc330a9c68f180644cf55815ed58824bfe96615c0c9e914
       positions.csv: 748cff22ff8e43aea01c4f00766f5deeaf3b98736d87180860c6235ab567a7b5
   aiffel:
     path: aiffel/
     format: aiffel-demo/1
     sha256:
-      farm.yml: ff1b05ab357d8dc2308ec214b500210f29bc04c468537d8ede1afa771366cb1b
+      farm.yml: 5355a7eb40559e8d7d5dbb70819061d1b91e8331a15444138306eadab9d5b145
 expected:
   parcels: 28
   hectares: 112.1
